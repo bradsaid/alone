@@ -1,0 +1,84 @@
+# Alone Gear Guide
+
+A static fan site for HISTORY's *Alone*: season guides, survivalist profiles, and the 10 items each survivalist brought, with Amazon affiliate links for every item.
+
+It has no dependencies. `build.js` reads the JSON in `data/` and writes plain HTML to `dist/`, and GitHub Actions publishes `dist/` to GitHub Pages.
+
+## Run it locally
+
+```sh
+node serve.js        # build, serve on http://localhost:8080, and rebuild when files change
+node build.js        # one-off build into dist/
+```
+
+Requires Node 18 or newer. The build prints:
+- any raw item text that doesn't match a gear type (add a pattern in `data/gear.json`)
+- any survivalist with no item list
+- any page title over 60 characters
+
+## Where things live
+
+| Path | What it is |
+| --- | --- |
+| `site.config.json` | Site name, tagline, address, Amazon tag |
+| `data/seasons/*.json` | One file per season or spin-off: season facts plus every contestant's placement, days, bio and items |
+| `data/unpublished/` | *Alone: The Beast* and *The Skills Challenge*. Researched but not built: no personal item lists, and most results are missing. Move a file into `data/seasons/` to publish it |
+| `data/products.json` | Amazon products for each gear type (ASIN, brand photo, short note, who used it on the show) |
+| `data/candidates/` | Raw product research the products file was built from |
+| `scripts/fetch-product-images.js` | Downloads and shrinks brand photos into `src/assets/products/` |
+| `reports/product-review.html` | Written by every build (not deployed, not committed): every product with its photo and an untagged Amazon link, for checking |
+| `data/gear.json` | The gear catalog: categories, item types, the patterns that map raw item text to a type, write-ups, Amazon search queries |
+| `build.js` | The generator (every page template is in here) |
+| `src/assets/` | `style.css`, `app.js` (filters, sorting, search), `favicon.svg` |
+| `.github/workflows/deploy.yml` | Builds and deploys to GitHub Pages on every push to `main` |
+
+### Pages generated
+
+- `/` home: most-packed gear, season cards, recent winners' kits
+- `/seasons/` and `/seasons/<slug>/`: standings, days bars, every kit, the season's most-packed items
+- `/survivalists/` (filterable, sortable) and `/survivalists/<slug>/`: the 10-item kit with an Amazon button on every item
+- `/gear/` (rankings) and `/gear/<slug>/`: who packed it, winners, average days, where to buy
+- `/winners/`: every winner's kit
+- `/about/` (includes the affiliate disclosure), `/search/`, `404.html`, `sitemap.xml`, `robots.txt`
+
+## Editing data
+
+**Fix a contestant**: edit their entry in `data/seasons/<season>.json`. A person who appears in more than one season (returning seasons, *Alone: Frozen*) must use the same `slug` everywhere; the profile page then shows every appearance.
+
+**Add a season**: add `data/seasons/s13.json` using the same shape as the others. Optional fields: `status: "airing"` (no winner yet), `location_short` (the name shown on cards; defaults to the text before the first comma of `location`), `partner` / `team` on contestants (Season 4).
+
+## Products and photos
+
+Every item on a survivalist's page links to a specific Amazon product from `data/products.json`. For each item, the site picks:
+1. a product a source ties to that survivalist (`used_by`). It is labeled "What Jodi used" when a brand or the survivalist confirms it (`confidence: "confirmed"`), or "Reportedly Roland's" when only fan gear lists say so (`"reported"`);
+2. otherwise a product for a brand named in the raw item (`for_raw`, e.g. "swiss army");
+3. otherwise the gear type's `primary` pick ("Our pick").
+
+Gear types with no product fall back to an Amazon search for the gear type's `query`. Product roles: `primary`, `alternate`, `raw`, `used` (seen on the show), `companion` (shown as "Pair it with", e.g. arrows for a bow).
+
+**Check before trusting**: the ASINs came from web searches of Amazon listings, not from opening each page. Open `reports/product-review.html` after a build and click through. To pull a product off the site, set `"status": "hold"`. Holds currently cover listings that looked unavailable or ambiguous.
+
+**Adding a product**: add an entry to `data/products.json` with `id`, `gear`, `role`, `brand`, `name`, `asin`, `why` and `image_source` (the photo URL on the brand's own site), then run `node scripts/fetch-product-images.js` and commit the new photo in `src/assets/products/`.
+
+**Photos** are the manufacturers' own product photos, not Amazon's. Amazon only allows its images through the Creators API, which needs approval tied to recent sales. Once you have Creators API keys, product photos can come from Amazon instead, along with live stock checks.
+
+## Amazon Associates
+
+The tag in `site.config.json` (`amazon_tag`) is added to every Amazon link. It is currently the same tag as nakedandafraidfan.com. To report this site separately, create a new tracking ID in Associates Central (Account → Manage Tracking IDs) and put it here.
+
+Built in, as Amazon requires: the disclosure sentence in every footer, a short note beside every block of affiliate buttons, the full disclosure on `/about/`, and `rel="sponsored nofollow"` on every affiliate link. The site shows no prices and no Amazon product images: Amazon only allows those through its Creators API (the Product Advertising API was shut down in 2026). Photos are the brands' own.
+
+## Deploying to GitHub Pages
+
+1. Create a GitHub repo (e.g. `alone`) and push this folder to its `main` branch.
+2. In the repo: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+3. Every push to `main` then rebuilds and deploys. The first deploy appears at `https://<user>.github.io/<repo>/`.
+
+The workflow reads the live address from GitHub, so links work at `/<repo>/` now and at the root once you add a domain.
+
+### Adding the custom domain later
+
+1. In **Settings → Pages → Custom domain**, enter the domain and save. Tick **Enforce HTTPS** once the certificate is issued.
+2. At your DNS provider, point the apex domain at GitHub Pages: A records `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`, plus a `www` CNAME to `<user>.github.io`.
+3. Update `site_url` (and set `base_path` to `""`) in `site.config.json` so local builds match. Deploys pick up the new address on their own.
+4. Submit `https://<domain>/sitemap.xml` in Google Search Console.

@@ -1,0 +1,644 @@
+{
+  "_readme": "Canonical gear catalog. Each contestant's raw item text is matched against `match` (case-insensitive regular expressions) from top to bottom; the first gear entry that matches wins, so specific entries must come before general ones (bow saw before bow, mosquito net before gill net). `query` is the Amazon search used for the buy button. `products` may list specific Amazon products as {\"name\", \"asin\", \"note\"}: add an ASIN only after seeing the live Amazon page. Raw items nothing matches are listed when you run the build.",
+  "categories": [
+    {
+      "slug": "fire",
+      "name": "Fire"
+    },
+    {
+      "slug": "shelter",
+      "name": "Shelter & Sleep"
+    },
+    {
+      "slug": "tools",
+      "name": "Axes, Saws & Tools"
+    },
+    {
+      "slug": "blades",
+      "name": "Knives & Blades"
+    },
+    {
+      "slug": "cooking",
+      "name": "Cooking & Water"
+    },
+    {
+      "slug": "fishing",
+      "name": "Fishing"
+    },
+    {
+      "slug": "hunting",
+      "name": "Hunting & Trapping"
+    },
+    {
+      "slug": "cordage",
+      "name": "Cordage & Repair"
+    },
+    {
+      "slug": "food",
+      "name": "Food Rations"
+    },
+    {
+      "slug": "clothing",
+      "name": "Clothing & Comfort"
+    },
+    {
+      "slug": "other",
+      "name": "Other"
+    }
+  ],
+  "items": [
+    {
+      "slug": "multitool",
+      "name": "Multitool",
+      "category": "blades",
+      "match": [
+        "multi[- ]?tool",
+        "leatherman",
+        "gerber multi",
+        "victorinox",
+        "swiss army"
+      ],
+      "query": "multitool pliers survival",
+      "blurb": "Pliers, a small blade, a file and a saw in one handle. On Alone it gets used for everything from bending snare wire to pulling hooks and fixing gear."
+    },
+    {
+      "slug": "saw",
+      "name": "Saw",
+      "category": "tools",
+      "match": [
+        "saws?\\b",
+        "bow ?saw",
+        "buck ?saw",
+        "silky",
+        "bahco",
+        "sven"
+      ],
+      "query": "folding saw bushcraft",
+      "blurb": "A saw cuts firewood and shelter logs with far less effort than an axe, which matters when calories are scarce. Folding saws and bow saws are both common picks."
+    },
+    {
+      "slug": "axe",
+      "name": "Axe",
+      "category": "tools",
+      "match": [
+        "\\baxe\\b",
+        "\\bax\\b",
+        "felling",
+        "hudson bay",
+        "gr[aä]nsfors",
+        "maul",
+        "adze"
+      ],
+      "query": "camp axe forest axe",
+      "blurb": "The workhorse for felling trees, splitting firewood and notching logs for a cabin. Most long-lasting survivalists rely on an axe or hatchet every day of their stay."
+    },
+    {
+      "slug": "hatchet",
+      "name": "Hatchet / Tomahawk",
+      "category": "tools",
+      "match": [
+        "hatchet",
+        "tomahawk",
+        "\\bhawk\\b"
+      ],
+      "query": "hatchet bushcraft",
+      "blurb": "A lighter one-handed chopper. It gives up felling power compared with a full axe, but is easier to control for carving, splitting kindling and processing game."
+    },
+    {
+      "slug": "crooked-knife",
+      "name": "Crooked Knife / Carving Knife",
+      "category": "blades",
+      "match": [
+        "crook(ed)? knife",
+        "carving knife",
+        "hook knife",
+        "spoon knife",
+        "whittl"
+      ],
+      "query": "crooked knife hook knife wood carving",
+      "blurb": "A curved carving blade for hollowing bowls, spoons and other camp tools. It is a specialist pick for survivalists who plan to make much of their kit from wood."
+    },
+    {
+      "slug": "machete",
+      "name": "Machete",
+      "category": "blades",
+      "match": [
+        "machete",
+        "parang",
+        "golok",
+        "kukri",
+        "bolo"
+      ],
+      "query": "machete survival",
+      "blurb": "A long blade for clearing brush and chopping in warmer, wetter locations. In the northern forests where Alone usually films, most people choose an axe instead."
+    },
+    {
+      "slug": "sharpener",
+      "name": "Sharpening Stone / File",
+      "category": "tools",
+      "match": [
+        "sharpen",
+        "whetstone",
+        "\\bstone\\b",
+        "\\bfiles?\\b",
+        "diamond",
+        "strop",
+        "honing",
+        "hone\\b"
+      ],
+      "query": "sharpening stone whetstone field",
+      "blurb": "A dull axe or knife wastes energy and invites injuries. A stone or file keeps edges working through months of chopping and carving."
+    },
+    {
+      "slug": "knife",
+      "name": "Knife",
+      "category": "blades",
+      "match": [
+        "knife",
+        "knives",
+        "\\bmora",
+        "puukko",
+        "bushcraft blade",
+        "fixed blade",
+        "\\bblade\\b"
+      ],
+      "query": "fixed blade bushcraft knife",
+      "blurb": "A fixed-blade knife is the one tool nearly every survivalist packs. It cleans fish and game, carves traps and spoons, and makes feather sticks for fire."
+    },
+    {
+      "slug": "shovel",
+      "name": "Shovel",
+      "category": "tools",
+      "match": [
+        "shovel",
+        "spade",
+        "trenching",
+        "entrenching"
+      ],
+      "query": "folding shovel entrenching tool",
+      "blurb": "Useful for digging out a shelter, banking snow, moving coals and digging fire pits. It is a less common pick that pays off in snow and on rocky ground."
+    },
+    {
+      "slug": "auger",
+      "name": "Hand Auger",
+      "category": "tools",
+      "match": [
+        "auger",
+        "brace and bit",
+        "hand drill"
+      ],
+      "query": "scotch eye auger bit",
+      "blurb": "A hand-turned bit for boring holes in logs. It lets a builder peg furniture, racks and cabin walls together with wooden dowels instead of nails or cord."
+    },
+    {
+      "slug": "ferro-rod",
+      "name": "Ferro Rod",
+      "category": "fire",
+      "match": [
+        "ferro",
+        "fire ?steel",
+        "fire ?starter",
+        "spark",
+        "magnesium",
+        "fire striker"
+      ],
+      "query": "ferro rod fire starter survival",
+      "blurb": "Contestants aren't allowed matches or lighters, so a ferrocerium rod is how nearly everyone makes fire. It throws hot sparks when scraped, even when wet."
+    },
+    {
+      "slug": "flint-and-steel",
+      "name": "Flint & Steel",
+      "category": "fire",
+      "match": [
+        "flint",
+        "char cloth",
+        "bow drill"
+      ],
+      "query": "flint and steel fire kit",
+      "blurb": "The traditional way to strike a spark onto char cloth or tinder fungus. A few survivalists choose it over a ferro rod for its historic appeal and long life."
+    },
+    {
+      "slug": "bivy-bag",
+      "name": "Bivy Bag",
+      "category": "shelter",
+      "match": [
+        "bivy",
+        "bivvy",
+        "bivouac",
+        "\\bbivi"
+      ],
+      "query": "bivy sack waterproof",
+      "blurb": "A waterproof shell around a sleeping bag. It adds warmth and keeps the bag dry in a leaky shelter, especially in the first nights before a real shelter is built."
+    },
+    {
+      "slug": "sleeping-bag",
+      "name": "Sleeping Bag",
+      "category": "shelter",
+      "match": [
+        "sleeping ?bag",
+        "sleep system",
+        "\\bquilt\\b",
+        "mummy bag"
+      ],
+      "query": "cold weather sleeping bag 0 degree",
+      "blurb": "Sleep is survival on Alone. Since nights below freezing are routine, a warm, cold-rated sleeping bag is one of the most-packed items in the show's history."
+    },
+    {
+      "slug": "sleeping-pad",
+      "name": "Sleeping Pad",
+      "category": "shelter",
+      "match": [
+        "sleeping ?pad",
+        "ground ?pad",
+        "\\bpad\\b",
+        "\\bmat\\b",
+        "therm-?a-?rest",
+        "foam"
+      ],
+      "query": "closed cell foam sleeping pad",
+      "blurb": "Cold ground steals body heat faster than cold air does. A pad insulates the sleeping bag from the earth or snow below."
+    },
+    {
+      "slug": "tarp",
+      "name": "Tarp",
+      "category": "shelter",
+      "match": [
+        "tarp",
+        "tarpaulin",
+        "\\bfly\\b",
+        "ground ?sheet"
+      ],
+      "query": "12x12 camping tarp waterproof",
+      "blurb": "A tarp gives instant rain cover on day one and later becomes the roof or wall of a sturdier shelter. Most survivalists rate it one of their most important picks."
+    },
+    {
+      "slug": "hammock",
+      "name": "Hammock",
+      "category": "shelter",
+      "match": [
+        "hammock"
+      ],
+      "query": "camping hammock",
+      "blurb": "Gets the sleeper off wet, cold ground. It works best in milder sites; in deep cold most people switch to a ground bed with plenty of insulation."
+    },
+    {
+      "slug": "wool-blanket",
+      "name": "Wool Blanket",
+      "category": "shelter",
+      "match": [
+        "blanket"
+      ],
+      "query": "wool blanket camping",
+      "blurb": "Wool stays warm even when damp and resists sparks near a fire. It can be a bed layer, a wrap or material for clothing."
+    },
+    {
+      "slug": "poncho",
+      "name": "Poncho / Rain Gear",
+      "category": "clothing",
+      "match": [
+        "poncho",
+        "rain ?(gear|jacket|coat|suit)"
+      ],
+      "query": "rain poncho heavy duty",
+      "blurb": "Staying dry keeps a survivalist warm. A poncho can double as an emergency shelter or a rain catch."
+    },
+    {
+      "slug": "frying-pan",
+      "name": "Frying Pan / Skillet",
+      "category": "cooking",
+      "match": [
+        "\\bpan\\b",
+        "frying",
+        "skillet",
+        "fry ?pan"
+      ],
+      "query": "camping frying pan steel",
+      "blurb": "Used for frying fish, rendering fat and roasting seeds and roots. Some survivalists choose it over a second pot for cooking flexibility."
+    },
+    {
+      "slug": "pot",
+      "name": "Cooking Pot",
+      "category": "cooking",
+      "match": [
+        "\\bpots?\\b",
+        "saucepan",
+        "kettle",
+        "billy",
+        "cook ?set",
+        "mess kit"
+      ],
+      "query": "stainless steel camping pot",
+      "blurb": "A pot boils water safe to drink and cooks stews that use every scrap of meat. It is one of the few items almost no one leaves behind."
+    },
+    {
+      "slug": "canteen",
+      "name": "Canteen / Water Bottle",
+      "category": "cooking",
+      "match": [
+        "canteen",
+        "bottle",
+        "nalgene",
+        "flask"
+      ],
+      "query": "stainless steel canteen",
+      "blurb": "Carries boiled water while working away from camp. A metal canteen can also be set right in the fire to boil."
+    },
+    {
+      "slug": "mug",
+      "name": "Mug / Bowl",
+      "category": "cooking",
+      "match": [
+        "\\bmug\\b",
+        "\\bcup\\b",
+        "\\bbowl\\b",
+        "spoon",
+        "spork",
+        "utensil"
+      ],
+      "query": "enamel camping mug",
+      "blurb": "A small extra vessel for eating and drinking, so the main pot can stay on the fire."
+    },
+    {
+      "slug": "mosquito-net",
+      "name": "Mosquito / Head Net",
+      "category": "clothing",
+      "match": [
+        "mosquito",
+        "bug ?net",
+        "head ?net",
+        "insect"
+      ],
+      "query": "mosquito head net",
+      "blurb": "Biting insects are relentless in many Alone locations during summer. A head net protects sleep and sanity."
+    },
+    {
+      "slug": "gill-net",
+      "name": "Gill Net",
+      "category": "fishing",
+      "match": [
+        "gill ?net",
+        "\\bnet\\b",
+        "netting",
+        "fishing net"
+      ],
+      "query": "gill net fishing",
+      "blurb": "A gill net catches fish passively while a survivalist does other work. On lake and coastal seasons it has been one of the most productive food items in the show."
+    },
+    {
+      "slug": "paracord",
+      "name": "Paracord",
+      "category": "cordage",
+      "match": [
+        "paracord",
+        "para ?cord",
+        "550",
+        "parachute",
+        "cordage",
+        "bank ?line",
+        "tarred",
+        "\\bcord\\b"
+      ],
+      "query": "550 paracord 100 ft",
+      "blurb": "Cord lashes shelters together, hangs food out of reach of bears and rigs traps. Its inner strands can be pulled out for sewing or fishing line."
+    },
+    {
+      "slug": "rope",
+      "name": "Rope",
+      "category": "cordage",
+      "match": [
+        "\\bropes?\\b"
+      ],
+      "query": "camping rope",
+      "blurb": "Heavier than paracord and better for hauling logs, hoisting game and building big shelters."
+    },
+    {
+      "slug": "duct-tape",
+      "name": "Duct Tape",
+      "category": "cordage",
+      "match": [
+        "duct",
+        "\\btape\\b"
+      ],
+      "query": "duct tape heavy duty",
+      "blurb": "Repairs torn gear and clothing, seals a leaky shelter and pads blisters. A surprisingly popular pick for its sheer flexibility."
+    },
+    {
+      "slug": "sewing-kit",
+      "name": "Sewing Kit / Awl",
+      "category": "cordage",
+      "match": [
+        "sewing",
+        "needle",
+        "thread",
+        "\\bawl\\b",
+        "sinew"
+      ],
+      "query": "heavy duty sewing kit awl",
+      "blurb": "Lets a survivalist repair clothes and gear, and turn hides into mittens, hats or blankets on longer runs."
+    },
+    {
+      "slug": "fishing-spear",
+      "name": "Fishing Spear / Gig",
+      "category": "fishing",
+      "match": [
+        "\\bgig\\b",
+        "spear",
+        "harpoon",
+        "trident",
+        "frog"
+      ],
+      "query": "fishing spear gig head",
+      "blurb": "A spear or gig head, lashed to a hand-cut pole, for taking fish in shallow water."
+    },
+    {
+      "slug": "fishing-kit",
+      "name": "Fishing Line & Hooks",
+      "category": "fishing",
+      "match": [
+        "fish",
+        "hooks?\\b",
+        "\\blures?\\b",
+        "trot ?line",
+        "hand ?line",
+        "\\bjigs?\\b",
+        "yo-?yo",
+        "tackle",
+        "monofilament",
+        "\\bline\\b"
+      ],
+      "query": "fishing line and hooks survival kit",
+      "blurb": "Line and hooks are the most popular way to put protein on the table. Some survivalists bring a large spool and a big assortment of hooks to set many lines at once."
+    },
+    {
+      "slug": "snare-wire",
+      "name": "Snare Wire",
+      "category": "hunting",
+      "match": [
+        "snare",
+        "trap(ping)? wire",
+        "\\bwire\\b"
+      ],
+      "query": "snare wire brass survival",
+      "blurb": "Snares catch rabbits, squirrels and other small game while the trapper sleeps. One roll of wire can make dozens of snares."
+    },
+    {
+      "slug": "bow-and-arrows",
+      "name": "Bow & Arrows",
+      "category": "hunting",
+      "match": [
+        "\\bbow\\b",
+        "arrows?",
+        "recurve",
+        "longbow",
+        "broadhead"
+      ],
+      "query": "recurve bow and arrows hunting",
+      "blurb": "The only way most survivalists can take big game. Several of the show's long runs were powered by a single successful bow hunt."
+    },
+    {
+      "slug": "slingshot",
+      "name": "Slingshot",
+      "category": "hunting",
+      "match": [
+        "slingshot",
+        "sling ?shot",
+        "catapult",
+        "\\bsling\\b"
+      ],
+      "query": "hunting slingshot",
+      "blurb": "A compact hunting tool for grouse, squirrels and other small game. It takes practice, but the ammunition is free."
+    },
+    {
+      "slug": "traps",
+      "name": "Traps",
+      "category": "hunting",
+      "match": [
+        "conibear",
+        "body ?grip",
+        "\\btraps?\\b",
+        "leg ?hold"
+      ],
+      "query": "body grip trap",
+      "blurb": "Metal traps are allowed in some seasons and on some lists. They catch furbearers and small game without the need for hand-built triggers."
+    },
+    {
+      "slug": "gloves",
+      "name": "Gloves",
+      "category": "clothing",
+      "match": [
+        "gloves?",
+        "mitts?\\b",
+        "mittens?"
+      ],
+      "query": "leather work gloves",
+      "blurb": "Protects the hands during weeks of chopping, hauling and handling fire."
+    },
+    {
+      "slug": "toiletries",
+      "name": "Toiletries",
+      "category": "clothing",
+      "match": [
+        "toothbrush",
+        "toothpaste",
+        "\\bsoap\\b",
+        "floss",
+        "toiletr"
+      ],
+      "query": "travel toiletry kit",
+      "blurb": "Hygiene items that help keep infections at bay over a long stay."
+    },
+    {
+      "slug": "pemmican",
+      "name": "Pemmican",
+      "category": "food",
+      "match": [
+        "pemmican"
+      ],
+      "query": "pemmican",
+      "blurb": "A dense mix of dried meat and fat, about as calorie-rich as food gets. In seasons that allow food items, it's a favorite for getting through the first hungry weeks."
+    },
+    {
+      "slug": "jerky",
+      "name": "Jerky / Dried Meat",
+      "category": "food",
+      "match": [
+        "jerky",
+        "biltong",
+        "dried meat",
+        "meat stick"
+      ],
+      "query": "beef jerky bulk",
+      "blurb": "Lightweight protein for the early days, packed by contestants who choose a food item."
+    },
+    {
+      "slug": "chocolate",
+      "name": "Chocolate",
+      "category": "food",
+      "match": [
+        "chocolate",
+        "cocoa"
+      ],
+      "query": "dark chocolate bars bulk",
+      "blurb": "Calories in a small package, and a morale boost in the hardest weeks."
+    },
+    {
+      "slug": "hardtack",
+      "name": "Hardtack / Biscuits",
+      "category": "food",
+      "match": [
+        "hard ?tack",
+        "pilot bread",
+        "biscuits?",
+        "crackers?"
+      ],
+      "query": "hardtack survival crackers",
+      "blurb": "A long-lasting dry biscuit, about as simple as survival food gets."
+    },
+    {
+      "slug": "salt",
+      "name": "Salt",
+      "category": "food",
+      "match": [
+        "\\bsalt\\b"
+      ],
+      "query": "salt camping",
+      "blurb": "Seasons a monotonous diet, replaces lost electrolytes and helps cure meat and fish for storage."
+    },
+    {
+      "slug": "rations",
+      "name": "Food Rations",
+      "category": "food",
+      "match": [
+        "ration",
+        "flour",
+        "\\brice\\b",
+        "beans",
+        "lentils?",
+        "\\boats\\b",
+        "oatmeal",
+        "sugar",
+        "honey",
+        "nuts?\\b",
+        "trail mix",
+        "gorp",
+        "dried fruit",
+        "peanut",
+        "energy bar",
+        "\\bbars?\\b",
+        "cheese",
+        "butter",
+        "\\blard\\b",
+        "ghee",
+        "coffee",
+        "\\btea\\b",
+        "candy",
+        "bouillon",
+        "\\bfood\\b",
+        "lbs?\\.? of",
+        "pounds? of"
+      ],
+      "query": "emergency food rations",
+      "blurb": "In seasons that allow a food item, some survivalists bring a few pounds of staples for the first hungry weeks."
+    }
+  ]
+}

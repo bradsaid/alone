@@ -1,0 +1,9 @@
+{
+  "name": "alone-gear-guide",
+  "private": true,
+  "description": "Static fan site for HISTORY's Alone: season guides, survivalist profiles and the 10 items each one brought.",
+  "scripts": {
+    "build": "node build.js",
+    "dev": "node serve.js"
+  }
+}

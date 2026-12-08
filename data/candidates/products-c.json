@@ -1,0 +1,84 @@
+{
+  "researched": "2026-12-08",
+  "products": [
+    {
+      "gear": "ferro-rod",
+      "role": "primary",
+      "for_raw": null,
+      "brand": "Überleben",
+      "name": "Kräftig Grip Fire Starter: 1/2 in (12.7 mm) ferrocerium rod, 7 in overall, hardwood handle, multi-tool striker, 550 paracord lanyard (brand SKU UB-KRAF-10-GRIP)",
+      "asin": "B0HBT7KB2W",
+      "asin_source": "WebSearch (allowed_domains amazon.com) query: \"Überleben Kräftig ferro rod fire starter 1/2 inch\" -> https://www.amazon.com/%C3%9Cberleben-Kr%C3%A4ftig-Starter-Survival-Multi-Tool/dp/B0HBT7KB2W",
+      "why": "A thick half-inch rod rated for about 20,000 strikes with a striker tied on, so one tool lasts a full season of daily fires.",
+      "brand_url": "https://www.uberleben.co/products/kraftig-grip",
+      "image_url": "https://cdn.shopify.com/s/files/1/1221/6160/files/KraftigListing_2026_.001.jpg?v=1784675219",
+      "notes": "The Amazon listing's title and summary (1/2 in thick, 7 in long, 550 paracord, 20,000 strikes) match the brand page. A second ASIN, B0D7XBPV7Q, has an identical Amazon title and is probably an older listing for the same product. Also seen in search but not chosen: Kräftig PRO B0DTB4396Q and Hexå (1/2 in hex rod) B0DT9T1BZ6. The brand site is uberleben.co (uberleben.com redirects there). Image is 3000 px (og:image)."
+    },
+    {
+      "gear": "ferro-rod",
+      "role": "alternate",
+      "for_raw": null,
+      "brand": "Exotac",
+      "name": "fireROD XL: replaceable 1/2 in ferrocerium rod, 6 in, aluminum body with waterproof tinder capsule and repair tape (Blaze Orange, SKU 002030-ORG)",
+      "asin": "B0BN365MDS",
+      "asin_source": "WebSearch (allowed_domains amazon.com) query: \"Exotac fireROD ferrocerium\" -> https://www.amazon.com/Exotac-Ferrocerium-Firestarter-Replaceable-Compartment/dp/B0BN365MDS",
+      "why": "A half-inch rod made in the USA, with a waterproof tinder capsule in the handle and a rod you can replace when it wears down.",
+      "brand_url": "https://www.exotac.com/products/firerod-xl",
+      "image_url": "https://cdn.shopify.com/s/files/1/1829/8159/products/exotac-fireROD-xl-orange.jpg?v=1598899125",
+      "notes": "No separate striker: Exotac's page says to strike it with a knife spine, which suits Alone kits because contestants always carry a knife. Brand specs: 1/2 in rod, up to 20,000 strikes, 3.8 oz. The listing's colour was not confirmed; a search summary tied model 002030-ORG (Blaze Orange) to an XL listing, and the brand image is the orange one. Brand prices vary by colour ($34.98 Gunmetal, $69.95 others). Light My Fire's Swedish FireSteel army 2in1 includes a striker but is not 1/2 in, and I found no clean US ASIN for the current 2in1 version."
+    },
+    {
+      "gear": "snare-wire",
+      "role": "primary",
+      "for_raw": null,
+      "brand": "Allen Company",
+      "name": "Hunting Snare Wire, 20 ft, stainless steel, 20 gauge (item 9511)",
+      "asin": "B08SHYZZJK",
+      "asin_source": "WebSearch (allowed_domains amazon.com) query: \"Allen Company brass snare wire 20 gauge\" -> https://www.amazon.com/-/he/AC-ALLEN-9511/dp/B08SHYZZJK (title 'Allen Company Snare Wire, Stainless Steel, 20FT'; a search summary gives UPC 026509031208)",
+      "why": "Stainless snare wire from a long-standing US hunting-gear brand; it won't rust in wet camps and holds a noose for rabbit and squirrel snares.",
+      "brand_url": "https://byallen.com/products/hunting-snare-wire-20-l-stainless-steel",
+      "image_url": "https://cdn.shopify.com/s/files/1/0963/0095/7999/files/hunting-snare-wire-20-l-stainless-steel.jpg?v=1793823015",
+      "notes": "The 20 gauge figure comes from retailers (Canadian Tire, Sylvester's, Pyramyd Air); Allen's own page doesn't state it. Allen's site showed it in stock on 2026-12-08, but Zoro marks 9511 discontinued; the Amazon listing's stock status was not checked (Amazon pages not fetched). The search result was Amazon's Hebrew-language view of the amazon.com listing. A 20 ft coil is small next to the roughly 2 lb of wire contestants may bring. Allen also makes a 165 ft stainless coil (item 9512, 20 gauge, https://byallen.com/products/snare-wire-165-l-stainless-steel), but I found no Amazon US ASIN for it."
+    },
+    {
+      "gear": "snare-wire",
+      "role": "alternate",
+      "for_raw": null,
+      "brand": "Allen Company",
+      "name": "Hunting Snare Wire, 20 ft, brass, 20 gauge (item 9513)",
+      "asin": null,
+      "asin_source": null,
+      "why": "Soft brass bends easily into snares and twists off without cutters, which suits small-game trapping.",
+      "brand_url": "https://byallen.com/products/hunting-snare-wire-20-l-20-gauge-brass",
+      "image_url": "https://cdn.shopify.com/s/files/1/0963/0095/7999/files/hunting-snare-wire-20-l-20-gauge-brass.jpg?v=1793822905",
+      "notes": "No Amazon US ASIN found for 9513 or its 22-gauge sibling 9510 (https://byallen.com/products/hunting-snare-wire-20-l-22-gauge-brass); a Canadian mirror of an Amazon listing for 9510 was marked no longer available. Searched other brass snare wire with a brand site and found none that fit: Hillman/OOK 24 ga brass (B001EX01RO) has no product page on Hillman's current site, and the OOK catalog domain no longer resolves. Brass Smith BSW-25 (B0FR383BMB) and the 100 ft 24 ga dispenser (B00GXLX1I8) have ASINs but no manufacturer site. Best Glide's Hillman-sourced brass snare wire page has only a 265 px image."
+    },
+    {
+      "gear": "canteen",
+      "role": "primary",
+      "for_raw": null,
+      "brand": "Klean Kanteen",
+      "name": "Classic 27 oz single-wall stainless steel bottle with Flip Seal Sport Cap, Brushed Stainless (brand SKU 1011192)",
+      "asin": "B0DK9NS2WR",
+      "asin_source": "WebSearch (allowed_domains amazon.com) query: \"Klean Kanteen 27 oz Classic Water Bottle Flip Seal Sport Cap Straw Brushed Stainless\" -> https://www.amazon.com/Klean-Kanteen-Classic-Water-Bottle/dp/B0DK9NS2WR (title ends '- Brushed')",
+      "why": "Single-wall, unlined stainless and within the show's canteen size limit, so with the cap off it can sit in coals to boil water.",
+      "brand_url": "https://www.kleankanteen.com/products/water-bottle-classic-27-oz?variant=1208020238361",
+      "image_url": "https://cdn.shopify.com/s/files/1/0607/0325/files/27oz_Classic_BS-Brushed.jpg?v=1775528061",
+      "notes": "The current brand product is '27oz Classic with Flip Seal Sport Cap' (tagged single-wall, non-insulated), and B0DK9NS2WR is the Amazon listing in that series for Brushed. Its model number wasn't shown in search, but the Black listing in the same series (B0DK9MZ739) shows model 1011193, which matches the brand's Black SKU. I chose Brushed because coloured versions have a powder coat that would burn in a fire. The older Sport Cap version is B08JXBK4CD (Brushed Stainless); B0093IQYQ4 is marked discontinued. The plastic cap and straw must come off before heating. The page's og:image is the Baltic colour (K27CFSS-BAL.jpg), so I used the Brushed variant image (2000 px) instead."
+    },
+    {
+      "gear": "canteen",
+      "role": "alternate",
+      "for_raw": null,
+      "brand": "Pathfinder (Self Reliance Outfitters)",
+      "name": "Pathfinder Stainless Steel Bottle Cook Set: 32 oz single-wall wide-mouth bottle, 25 oz batwing-handle cup, cup lid, bottle stove (PF32BCS-101)",
+      "asin": "B0CYNHKW2V",
+      "asin_source": "WebSearch (allowed_domains amazon.com) query: \"Pathfinder School Stainless Steel Bottle Cook Set 32oz bottle cup lid stove\" -> https://www.amazon.com/Pathfinder-School-Stainless-Bottle-Handles/dp/B0CYNHKW2V (search summary: part number PF 32BCS, model PF32BCS-101)",
+      "why": "A 32 oz single-wall 304 stainless bottle built to go straight into a fire, with a nesting cup that doubles as a small pot.",
+      "brand_url": "https://www.selfrelianceoutfitters.com/products/32-oz-stainless-steel-water-bottle-cup-stove-set",
+      "image_url": "https://cdn.shopify.com/s/files/1/1452/9794/products/BottleCookSet_PathfinderThumb1.jpg?v=1772823533",
+      "notes": "Amazon titles it 'The Pathfinder School Stainless Steel 32oz Water Bottle, Cup with Bat Wing Handles, and Stove Set'. The model matches the brand SKU PF32BCS-101 (UPC 817414017513). The brand site showed this set as sold out on 2026-12-08. Not chosen: the GEN3 Bottle Cooking Kit, which adds a bag, ferro rod and spork (B07GDTN4ST Coyote Tan, B0B781RT6S Black), and the Camp Cooking Set with an alcohol stove (B0DGMGCJZ1). Guyot Designs' 38 oz bottle (B001PLZ6N4) appears discontinued. Image is og:image, 1024 px."
+    }
+  ],
+  "on_show_evidence": []
+}

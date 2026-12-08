@@ -1,0 +1,322 @@
+{
+  "slug": "s05",
+  "series": "Alone",
+  "season": 5,
+  "year": 2018,
+  "premiere_date": "2018-06-14",
+  "location": "Khonin Nuga valley near Züünkharaa, Selenge Province, northern Mongolia (near the Khentii Mountains)",
+  "location_short": "Northern Mongolia",
+  "country": "Mongolia",
+  "episodes": 10,
+  "contestant_count": 10,
+  "prize": "$500,000",
+  "winner": "Sam Larson",
+  "winner_days": 60,
+  "summary": "Subtitled \"Redemption,\" Season 5 brought back ten non-winners from the first four seasons for a second try, the show's first all-returnee cast. It was also the first season filmed outside the Americas, in a remote river valley in northern Mongolia where the weather turned to bitter cold and snow as the weeks went on. Season 1 runner-up Sam Larson won after 60 days, ahead of Britt Ahart at 56.",
+  "notes": "Episodes: the 10 regular episodes are counted. History.com also lists the preview special \"Making the Cut: Season 5\" (2018-06-07) and a \"Season 5 Reunion Special\" (2018-08-23), and Wikipedia's List of Alone episodes says 12. Ages come from History.com's Season 5 cast pages (Monsters & Critics' 2018 cast rundown agrees). Wikipedia gives Britt Ahart, Larry Roberts, Brooke Whipple and Nicole Apelian ages one year younger. Days and placement come from Wikipedia. Monsters & Critics independently confirms Sam 60, Britt 56 and Larry 41. Alone Wiki (alone.fandom.com) blocked automated access (HTTP 403/402), so it could not be used as a cross-check.",
+  "sources": [
+    "https://www.history.com/shows/alone/cast/season-5",
+    "https://www.history.com/shows/alone/cast/sam-larson-redemption",
+    "https://www.history.com/shows/alone/cast/britt-ahart-redemption",
+    "https://www.history.com/shows/alone/cast/larry-roberts-redemption",
+    "https://www.history.com/shows/alone/cast/dave-nessia-redemption",
+    "https://www.history.com/shows/alone/cast/randy-champagne-redemption",
+    "https://www.history.com/shows/alone/cast/brooke-whipple-redemption",
+    "https://www.history.com/shows/alone/cast/jesse-bosdell-redemption",
+    "https://www.history.com/shows/alone/cast/nicole-apelian-redemption",
+    "https://www.history.com/shows/alone/cast/brad-richardson-redemption",
+    "https://www.history.com/shows/alone/cast/carleigh-fairchild-redemption",
+    "https://www.history.com/shows/alone/cast/dave-nessia",
+    "https://www.history.com/shows/alone/season-5",
+    "https://en.wikipedia.org/wiki/Alone_season_5",
+    "https://en.wikipedia.org/wiki/Alone_season_1",
+    "https://en.wikipedia.org/wiki/Alone_season_2",
+    "https://en.wikipedia.org/wiki/Alone_season_3",
+    "https://en.wikipedia.org/wiki/List_of_Alone_episodes",
+    "https://epguides.com/Alone/",
+    "https://www.monstersandcritics.com/tv/get-the-complete-rundown-as-unforgiving-northern-mongolia-awaits-alone-contestants/",
+    "https://www.monstersandcritics.com/tv/alone-winner-sam-larsons-emotional-message-to-wife-ahead-of-reunion-special/"
+  ],
+  "contestants": [
+    {
+      "slug": "sam-larson",
+      "name": "Sam Larson",
+      "age": 25,
+      "hometown": "Lincoln, Nebraska",
+      "occupation": "Wilderness Skills Instructor",
+      "previous_seasons": [
+        1
+      ],
+      "placement": 1,
+      "days": 60,
+      "exit": "Won",
+      "items": [
+        "Saw",
+        "Axe",
+        "Pot",
+        "Ferro rod",
+        "Multitool",
+        "Food Ration",
+        "Food ration",
+        "Sleeping bag",
+        "Paracord",
+        "Trapping wire"
+      ],
+      "items_source": "https://www.history.com/shows/alone/cast/sam-larson-redemption",
+      "bio": "Sam is an author and outdoor educator from Lincoln, Nebraska, who teaches wilderness living classes ranging from canoeing to processing animals. He was runner-up in Season 1 after 55 days on Vancouver Island. He had two children between seasons: a son born soon after he got home, and a daughter born just days before he left for Mongolia.",
+      "notes": "Sam said on Facebook after the finale that he lost about 50 pounds over the 60 days (quoted by Monsters & Critics). His list has two food rations, which matches Monsters & Critics' 'double food rations'."
+    },
+    {
+      "slug": "britt-ahart",
+      "name": "Britt Ahart",
+      "age": 42,
+      "hometown": "Mantua, Ohio",
+      "occupation": "Accountant",
+      "previous_seasons": [
+        3
+      ],
+      "placement": 2,
+      "days": 56,
+      "exit": "Tapped out, missed family",
+      "items": [
+        "Knife",
+        "Multitool",
+        "Paracord",
+        "Fishing line and hooks",
+        "Pot",
+        "Ferro Rod",
+        "Sleeping Bag",
+        "Bow and arrows",
+        "Folding saw",
+        "Trapping wire"
+      ],
+      "items_source": "https://www.history.com/shows/alone/cast/britt-ahart-redemption",
+      "bio": "Britt is an accountant from Mantua, Ohio, who spent 35 days in Patagonia on Season 3 and said the experience changed him physically, mentally and spiritually. Looking back, he felt he had fought against nature there. He came to Mongolia planning to work with the land instead.",
+      "notes": "Age is from History.com's Season 5 cast page; Wikipedia's Season 5 table gives 41. His History.com list has no food ration."
+    },
+    {
+      "slug": "larry-roberts",
+      "name": "Larry Roberts",
+      "age": 47,
+      "hometown": "Rush City, Minnesota",
+      "occupation": "Electrician",
+      "previous_seasons": [
+        2
+      ],
+      "placement": 3,
+      "days": 41,
+      "exit": "Tapped out, missed family",
+      "items": [
+        "Knife",
+        "Sleeping bag",
+        "Pot",
+        "Ferro rod",
+        "Paracord",
+        "Saw",
+        "Fishing line and hooks",
+        "Trapping wire",
+        "Food ration",
+        "Food ration"
+      ],
+      "items_source": "https://www.history.com/shows/alone/cast/larry-roberts-redemption",
+      "bio": "Larry is an electrician in the Minneapolis area who was runner-up in Season 2 after 64 days on Vancouver Island. He has been married for 28 years, has two grown children, and teaches at a survival school as well as running his own classes. He returned hoping to get past the breaking point that made him tap out the first time.",
+      "notes": "Age is from History.com's Season 5 cast page; Wikipedia's Season 5 table gives 46. His list has two food rations, which matches Monsters & Critics."
+    },
+    {
+      "slug": "dave-nessia",
+      "name": "Dave Nessia",
+      "age": 50,
+      "hometown": "Salt Lake City, Utah",
+      "occupation": "Former bushcraft/survival instructor",
+      "previous_seasons": [
+        3
+      ],
+      "placement": 4,
+      "days": 36,
+      "exit": "Tapped out, felt it was the right time",
+      "items": [
+        "Axe",
+        "Sleeping bag",
+        "Pot",
+        "Ferro rod",
+        "Fishing line and hooks",
+        "bow and arrows",
+        "Gill net",
+        "Trapping wire",
+        "Knife",
+        "Food ration"
+      ],
+      "items_source": "https://www.history.com/shows/alone/cast/dave-nessia-redemption",
+      "bio": "Dave fell in love with the outdoors at eight and later taught desert survival at the Boulder Outdoor Survival School, living at times in a cave, a pit house and a felted yurt. After 73 days in Patagonia on Season 3, he quit his bushcraft-teaching job of six years and moved into his truck. He then took up television consulting and fly fishing.",
+      "notes": "History.com's Season 5 page gives no age, hometown or occupation, so age (50) and hometown come from Wikipedia's Season 5 table. The occupation is our summary of his History.com bios, not an official title. His Season 5 item list on History.com is word-for-word the same as his Season 3 list (https://www.history.com/shows/alone/cast/dave-nessia), even the lowercase 'bow and arrows', so it may have been copied over. We found no independent source for his Season 5 kit. Wikipedia gives his reason for leaving as it 'just felt \"right\"'."
+    },
+    {
+      "slug": "randy-champagne",
+      "name": "Randy Champagne",
+      "age": 31,
+      "hometown": "Boulder, Utah",
+      "occupation": "Wilderness Skills Instructor",
+      "previous_seasons": [
+        2
+      ],
+      "placement": 5,
+      "days": 35,
+      "exit": "Tapped out, loneliness",
+      "items": [
+        "Knife",
+        "Axe",
+        "Sleeping bag",
+        "Cooking pot",
+        "Bow and arrows",
+        "Trapping wire",
+        "Fishing line and hooks",
+        "Ferro rod and striker",
+        "Saw",
+        "Food ration"
+      ],
+      "items_source": "https://www.history.com/shows/alone/cast/randy-champagne-redemption",
+      "bio": "Randy lives in Boulder, Utah, in summer and Flagstaff, Arizona, in winter. He has taught at the Boulder Outdoor Survival School for nine years, focusing on primitive hunting and trapping and on living with stone-age tools. Lack of food and company ended his Season 2 run on Vancouver Island after 21 days.",
+      "notes": "History.com notes he winters in Flagstaff, Arizona. Wikipedia gives his reason as 'Lonely', and TV Fanatic said he missed being part of a community."
+    },
+    {
+      "slug": "brooke-whipple",
+      "name": "Brooke Whipple",
+      "age": 46,
+      "hometown": "Fox, Alaska / Reed City, Michigan",
+      "occupation": "Outdoor Educator",
+      "previous_seasons": [
+        4
+      ],
+      "placement": 6,
+      "days": 28,
+      "exit": "Tapped out, loneliness",
+      "items": [
+        "Axe",
+        "Saw",
+        "Sleeping bag",
+        "Fishing line and hooks",
+        "Ferro rod",
+        "Multitool",
+        "Pot",
+        "Bow and arrows",
+        "Food ration",
+        "Trapping wire"
+      ],
+      "items_source": "https://www.history.com/shows/alone/cast/brooke-whipple-redemption",
+      "bio": "Brooke spends winters in Reed City, Michigan, and summers in Fox, Alaska, and has taught thousands of children and adults about exploring the outdoors. She and her husband Dave, married 19 years with two children, lasted 49 days together in Season 4. In Mongolia she competed on her own for the first time.",
+      "notes": "Age is from History.com's Season 5 cast page; Wikipedia's Season 5 table gives 45. Wikipedia gives only Fox, Alaska as her hometown."
+    },
+    {
+      "slug": "jesse-bosdell",
+      "name": "Jesse Bosdell",
+      "age": 32,
+      "hometown": "Skowhegan, Maine",
+      "occupation": "Retired Green Beret",
+      "previous_seasons": [
+        4
+      ],
+      "placement": 7,
+      "days": 24,
+      "exit": "Medically evacuated, severe constipation",
+      "items": [
+        "Sleeping bag",
+        "Knife",
+        "Ferro rod",
+        "Food ration",
+        "Canteen",
+        "Pot",
+        "Bow and arrows",
+        "Fishing line and hooks",
+        "Saw",
+        "Axe"
+      ],
+      "items_source": "https://www.history.com/shows/alone/cast/jesse-bosdell-redemption",
+      "bio": "Jesse is a retired Green Beret whose Season 4 run with his brother Shannon ended on day 5, before they ever met up. Since then he has been studying biomedical engineering at the University of Maine, farming, working as a woodworking finisher and acting at his hometown theater. He and his younger brother also keep bees, hoping to make mead.",
+      "notes": "Wikipedia gives the reason as constipation with a possible fecal impaction."
+    },
+    {
+      "slug": "nicole-apelian",
+      "name": "Nicole Apelian",
+      "age": 48,
+      "hometown": "Raymond, Washington",
+      "occupation": "Wilderness Living Skills Instructor",
+      "previous_seasons": [
+        2
+      ],
+      "placement": 8,
+      "days": 9,
+      "exit": "Medically evacuated, multiple sclerosis flare-up",
+      "items": [
+        "Knife",
+        "Saw",
+        "Sleeping bag",
+        "Ferro rod",
+        "Multitool",
+        "Pot",
+        "Fishing line and hooks",
+        "Gill net",
+        "Trapping wire",
+        "Food ration"
+      ],
+      "items_source": "https://www.history.com/shows/alone/cast/nicole-apelian-redemption",
+      "bio": "Nicole is a biologist who earned her doctorate while working with the San Bushmen of southern Africa, where she also tracked and studied lions. She teaches wilderness living skills, makes herbal medicines, and has managed multiple sclerosis since her diagnosis in 2000. She lasted 57 days on Vancouver Island in Season 2.",
+      "notes": "Age is from History.com's Season 5 cast page; Wikipedia's Season 5 table gives 47. Her Season 2 hometown was listed as Portland, Oregon (Wikipedia). Monsters & Critics said she packed 'a gill net and extra food rations', but History.com lists only one 'Food ration'. Wikipedia gives the reason as an 'MS attack'."
+    },
+    {
+      "slug": "brad-richardson",
+      "name": "Brad Richardson",
+      "age": 24,
+      "hometown": "Fox Lake, Illinois",
+      "occupation": "Blacksmith",
+      "previous_seasons": [
+        4
+      ],
+      "placement": 9,
+      "days": 7,
+      "exit": "Tapped out, found no food",
+      "items": [
+        "Axe",
+        "Saw",
+        "Knife",
+        "Trapping wire",
+        "Fishing line and hooks",
+        "Bow and arrows",
+        "Sleeping bag",
+        "Ferro rod",
+        "Frying pan",
+        "Food Ration"
+      ],
+      "items_source": "https://www.history.com/shows/alone/cast/brad-richardson-redemption",
+      "bio": "Brad is a blacksmith from Fox Lake, Illinois, whose first try at Alone ended on day 1 of Season 4 when his brother Josh was injured. Since then he has kept practicing primitive skills around the Midwest and the southern boreal forest. He forges knives and tools in a business with his siblings and makes bushcraft and blacksmithing videos.",
+      "notes": "Monsters & Critics confirms he took a frying pan instead of a pot. Wikipedia gives the reason as 'Had no food the whole time'."
+    },
+    {
+      "slug": "carleigh-fairchild",
+      "name": "Carleigh Fairchild",
+      "age": 30,
+      "hometown": "Anchorage, Alaska",
+      "occupation": "Carpenter",
+      "previous_seasons": [
+        3
+      ],
+      "placement": 10,
+      "days": 5,
+      "exit": "Medically evacuated, fish hook stuck in hand",
+      "items": [
+        "Paracord",
+        "Saw",
+        "Sleeping bag",
+        "Pot",
+        "Ferro rod",
+        "Canteen",
+        "Fishing line and hooks",
+        "Bow and arrows",
+        "Knife",
+        "Food ration"
+      ],
+      "items_source": "https://www.history.com/shows/alone/cast/carleigh-fairchild-redemption",
+      "bio": "Carleigh has studied survival skills since her teens and has also trained in NIASZIIH Healing in recent years. She was runner-up in Season 3, lasting 86 days in Patagonia before trouble catching fish and holding her weight got her pulled. She came to Mongolia hoping to hunt and gather enough to stay for the long haul.",
+      "notes": "Her Season 3 hometown was listed as Edna Bay, Alaska (Wikipedia). Interviews and recaps say a fish hook got lodged in her hand while she was unhooking a fish, and she called for help about a day later."
+    }
+  ]
+}

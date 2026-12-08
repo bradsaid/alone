@@ -1,0 +1,146 @@
+{
+  "slug": "frozen",
+  "series": "Alone: Frozen",
+  "season": 1,
+  "year": 2022,
+  "premiere_date": "2022-08-11",
+  "location": "North Atlantic coast of Labrador, Newfoundland and Labrador (no more specific site published)",
+  "location_short": "Labrador Coast",
+  "country": "Canada",
+  "episodes": 8,
+  "contestant_count": 6,
+  "prize": "$500,000",
+  "winner": "Woniya Thibeault",
+  "winner_days": 50,
+  "summary": "Six veterans of earlier seasons were brought back and dropped on Labrador's windswept North Atlantic coast just as winter arrived, with a fixed 50-day finish line instead of the usual last-person-standing format. The $500,000 was to be split among everyone who made it to day 50, but only Woniya Thibeault did, making her the first woman to win an American Alone season after the final three were all women.",
+  "notes": "Wikipedia lists 8 episodes (Aug 11 - Sep 22, 2022); History.com's show page counts 9, apparently including the 'Before the Freeze' preview special. History.com's Frozen cast pages give age, state and profession but, unlike main-season pages, no 10-item lists; only Woniya Thibeault's list was found (third-party compilation). Alone Wiki (alone.fandom.com) could not be loaded (bot protection), so it was not used for cross-checks.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Alone:_Frozen",
+    "https://www.history.com/shows/alone-frozen",
+    "https://www.history.com/shows/alone-frozen/cast",
+    "https://www.trueprepper.com/alone-gear-list/",
+    "https://survivalstoic.com/alone-gear-list/",
+    "https://www.showbizjunkies.com/tv/alone-frozen-season-1-episode-1-recap-50-day-freeze/",
+    "https://www.showbizjunkies.com/tv/alone-frozen-season-1-episode-5-recap/",
+    "https://www.showbizjunkies.com/tv/alone-frozen-season-1-episode-7-recap/",
+    "https://www.cheatsheet.com/entertainment/alone-frozen-premiere-recap-spoiler-taps-out-5-days.html",
+    "https://www.postapocalypticmedia.com/alone-frozen-finale-episode-8-recap-and-review/",
+    "https://www.realityblurred.com/realitytv/2022/09/alone-frozen-winner-woniya-thibeault/",
+    "https://www.looper.com/1067676/alone-frozen-facts-to-know-so-youre-not-left-out-in-the-cold/"
+  ],
+  "contestants": [
+    {
+      "slug": "woniya-thibeault",
+      "name": "Woniya Thibeault",
+      "age": 45,
+      "hometown": "Grass Valley, California",
+      "occupation": "Ancestral skills teacher (Buckskin Revolution)",
+      "placement": 1,
+      "days": 50,
+      "exit": "Won",
+      "previous_seasons": [
+        6
+      ],
+      "items": [
+        "Axe – Camp Axe",
+        "Bow & Arrows",
+        "Ferro Rod – 1/2″ x 6″",
+        "Fishing Kit",
+        "Multitool – Leatherman Surge, Modified",
+        "Pot – 6 Quart",
+        "Rations – 2 pounds Pemmican",
+        "Saw – Silky Katanaboy 500 Folding Saw, Modified (sharpened spine)",
+        "Sleeping Bag",
+        "Snare Wire"
+      ],
+      "items_source": "https://www.trueprepper.com/alone-gear-list/",
+      "bio": "Raised in the Sierra Nevada foothills, Woniya teaches hide tanning, buckskin sewing, basketry and other ancestral crafts across the U.S. through her business Buckskin Revolution. She was runner-up on Season 6 after 73 days and returned wanting to see how much comfort and sustainability she could build in a wild place. Her 50-day finish made her the first woman to win an American Alone season.",
+      "notes": "History.com's Frozen cast page lists no items (it only says she planned to bring real snare wire this time), so the list comes from TruePrepper, a fan gear compilation; Self Reliance Outfitters repeats the same list, and SurvivalStoic gives a similar list without brand details while stating her official 10 items were never published. TruePrepper also says she used an unravelled sweater instead of paracord for cordage. Hometown: Wikipedia says Grass Valley, CA; History.com gives only 'California'. Age 45 per History.com and Wikipedia; Looper describes her as 47."
+    },
+    {
+      "slug": "michelle-finn",
+      "name": "Michelle Finn",
+      "age": 47,
+      "hometown": "Cherryfield, Maine",
+      "occupation": "Educational consultant",
+      "placement": 2,
+      "days": 38,
+      "exit": "Tapped out over worries that campfire smoke was damaging her eye",
+      "previous_seasons": [
+        8
+      ],
+      "items": null,
+      "items_source": null,
+      "bio": "Michelle grew up outdoors on the Maine coast and earned a teaching degree, then put bushcraft first, including nearly two years living in a semi-underground primitive shelter. She later taught Siberian Yup'ik children on a remote island off Nome, Alaska, and now works as an educational consultant while restoring an 1820s farmhouse in rural Maine. After 21 days on Season 8, she was Frozen's runner-up.",
+      "notes": "No item list found: History.com's Frozen page lists none and no fan compilation covering her Frozen kit was found. Recaps show her using a bow, snares and a pot, but that is not a full list. Hometown: Wikipedia says Cherryfield, ME; History.com gives only 'Maine'. Day 38 per Wikipedia, matching recaps."
+    },
+    {
+      "slug": "callie-russell",
+      "name": "Callie Russell",
+      "age": 33,
+      "hometown": "Flathead Valley, Montana",
+      "occupation": "Ancestral living skills instructor",
+      "placement": 3,
+      "days": 26,
+      "exit": "Tapped out after her snares stayed empty, as she had promised herself she would",
+      "previous_seasons": [
+        7
+      ],
+      "items": null,
+      "items_source": null,
+      "bio": "Callie has lived mostly outdoors since 2010, under tarps and canvas and in caves, and for several years traveled with a herd of pack goats she raised. She teaches ancestral living skills, tans hides through her business Montannery, and has worked tracking mountain lions and packing goats for hunters. A Season 7 alum, she finished third in Frozen.",
+      "notes": "No item list found: History.com's Frozen page only jokes that she wished a goat could count as one of her 10 items. A Flathead Beacon gear list for her appears to describe her Season 7 kit, not Frozen, so it was not used. Hometown: Wikipedia says Flathead Valley, MT; History.com gives only 'Montana'. Day 26 per Wikipedia; the Showbiz Junkies episode 7 recap puts her exit at '24 Days Left', which matches."
+    },
+    {
+      "slug": "amos-rodriguez",
+      "name": "Amós Rodriguez",
+      "age": 42,
+      "hometown": "Indianapolis, Indiana",
+      "occupation": "Ancestral skills instructor",
+      "placement": 4,
+      "days": 19,
+      "exit": "Tapped out to protect his health, doubting game would get any easier to find",
+      "previous_seasons": [
+        7
+      ],
+      "items": null,
+      "items_source": null,
+      "bio": "Amós grew up in El Salvador during its civil war, hiking and hunting among Central America's hills and volcanoes, and afterward helped rural communities recover from the violence. He finished his education in the U.S. on a scholarship and now teaches primitive hunting and the psychology of survival, along with land-management consulting. He came back from Season 7 and lasted 19 days in Frozen.",
+      "notes": "No item list found: History.com's Frozen page lists none. Recaps show him using a bow and arrows, snares and a pot on screen, but that is not a full list. Hometown: Wikipedia says Indianapolis, IN; History.com gives only 'Indiana'. Day 19 per Wikipedia; the Showbiz Junkies episode 5 recap puts his exit at '31 Days Left', which matches. He also competed in Alone: The Skills Challenge (2022)."
+    },
+    {
+      "slug": "greg-ovens",
+      "name": "Greg Ovens",
+      "age": 58,
+      "hometown": "Canal Flats, British Columbia",
+      "occupation": "Survival content creator",
+      "placement": 5,
+      "days": 6,
+      "exit": "Tapped out from anxiety that brought back his Patagonia ordeal",
+      "previous_seasons": [
+        3
+      ],
+      "items": null,
+      "items_source": null,
+      "bio": "Greg is a self-taught woodsman who made his first bow-drill fire at 13 and has spent about 40 years learning bushcraft, wild edibles and his own hunting and trapping methods. Since his Season 3 run in Patagonia he has shared survival skills on YouTube and lives in a teepee with his dog. He left Frozen on day 6.",
+      "notes": "No item list found: History.com's Frozen page lists none. A Showbiz Junkies recap shows him with a fishing handline, a pot and a down sleeping bag, but that is not a full list. Hometown: Wikipedia says Canal Flats, BC; History.com gives only 'British Columbia'. Day 6 per Wikipedia, matching a Post Apocalyptic Media recap."
+    },
+    {
+      "slug": "mark-dambrosio",
+      "name": "Mark D'Ambrosio",
+      "age": 37,
+      "hometown": "Ridgefield, Washington",
+      "occupation": "Outdoor lifestyle and wine entrepreneur",
+      "placement": 6,
+      "days": 5,
+      "exit": "Tapped out because he wanted to be home with his young son",
+      "previous_seasons": [
+        7
+      ],
+      "items": null,
+      "items_source": null,
+      "bio": "Mark joined the Marine Corps at 22 and spent nearly a decade in reconnaissance and sniper units. In 2017 he founded International Mountain Survival, which teaches shooting, hunting and survival, and after Season 7 he started The Woodsman Selection, a Washington winery with an outdoors theme. He was the first to leave Frozen, on day 5.",
+      "notes": "No item list found: History.com's Frozen page lists none. Hometown conflict: History.com's Frozen page says Ridgefield, WA (used here), while Wikipedia says Vancouver, WA. Day 5 per Wikipedia; Cheatsheet and Showbiz Junkies ('45 Days Left') agree."
+    }
+  ]
+}

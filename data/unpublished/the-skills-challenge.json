@@ -1,0 +1,145 @@
+{
+  "slug": "the-skills-challenge",
+  "series": "Alone: The Skills Challenge",
+  "season": 1,
+  "year": 2022,
+  "premiere_date": "2022-08-04",
+  "location": "Each competitor's own home terrain, self-filmed (states include Arizona, Georgia, Idaho, Indiana, Montana, Oregon and Washington)",
+  "country": "United States",
+  "episodes": 12,
+  "contestant_count": 7,
+  "prize": "None",
+  "winner": null,
+  "winner_days": null,
+  "summary": "Rather than a test of endurance, each roughly 20-minute episode had three Alone alumni spend three days on a bushcraft build, such as a bridge, an oven or a raft, on their own home ground, filming themselves. A fourth alum set the challenge and three judging criteria, chose a small identical tool set and picked the winner, and the same seven veterans rotated between competing and judging. There was no prize, no elimination and no overall champion, and nobody brought a personal item list.",
+  "notes": "Included because it is a History-channel Alone spin-off with competing contestants, although it doesn't match the survival format. Placement, days and winner are null because the show had no overall ranking or survival clock (episode 12 was a 48-hour pocket-items survival). Contestants are listed by number of challenge wins, then alphabetically. Premiere: History.com and Wikipedia's episode table say Aug 4, 2022, while Wikipedia's infobox says Aug 5. History.com lists episode 12 as Jun 10, 2023, but Wikipedia says Oct 20, 2022. Wikipedia's results grid (one judge and three competitors per episode) matches every History.com episode description that names participants. Alone Wiki (alone.fandom.com) could not be loaded (bot protection).",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Alone:_The_Skills_Challenge",
+    "https://www.history.com/shows/alone-the-skills-challenge",
+    "https://www.history.com/shows/alone-the-skills-challenge/cast",
+    "https://www.history.com/shows/alone-the-skills-challenge/season-1",
+    "https://www.showbizjunkies.com/tv/alone-spinoffs-frozen-skills-challenge/"
+  ],
+  "contestants": [
+    {
+      "slug": "callie-north",
+      "name": "Callie North",
+      "age": 33,
+      "hometown": "Washington",
+      "occupation": "Folk herbalist / mother",
+      "placement": null,
+      "days": null,
+      "exit": "Not applicable: no eliminations (6 challenges, 4 wins, judged 2)",
+      "previous_seasons": [
+        3
+      ],
+      "items": [],
+      "items_source": "https://en.wikipedia.org/wiki/Alone:_The_Skills_Challenge",
+      "bio": "Callie is a Pacific Northwest folk herbalist, artist and teacher who spent 72 days filming herself in Patagonia on Season 3. She co-owns Northsea Apothecary and lives off-grid in Washington with her partner Randy, an alum of Seasons 2 and 5, and their daughter. She won four builds, more than anyone else in the series.",
+      "notes": "No personal item list: in each episode the judging alum chose an identical tool set for all three competitors, so items is empty. Per-episode results and tools (from Wikipedia): Ep 1 Earth Shelter: judge; Ep 2 Bushcraft Bridge: won (tools: saw, manila rope, auger, parang); Ep 4 Wilderness Oven: won (tools: machete, saw, canvas tarp); Ep 5 Wilderness Watercraft: lost (tools: saw, knife, bankline, plastic tarp); Ep 9 Floating Shelter: won (tools: parang, saw, paracord); Ep 10 Nature-Powered Rotisserie: won (tools: multi-tool, hemp twine); Ep 11 Large Game Projectiles: lost (tools: ferro rod, artificial sinew, sami knife); Ep 12 Pocket Survival: judge. Age, state and profession are from History.com (https://www.history.com/shows/alone-the-skills-challenge/cast/); only a state was published, not a town."
+    },
+    {
+      "slug": "jordan-jonas",
+      "name": "Jordan Jonas",
+      "age": 39,
+      "hometown": "Montana",
+      "occupation": "Wilderness expedition guide",
+      "placement": null,
+      "days": null,
+      "exit": "Not applicable: no eliminations (4 challenges, 3 wins, judged 2)",
+      "previous_seasons": [
+        6
+      ],
+      "items": [],
+      "items_source": "https://en.wikipedia.org/wiki/Alone:_The_Skills_Challenge",
+      "bio": "Jordan grew up on an Idaho farm, rode freight trains as a young man and spent about five years living with fur trappers and Evenki reindeer herders in Siberia. He won Season 6 after building up more food than any contestant before him, including a moose, and now guides wilderness expeditions. He won three of his four challenges.",
+      "notes": "No personal item list: in each episode the judging alum chose an identical tool set for all three competitors, so items is empty. Per-episode results and tools (from Wikipedia): Ep 1 Earth Shelter: lost (tools: axe, shovel, saw, plastic tarp); Ep 3 Smoke-Free, Bone-Dry Shelter: won (tools: multi-tool, paracord, saw blade); Ep 6 Elevated Shelter with Food Storage: won (tools: knife, saw, paracord, canvas tarp); Ep 7 Supersized Deadfall Trap: won (tools: kukri, bankline, animal bones); Ep 8 Fishing Kit & Smoker: judge; Ep 9 Floating Shelter: judge. Age, state and profession are from History.com (https://www.history.com/shows/alone-the-skills-challenge/cast/); only a state was published, not a town."
+    },
+    {
+      "slug": "joel-van-der-loon",
+      "name": "Joel Van Der Loon",
+      "age": 37,
+      "hometown": "Oregon",
+      "occupation": "Primitive skills school owner",
+      "placement": null,
+      "days": null,
+      "exit": "Not applicable: no eliminations (5 challenges, 2 wins, judged 1)",
+      "previous_seasons": [
+        7
+      ],
+      "items": [],
+      "items_source": "https://en.wikipedia.org/wiki/Alone:_The_Skills_Challenge",
+      "bio": "Joel grew up in South Africa and lived off-grid in Tanzania, then worked as an engineer on ships while visiting about 40 countries. He runs a wilderness survival school in Oregon and has learned skills from Hadzabe, Maasai and Rama communities. A Season 7 alum, he won two challenges, including the closing Pocket Survival episode.",
+      "notes": "No personal item list: in each episode the judging alum chose an identical tool set for all three competitors, so items is empty. Per-episode results and tools (from Wikipedia): Ep 6 Elevated Shelter with Food Storage: lost (tools: knife, saw, paracord, canvas tarp); Ep 8 Fishing Kit & Smoker: won (tools: paracord, antler tines, pocket-knife, axe head); Ep 9 Floating Shelter: lost (tools: parang, saw, paracord); Ep 10 Nature-Powered Rotisserie: lost (tools: multi-tool, hemp twine); Ep 11 Large Game Projectiles: judge; Ep 12 Pocket Survival: won (tools: none provided; only what was in their pockets). Age, state and profession are from History.com (https://www.history.com/shows/alone-the-skills-challenge/cast/); only a state was published, not a town."
+    },
+    {
+      "slug": "lucas-miller",
+      "name": "Lucas Miller",
+      "age": 39,
+      "hometown": "Arizona",
+      "occupation": "Wilderness therapy guide / survival consultant",
+      "placement": null,
+      "days": null,
+      "exit": "Not applicable: no eliminations (5 challenges, 2 wins, judged 1)",
+      "previous_seasons": [
+        1
+      ],
+      "items": [],
+      "items_source": "https://en.wikipedia.org/wiki/Alone:_The_Skills_Challenge",
+      "bio": "A member of the original Season 1 cast, Lucas now lives on a 20-acre homestead in Arizona's high Sonoran Desert, building with local materials and growing traditional desert crops. He works in wilderness therapy, consults on survival TV and leads Alone-style trips to tropical islands. He won two challenges, including the opening Earth Shelter build.",
+      "notes": "No personal item list: in each episode the judging alum chose an identical tool set for all three competitors, so items is empty. Per-episode results and tools (from Wikipedia): Ep 1 Earth Shelter: won (tools: axe, shovel, saw, plastic tarp); Ep 2 Bushcraft Bridge: lost (tools: saw, manila rope, auger, parang); Ep 5 Wilderness Watercraft: judge; Ep 7 Supersized Deadfall Trap: lost (tools: kukri, bankline, animal bones); Ep 11 Large Game Projectiles: won (tools: ferro rod, artificial sinew, sami knife); Ep 12 Pocket Survival: lost (tools: none provided; only what was in their pockets). Age, state and profession are from History.com (https://www.history.com/shows/alone-the-skills-challenge/cast/); only a state was published, not a town."
+    },
+    {
+      "slug": "clay-hayes",
+      "name": "Clay Hayes",
+      "age": 40,
+      "hometown": "Idaho",
+      "occupation": "Professional bowyer and hunter",
+      "placement": null,
+      "days": null,
+      "exit": "Not applicable: no eliminations (6 challenges, 1 wins, judged 2)",
+      "previous_seasons": [
+        8
+      ],
+      "items": [],
+      "items_source": "https://en.wikipedia.org/wiki/Alone:_The_Skills_Challenge",
+      "bio": "Clay, the Season 8 winner, grew up in the pine woods of northwest Florida and worked as a wildlife biologist before quitting in 2017 to teach primitive bow-building and archery. He homesteads in north Idaho with his wife and two sons. His one win came in the Wilderness Watercraft challenge.",
+      "notes": "No personal item list: in each episode the judging alum chose an identical tool set for all three competitors, so items is empty. Per-episode results and tools (from Wikipedia): Ep 3 Smoke-Free, Bone-Dry Shelter: lost (tools: multi-tool, paracord, saw blade); Ep 4 Wilderness Oven: lost (tools: machete, saw, canvas tarp); Ep 5 Wilderness Watercraft: won (tools: saw, knife, bankline, plastic tarp); Ep 6 Elevated Shelter with Food Storage: lost (tools: knife, saw, paracord, canvas tarp); Ep 7 Supersized Deadfall Trap: judge; Ep 8 Fishing Kit & Smoker: lost (tools: paracord, antler tines, pocket-knife, axe head); Ep 10 Nature-Powered Rotisserie: judge; Ep 12 Pocket Survival: lost (tools: none provided; only what was in their pockets). Age, state and profession are from History.com (https://www.history.com/shows/alone-the-skills-challenge/cast/); only a state was published, not a town."
+    },
+    {
+      "slug": "amos-rodriguez",
+      "name": "Amós Rodriguez",
+      "age": 43,
+      "hometown": "Indiana",
+      "occupation": "Ancestral skills practitioner and instructor",
+      "placement": null,
+      "days": null,
+      "exit": "Not applicable: no eliminations (5 challenges, 0 wins, judged 2)",
+      "previous_seasons": [
+        7
+      ],
+      "items": [],
+      "items_source": "https://en.wikipedia.org/wiki/Alone:_The_Skills_Challenge",
+      "bio": "Amós grew up during El Salvador's civil war, hunting and hiking in Central America's hills and volcanoes, and later helped rural communities rebuild. After earning a scholarship to finish his education in the U.S., he now teaches primitive hunting and the psychology of survival. The Season 7 alum competed five times without a win and also judged two episodes.",
+      "notes": "No personal item list: in each episode the judging alum chose an identical tool set for all three competitors, so items is empty. Per-episode results and tools (from Wikipedia): Ep 1 Earth Shelter: lost (tools: axe, shovel, saw, plastic tarp); Ep 2 Bushcraft Bridge: judge; Ep 3 Smoke-Free, Bone-Dry Shelter: lost (tools: multi-tool, paracord, saw blade); Ep 4 Wilderness Oven: lost (tools: machete, saw, canvas tarp); Ep 6 Elevated Shelter with Food Storage: judge; Ep 10 Nature-Powered Rotisserie: lost (tools: multi-tool, hemp twine); Ep 11 Large Game Projectiles: lost (tools: ferro rod, artificial sinew, sami knife). Age, state and profession are from History.com (https://www.history.com/shows/alone-the-skills-challenge/cast/); only a state was published, not a town. Also competed in Alone: Frozen (2022)."
+    },
+    {
+      "slug": "britt-ahart",
+      "name": "Britt Ahart",
+      "age": 46,
+      "hometown": "Georgia",
+      "occupation": "School bus driver",
+      "placement": null,
+      "days": null,
+      "exit": "Not applicable: no eliminations (5 challenges, 0 wins, judged 2)",
+      "previous_seasons": [
+        3,
+        5
+      ],
+      "items": [],
+      "items_source": "https://en.wikipedia.org/wiki/Alone:_The_Skills_Challenge",
+      "bio": "Britt competed on Seasons 3 and 5 and was runner-up on Season 5, then left office work to drive a school bus so he could spend more time with his family. After moving to Georgia he began teaching beginner outdoor skills to children. He competed five times without a win and judged two episodes.",
+      "notes": "No personal item list: in each episode the judging alum chose an identical tool set for all three competitors, so items is empty. Per-episode results and tools (from Wikipedia): Ep 2 Bushcraft Bridge: lost (tools: saw, manila rope, auger, parang); Ep 3 Smoke-Free, Bone-Dry Shelter: judge; Ep 4 Wilderness Oven: judge; Ep 5 Wilderness Watercraft: lost (tools: saw, knife, bankline, plastic tarp); Ep 7 Supersized Deadfall Trap: lost (tools: kukri, bankline, animal bones); Ep 8 Fishing Kit & Smoker: lost (tools: paracord, antler tines, pocket-knife, axe head); Ep 9 Floating Shelter: lost (tools: parang, saw, paracord). Age, state and profession are from History.com (https://www.history.com/shows/alone-the-skills-challenge/cast/); only a state was published, not a town. History.com's episode 8 description calls him the 'Season 5 runner up'."
+    }
+  ]
+}
