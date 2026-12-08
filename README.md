@@ -1,4 +1,4 @@
-# Alone Gear Guide
+# Alone Gear List
 
 A static fan site for HISTORY's *Alone*: season guides, survivalist profiles, and the 10 items each survivalist brought, with Amazon affiliate links for every item.
 
@@ -74,11 +74,13 @@ Built in, as Amazon requires: the disclosure sentence in every footer, a short n
 2. In the repo: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 3. Every push to `main` then rebuilds and deploys. The first deploy appears at `https://<user>.github.io/<repo>/`.
 
-The workflow reads the live address from GitHub, so links work at `/<repo>/` now and at the root once you add a domain.
+The workflow reads the live address from GitHub, so links follow whatever domain Pages is serving.
 
-### Adding the custom domain later
+### Custom domain
 
-1. In **Settings → Pages → Custom domain**, enter the domain and save. Tick **Enforce HTTPS** once the certificate is issued.
-2. At your DNS provider, point the apex domain at GitHub Pages: A records `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`, plus a `www` CNAME to `<user>.github.io`.
-3. Update `site_url` (and set `base_path` to `""`) in `site.config.json` so local builds match. Deploys pick up the new address on their own.
-4. Submit `https://<domain>/sitemap.xml` in Google Search Console.
+Live at **https://alonegearlist.com** (registered at GoDaddy). The old `https://bradsaid.github.io/alone/` redirects there.
+
+1. **Settings → Pages → Custom domain** is set to `alonegearlist.com`, with **Enforce HTTPS** on once the certificate is issued.
+2. GoDaddy DNS: A records `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` on `@`, plus a `www` CNAME to `bradsaid.github.io`.
+3. `site.config.json` has `site_url` set to the domain, `base_path` set to `""` and `cname` set, so local builds match production.
+4. Submit `https://alonegearlist.com/sitemap.xml` in Google Search Console.

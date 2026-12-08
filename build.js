@@ -3,7 +3,7 @@
 // reads data/ and src/ and writes the finished site to dist/.
 //
 // Environment overrides (the GitHub Pages workflow sets the first two):
-//   SITE_URL   absolute site address, e.g. https://alonefan.com
+//   SITE_URL   absolute site address, e.g. https://alonegearlist.com
 //   BASE_PATH  path prefix when served from a subfolder, e.g. /alone ("" on a custom domain)
 //   AMAZON_TAG Amazon Associates tracking ID
 'use strict';
