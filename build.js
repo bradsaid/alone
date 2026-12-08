@@ -884,6 +884,18 @@ ${pages.filter((pg) => !pg.noindex).map((pg) => `  <url><loc>${esc(abs(pg.path))
   // ---------- product review page (local only, not deployed) ----------
   if (allProducts.length) {
     const statusOf = (pr) => !pr.asin ? 'no ASIN' : pr.status === 'hold' ? 'hold' : 'live';
+    // "checked" comes from searching each ASIN on amazon.com (see data/products.json).
+    const needsLook = (pr) => pr.checked && (pr.checked.verdict !== 'match' || pr.checked.availability === 'unavailable');
+    const checkedCell = (pr) => {
+      const c = pr.checked;
+      if (!c) return pr.asin ? '<span class="bad">not checked</span>' : '—';
+      const verdict = c.verdict === 'match' ? 'matches' : c.verdict === 'variant' ? 'multi-size or variant listing' : c.verdict;
+      return `<span class="${c.verdict === 'match' ? 'ok' : 'warn'}">${esc(verdict)}</span>`
+        + (c.availability === 'unavailable' ? ` · <span class="bad">unavailable${c.quote ? `: “${esc(c.quote)}”` : ''}</span>` : '')
+        + (c.listing_title ? `<br><small>Amazon: ${esc(clip(c.listing_title, 140))}</small>` : '')
+        + (c.note ? `<br><small class="note">${esc(c.note)}</small>` : '')
+        + `<br><small>${esc(c.date)}</small>`;
+    };
     const rows = allProducts.slice().sort((a, b) => a.gear.localeCompare(b.gear) || (roleRank[a.role] ?? 2) - (roleRank[b.role] ?? 2)).map((pr) => `<tr class="${statusOf(pr).replace(' ', '-')}">
       <td>${pr.image ? `<img src="../src/assets/${esc(pr.image)}" alt="">` : '—'}</td>
       <td><strong>${esc(pr.gear)}</strong><br><small>${esc(pr.for_raw ? `for "${pr.for_raw}"` : pr.role || '')}</small></td>
@@ -892,13 +904,16 @@ ${pages.filter((pg) => !pg.noindex).map((pg) => `  <url><loc>${esc(abs(pg.path))
       <td>${pr.asin_source && /^https?:/.test(pr.asin_source) ? `<a href="${esc(pr.asin_source)}" target="_blank" rel="noopener">source</a>` : esc(pr.asin_source || '')}</td>
       <td>${pr.brand_url ? `<a href="${esc(pr.brand_url)}" target="_blank" rel="noopener">brand page</a>` : '—'}</td>
       <td>${statusOf(pr)}</td>
+      <td>${checkedCell(pr)}</td>
     </tr>`).join('');
+    const attention = allProducts.filter((pr) => statusOf(pr) === 'live' && needsLook(pr));
     fs.mkdirSync(path.join(ROOT, 'reports'), { recursive: true });
     fs.writeFileSync(path.join(ROOT, 'reports/product-review.html'), `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Product review</title>
-<style>body{font:14px/1.4 system-ui,sans-serif;margin:24px;color:#1c1e1b}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #ddd;padding:8px;vertical-align:top;text-align:left}img{width:90px;height:90px;object-fit:contain;background:#fff;border:1px solid #eee}small{color:#555}.note{color:#a2410f}tr.hold,tr.no-ASIN{background:#fff4e5}</style></head><body>
+<style>body{font:14px/1.4 system-ui,sans-serif;margin:24px;color:#1c1e1b}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #ddd;padding:8px;vertical-align:top;text-align:left}img{width:90px;height:90px;object-fit:contain;background:#fff;border:1px solid #eee}small{color:#555}.note{color:#a2410f}.ok{color:#2f6b3a}.warn{color:#8a5a00}.bad{color:#b3261e;font-weight:600}h2{font-size:16px;margin-top:24px}li{margin:4px 0}tr.hold,tr.no-ASIN{background:#fff4e5}</style></head><body>
 <h1>Product picks: ${allProducts.length} entries</h1>
-<p>Open each ASIN and check that the Amazon page is the product named here and that it can be bought. Links on this page carry no affiliate tag. Set <code>"status": "hold"</code> in data/products.json to take a product off the site. Rows shaded orange are not on the site.</p>
-<table><thead><tr><th>Photo</th><th>Gear</th><th>Product</th><th>ASIN</th><th>Where the ASIN came from</th><th>Brand</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></body></html>`);
+<p>Every ASIN was checked by searching it on amazon.com: the <em>Checked</em> column shows the listing title Amazon gives that ASIN and any “unavailable” notice. Search snapshots can be out of date, so a quick look in a browser settles it. Links on this page carry no affiliate tag. Set <code>"status": "hold"</code> in data/products.json to take a product off the site, or <code>"live"</code> to put it back. Rows shaded orange are not on the site.</p>
+${attention.length ? `<h2>Live on the site but flagged (${attention.length})</h2><ul>${attention.map((pr) => `<li><a href="https://www.amazon.com/dp/${esc(pr.asin)}" target="_blank" rel="noopener">${esc(pr.asin)}</a> ${esc(pr.brand || '')} — ${esc(pr.name)}: ${pr.checked.availability === 'unavailable' ? 'listed as unavailable' : 'multi-size or variant listing'}${pr.checked.note ? ` <small>(${esc(pr.checked.note)})</small>` : ''}</li>`).join('')}</ul>` : ''}
+<table><thead><tr><th>Photo</th><th>Gear</th><th>Product</th><th>ASIN</th><th>Where the ASIN came from</th><th>Brand</th><th>Status</th><th>Checked</th></tr></thead><tbody>${rows}</tbody></table></body></html>`);
   }
 
   // ---------- report ----------

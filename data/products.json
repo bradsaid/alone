@@ -1,5 +1,5 @@
 {
-  "_readme": "Amazon products for each gear type. role: primary (default pick) | alternate | raw (shown for raw items matching for_raw, e.g. \"swiss army\") | used (seen on the show). status: live | hold (kept off the site) | no-asin. used_by: survivalists a source ties to the product; confidence confirmed = brand or survivalist says so, reported = fan gear lists. image is written by scripts/fetch-product-images.js from image_source (the brand's photo). ASINs came from web search and still need a check against Amazon: see reports/product-review.html after a build.",
+  "_readme": "Amazon products for each gear type. role: primary (default pick) | alternate | raw (shown for raw items matching for_raw, e.g. \"swiss army\") | used (seen on the show). status: live | hold (kept off the site) | no-asin. used_by: survivalists a source ties to the product; confidence confirmed = brand or survivalist says so, reported = fan gear lists. image is written by scripts/fetch-product-images.js from image_source (the brand's photo). ASINs came from web search. On 2026-12-08 every ASIN was checked by searching it on amazon.com (results in each product's \"checked\" field). Search snapshots can lag, so rows flagged on reports/product-review.html still deserve a look in a browser.",
   "researched": "2026-12-08",
   "products": [
     {
@@ -20,7 +20,16 @@
       "notes": "Do not confuse with B000CE8RLS (BIGBOY 360 mm Large Teeth 354-36, straight blade) or the Outback Edition 754-36.",
       "used_by": [],
       "image_w": 600,
-      "image_h": 600
+      "image_h": 600,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "Silky Professional BIGBOY 2000 Folding Saw 360mm XL Teeth (356-36) : Patio, Lawn & Garden",
+        "availability": "unknown",
+        "quote": null,
+        "note": ""
+      }
     },
     {
       "id": "silky-katanaboy-500-folding-saw",
@@ -65,7 +74,16 @@
         }
       ],
       "image_w": 600,
-      "image_h": 600
+      "image_h": 600,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "Silky KATANABOY Professional 500mm Folding Saw XL Teeth (403-50)",
+        "availability": "unknown",
+        "quote": null,
+        "note": "Listing snapshots disagree on tooth count/blade material details; product itself matches."
+      }
     },
     {
       "id": "bahco-laplander-396-lap-folding-saw",
@@ -83,7 +101,16 @@
       "brand_url": "https://www.bahco.com/int_en/foldable-pruning-saw-with-2-component-handle-for-dry-wood-plastic-bone-cutting-7-tpi-7-1-2--396-lap.html",
       "asin_source": "WebSearch (allowed_domains amazon.com) query: \"Bahco Laplander folding saw 7-1/2 inch\" -> https://www.amazon.com/Bahco-396-LAP-Laplander-Folding-Inch/dp/B0001IX7OW",
       "notes": "Other Amazon listings for the same saw: B07PVVRDD7 and B009VEGFF0 (frustration-free packaging). Brand page is Cloudflare-protected, so no image captured.",
-      "used_by": []
+      "used_by": [],
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "Bahco BAH396LAP 7-1/2\" Laplander Folding Saw for Trail Maintenance, Wood Processing, and Survival Use, Rust-Protected Blade, Secure Lock, Ergonomic Grip, Ideal Bushcraft and Camping Tool",
+        "availability": "unknown",
+        "quote": null,
+        "note": ""
+      }
     },
     {
       "id": "husqvarna-26-wooden-multi-purpose-axe",
@@ -103,7 +130,16 @@
       "notes": "The Amazon page title oddly also says 'Wetterlings Swedish Forest Axe' and shows no part number; confirm it's the Husqvarna 26-in. Husqvarna's own URL for part 596271301 redirects to the Swedish Style Multi-Purpose Axe page (26 in, 1.87 lb head).",
       "used_by": [],
       "image_w": 600,
-      "image_h": 600
+      "image_h": 600,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "Includes one Husqvarna 26-Inch Wooden Multipurpose Axe with Leather Edge Cover : Wetterlings Swedish Forest Axe : Patio, Lawn & Garden",
+        "availability": "unknown",
+        "quote": null,
+        "note": "Listing model number shown as 576926201, not 596 27 13-01 as in our detail; same 26-inch Husqvarna wooden axe with leather cover."
+      }
     },
     {
       "id": "gransfors-bruks-scandinavian-forest-axe-430",
@@ -130,7 +166,16 @@
         }
       ],
       "image_w": 600,
-      "image_h": 450
+      "image_h": 450,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "Gransfors Bruks Scandinavian Forest Axe 25 Inch, 430 : Sports & Outdoors",
+        "availability": "unknown",
+        "quote": null,
+        "note": ""
+      }
     },
     {
       "id": "gransfors-bruks-small-forest-axe-420",
@@ -150,7 +195,16 @@
       "notes": "Newer duplicate listings seen: B0HMNBJBSW and B0HM7SW7VJ; some listings showed limited stock.",
       "used_by": [],
       "image_w": 600,
-      "image_h": 450
+      "image_h": 450,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "Gransfors Bruks Small Forest Axe 19 Inch, 420 : Sports & Outdoors",
+        "availability": "unknown",
+        "quote": null,
+        "note": "Reviewer warns some sellers are non-US/unauthorized resellers."
+      }
     },
     {
       "id": "crkt-woods-chogan-t-hawk-tomahawk",
@@ -170,7 +224,16 @@
       "notes": "Another Amazon listing (B00I04Q7LO, titled 'Crkt Axe') also appears to be the Woods Chogan; black 2730KS variant is B0C29CRPQL.",
       "used_by": [],
       "image_w": 600,
-      "image_h": 600
+      "image_h": 600,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "CRKT Woods Chogan T-Hawk Outdoor Tomahawk, Gray, 2730",
+        "availability": "unknown",
+        "quote": null,
+        "note": "Search summary said the page's product details name a different ASIN (B00I04Q7LO) and this ASIN appears as a twister variant link; title matches Gray 2730."
+      }
     },
     {
       "id": "gransfors-bruks-wildlife-hatchet-415",
@@ -190,7 +253,16 @@
       "notes": null,
       "used_by": [],
       "image_w": 600,
-      "image_h": 450
+      "image_h": 450,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "Amazon.com : Gransfors Bruks Wildlife Hatchet 13.50 Inch, Axe, 415 : Camping Axes : Sports & Outdoors",
+        "availability": "unknown",
+        "quote": null,
+        "note": ""
+      }
     },
     {
       "id": "husqvarna-13-wooden-hatchet-576926301",
@@ -210,7 +282,16 @@
       "notes": "Unsure: Amazon calls 576926301 a 13\" hatchet, but Husqvarna's site lists 576926301 as the 'Camping axe' (37.5 cm / 14.8 in, 0.5 kg head) and only on non-US sites (brand_url is the Irish page). Husqvarna's current US hatchet is a different part (German Style Hatchet 597627702). B001U6QSZY is a related 576926401 listing.",
       "used_by": [],
       "image_w": 600,
-      "image_h": 600
+      "image_h": 600,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "Amazon.com : Husqvarna 576926301 13\" Wooden Hatchet : Patio, Lawn & Garden",
+        "availability": "unknown",
+        "quote": null,
+        "note": ""
+      }
     },
     {
       "id": "leatherman-wave-18-in-1-multi-tool",
@@ -243,7 +324,16 @@
         }
       ],
       "image_w": 600,
-      "image_h": 600
+      "image_h": 600,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "LEATHERMAN Wave Plus 18-in-1 Multi-Tool, DIY and Outdoors, Stainless Steel",
+        "availability": "unknown",
+        "quote": null,
+        "note": ""
+      }
     },
     {
       "id": "leatherman-surge-21-in-1-heavy-duty-multi-tool",
@@ -282,7 +372,16 @@
         }
       ],
       "image_w": 600,
-      "image_h": 600
+      "image_h": 600,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "LEATHERMAN - Surge Multitool, Stainless Steel with Nylon Sheath",
+        "availability": "unavailable",
+        "quote": "currently unavailable, and Amazon doesn't know when or if it will be back in stock",
+        "note": ""
+      }
     },
     {
       "id": "victorinox-swisstool-spirit-x-multi-tool-with-leather-pouch",
@@ -309,7 +408,16 @@
         }
       ],
       "image_w": 503,
-      "image_h": 600
+      "image_h": 600,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "Victorinox Swiss Tool Spirit X Multi Tool, 24 Functions & Leather Pouch",
+        "availability": "unknown",
+        "quote": null,
+        "note": "One Spanish-language result variant shows a 'Swiss Tool X Plus Ratchet' title under this ASIN; English titles are Spirit X."
+      }
     },
     {
       "id": "victorinox-huntsman-swiss-army-knife",
@@ -329,7 +437,16 @@
       "notes": "Translucent red is B000OT5IH2 / B00EYCD93A; blister pack B001U4Y7ZE. Image URL adds .png to Victorinox's extensionless image link (served as PNG).",
       "used_by": [],
       "image_w": 600,
-      "image_h": 564
+      "image_h": 564,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "Victorinox Huntsman Swiss Army Knife, 15 Functions, Swiss Made Pocket Knife with Large Blade, Screwdriver, Scissors and Wood Saw - Red : Victorinox Swiss Army: Tools & Home Improvement",
+        "availability": "unknown",
+        "quote": null,
+        "note": "Listing part number given as 1.37 (1.3713 family)."
+      }
     },
     {
       "id": "morakniv-garberg-full-tang-knife",
@@ -349,7 +466,16 @@
       "notes": "Carbon/BlackBlade Garberg listings are separate (B0825QDYJP black carbon, B0B5BGGBBL). Brand page is Morakniv's Swedish store (morakniv.com/en was rate-limiting during research).",
       "used_by": [],
       "image_w": 600,
-      "image_h": 600
+      "image_h": 600,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "Amazon.com : Morakniv Garberg Stainless Steel Full-Tang Fixed-Blade Survival Knife With Leather Sheath, 4.3 Inch : Sports & Outdoors",
+        "availability": "unknown",
+        "quote": null,
+        "note": "Page product details reportedly list a different ASIN (B01HZF9FGC); leather-sheath Garberg (S) matches."
+      }
     },
     {
       "id": "morakniv-companion-heavy-duty",
@@ -369,7 +495,16 @@
       "notes": "Other Companion HD (C) listings: B07H5J1DYW (color not stated in title), B01ANJC9EC (Hi-Vis Orange).",
       "used_by": [],
       "image_w": 600,
-      "image_h": 600
+      "image_h": 600,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "Morakniv Companion HeavyDuty (C) Fixed Blade Outdoor Knife Carbon Steel Blade with Sheath Military Green : Sports & Outdoors",
+        "availability": "unknown",
+        "quote": null,
+        "note": ""
+      }
     },
     {
       "id": "morakniv-kansbol",
@@ -381,15 +516,24 @@
       "detail": "Morakniv Kansbol (S), 4.3\" stainless blade, polymer sheath",
       "asin": "B01MRO4XYH",
       "why": "A mid-priced all-round bushcraft knife with a spine ground for ferro rods.",
-      "status": "live",
+      "status": "hold",
       "image": "products/morakniv-kansbol.jpg",
       "image_source": "https://cdn.shopify.com/s/files/1/0936/3426/5353/files/Kansbol_Green_Main_Product_80cec7fe-befd-4e1f-ae5f-c6af73825fbf.webp?v=1757941777",
       "brand_url": "https://www.morakniv.se/products/kansbol-s",
       "asin_source": "WebSearch (allowed_domains amazon.com) query: \"Morakniv Kansbol fixed blade knife multi-mount sheath\" -> https://www.amazon.com/Morakniv-Kansbol-Sandvik-Stainless-4-3-Inch/dp/B01MRO4XYH",
-      "notes": "The Multi-Mount sheath version and color variants (B0B6HX4691, B0CS1J95TD) are separate listings.",
+      "notes": "Held 2026-12-08: Amazon listing shows \"currently unavailable, with no stated date for restocking\" in search results; another pick covers this gear. Set status back to live if it is in stock. The Multi-Mount sheath version and color variants (B0B6HX4691, B0CS1J95TD) are separate listings.",
       "used_by": [],
       "image_w": 600,
-      "image_h": 600
+      "image_h": 600,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "Amazon.com : Morakniv Kansbol Fixed Blade Knife with Sandvik Stainless Steel Blade, 4.3-Inch : Sports & Outdoors",
+        "availability": "unavailable",
+        "quote": "currently unavailable, with no stated date for restocking",
+        "note": ""
+      }
     },
     {
       "id": "morakniv-hook-knife-164",
@@ -409,7 +553,16 @@
       "notes": "Several 164 listings exist: B07RS8G3D1 (no sheath), B07QV11FNC (with leather sheath). Brand page is in Swedish ('Skedkniv 164 – Högerhänt').",
       "used_by": [],
       "image_w": 600,
-      "image_h": 600
+      "image_h": 600,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "Morakniv 164 Right-Handed Stainless Steel Hook Knife For Wood Carving : Arts, Crafts & Sewing",
+        "availability": "unknown",
+        "quote": null,
+        "note": ""
+      }
     },
     {
       "id": "beavercraft-sk1-spoon-carving-hook-knife",
@@ -429,7 +582,16 @@
       "notes": "Left-handed version is B07PCJM1N6. BeaverCraft also sells oak-handle (SK1Oak) and sheathed (SK1S) variants; brand_url is the plain SK1.",
       "used_by": [],
       "image_w": 600,
-      "image_h": 600
+      "image_h": 600,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "BeaverCraft Spoon Carving Hook Knife SK1 - Spoon Carving Tools Right-Handed - Crooked Whittling Knife for Spoons Kuksa Bowls and Cups, Whittling Tools for Beginners and Professional Carvers : Arts, Crafts & Sewing",
+        "availability": "unknown",
+        "quote": null,
+        "note": ""
+      }
     },
     {
       "id": "condor-golok-machete",
@@ -449,7 +611,16 @@
       "notes": "Other Golok listings: B07F69YYFQ, B01MDQMKR5 (CTK410-14HCBL); B007MC3ZNS is the smaller 11\" Pack Golok.",
       "used_by": [],
       "image_w": 600,
-      "image_h": 600
+      "image_h": 600,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "Condor Tool and Knife Golok Outdoor Machete, 14.5-Inch Blade, Walnut Handle",
+        "availability": "unknown",
+        "quote": null,
+        "note": "Listing title says 14.5-inch blade (Q&A says ~14.25\"), our detail says 14\"; same Golok model."
+      }
     },
     {
       "id": "condor-bushcraft-parang-machete",
@@ -469,7 +640,16 @@
       "notes": "B00E90IDV0 is another listing for the same parang; B09WFR86F5 adds a sharpener.",
       "used_by": [],
       "image_w": 600,
-      "image_h": 600
+      "image_h": 600,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "Condor Tool & Knife Bushcraft Parang Machete Knife - Heavy Duty Machete with Sheath - 1075 High Carbon Steel - High Impact Polypropylene Handle - Ballistic Nylon Sheath - 13in Blade - 22.9oz : Patio, Lawn & Garden",
+        "availability": "unavailable",
+        "quote": "one listing shows the item currently unavailable",
+        "note": "Search snapshots conflict: one says currently unavailable, another shows $65.99; model CTK42313HC."
+      }
     },
     {
       "id": "work-sharp-guided-field-sharpener",
@@ -489,7 +669,16 @@
       "notes": "Newer duplicate listings seen (B0CLSZK1N2, B0HMNJ6Z36).",
       "used_by": [],
       "image_w": 600,
-      "image_h": 600
+      "image_h": 600,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "Work Sharp Guided Field Sharpener, Hunting and Fishing Knife Sharpener",
+        "availability": "unknown",
+        "quote": null,
+        "note": "Model WSGFS221."
+      }
     },
     {
       "id": "lansky-puck-dual-grit-axe-and-tool-sharpener",
@@ -509,7 +698,16 @@
       "notes": "Image is from Lansky's own product catalog backend (the product page renders it with JavaScript).",
       "used_by": [],
       "image_w": 600,
-      "image_h": 471
+      "image_h": 471,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "Lansky Puck - Dual Grit Multi-Purpose Sharpener - Blade & Tool Sharpener",
+        "availability": "unknown",
+        "quote": null,
+        "note": "Model LPUCK, 120/280 grits."
+      }
     },
     {
       "id": "fallkniven-dc4-diamond-ceramic-pocket-whetstone",
@@ -529,7 +727,16 @@
       "notes": "Several DC4 listings exist (B00ANUL4UC, B003BUV226); confirm which one is sold by Amazon or the brand.",
       "used_by": [],
       "image_w": 600,
-      "image_h": 600
+      "image_h": 600,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "Fallkniven DC4 Diamond/Ceramic Whetstone : Tools & Home Improvement",
+        "availability": "unknown",
+        "quote": null,
+        "note": ""
+      }
     },
     {
       "id": "cold-steel-special-forces-shovel-with-sheath",
@@ -556,7 +763,16 @@
         }
       ],
       "image_w": 600,
-      "image_h": 600
+      "image_h": 600,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "Cold Steel Special Forces Spetsnaz Shovel CS-92SFS with Medium Carbon Steel Blade, Hickory Handle, and Core-Ex Sheath - 19.68\" / 2mm Thick Blade : Sports & Outdoors",
+        "availability": "unknown",
+        "quote": null,
+        "note": ""
+      }
     },
     {
       "id": "glock-entrenching-tool-with-saw-and-pouch",
@@ -574,7 +790,16 @@
       "brand_url": "https://eu.glock.com/en/Products/GLOCK-Entrenching-tools",
       "asin_source": "WebSearch (allowed_domains amazon.com) query: \"Glock entrenching tool folding shovel with saw\" -> https://www.amazon.com/Glock-Entrenching-Tool-Saw-Pouch/dp/B000KOOUOS",
       "notes": "Glock's EU product page loads its images by script, so no image captured; the US Glock site redirects away from this page.",
-      "used_by": []
+      "used_by": [],
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "Glock Entrenching Tool with Saw and Pouch, Black, : Sports & Outdoors",
+        "availability": "unknown",
+        "quote": null,
+        "note": "Model GLKET17170."
+      }
     },
     {
       "id": "gerber-e-tool-folding-spade-with-serrated-edge",
@@ -594,7 +819,16 @@
       "notes": "Amazon uses Gerber's old model number 30-000075; Gerber's site lists the E-Tool as SKU 1014047.",
       "used_by": [],
       "image_w": 600,
-      "image_h": 600
+      "image_h": 600,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "Gerber E-Tool Tactical Folding Spade, Camping Shovel w/ Serrated Edge, Black",
+        "availability": "unknown",
+        "quote": null,
+        "note": "Several near-identical Gerber titles for the same ASIN; model 30-000075N."
+      }
     },
     {
       "id": "vasgor-1-x-10-scotch-eye-wood-auger-drill-bit",
@@ -606,13 +840,22 @@
       "detail": "VASGOR 1\" x 10\" scotch eye wood auger drill bit",
       "asin": "B08RNC7RWX",
       "why": "A true scotch-eye bit: put a stick through the eye and bore peg holes for shelter frames and furniture.",
-      "status": "live",
+      "status": "hold",
       "image": null,
       "image_source": null,
       "brand_url": null,
       "asin_source": "WebSearch (allowed_domains amazon.com) query: \"scotch eye auger bit 1 inch wood\" -> https://www.amazon.com/VASGOR-Scotch-Auger-Drill-Sharp-Edged/dp/B08RNC7RWX",
-      "notes": "Small Amazon brand with no official website found, so no brand page/image. Review quality not checked (search tool didn't show ratings).",
-      "used_by": []
+      "notes": "Held 2026-12-08: Amazon listing shows \"currently unavailable\" in search results; another pick covers this gear. Set status back to live if it is in stock. Small Amazon brand with no official website found, so no brand page/image. Review quality not checked (search tool didn't show ratings).",
+      "used_by": [],
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "VASGOR 1” x 10” Scotch Eye Wood Auger Drill Bit (Sharp-Edged Scotch Eye) - Hand Auger for Bushcraft Backpack and Camping - Perfect Addition Tool to Survival and Camping Gear Packs",
+        "availability": "unavailable",
+        "quote": "currently unavailable",
+        "note": "Search summary says listing shows currently unavailable."
+      }
     },
     {
       "id": "weyland-bushcraft-settlers-tool",
@@ -630,7 +873,16 @@
       "brand_url": null,
       "asin_source": "WebSearch (allowed_domains amazon.com) query: \"Weyland survival settlers tool scotch eye auger OR Black Raven bushcraft auger\" -> https://www.amazon.com/WEYLAND-Settlers-Bushcraft-Survival-Wrench/dp/B08PCHKVCJ",
       "notes": "Unsure of size: the listing title doesn't state 1\"; Weyland's 1.5\" version has its own ASIN (B0B4V73J7N) and B0CM6LY57C is the 1\"+1.5\" set, so this is probably the 1\". Its auger is short (about 4.5\"). Weyland's site lists only the 1.5\" and Rocket Edition pages, so no exact brand page.",
-      "used_by": []
+      "used_by": [],
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "variant",
+        "listing_title": "WEYLAND Bushcraft Settlers Tool - Scotch Eye Hand Auger",
+        "availability": "unknown",
+        "quote": null,
+        "note": "Listing offers both 1-inch and 1.5-inch sizes, so the 1\" entry is one option of a multi-size listing."
+      }
     },
     {
       "id": "bushcraft-survival-1-x-12-scotch-eye-hand-wood-auger-drill-b",
@@ -648,7 +900,16 @@
       "brand_url": null,
       "asin_source": "WebSearch (allowed_domains amazon.com) query: \"scotch eye auger bit 1 inch wood\" -> https://www.amazon.com/Bushcraft-Survival-Scotch-Backpack-Camping/dp/B09GYFBZJ9",
       "notes": "Small Amazon brand, no official site found. The same brand's 1\" x 10\" is B09QPF6ZV2.",
-      "used_by": []
+      "used_by": [],
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "Bushcraft Survival 1” x 12” Scotch Eye Hand Wood Auger Drill Bit for Bushcraft Backpack and Camping - Perfect Addition Tool to Survival and Camping Gear Packs",
+        "availability": "unknown",
+        "quote": null,
+        "note": "Seller appears to be Camoo; title brand matches our entry."
+      }
     },
     {
       "id": "bayite-1-2-x-6-drilled-ferrocerium-rod",
@@ -679,7 +940,16 @@
           "confidence": "reported",
           "source": "https://www.trueprepper.com/alone-gear-list/"
         }
-      ]
+      ],
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "bayite 1/2 Inch X 6 Inch Large Ferro Rods Ferrocerium Rod Drilled Survival Fire Starter Flint Steel with Toggle Lanyard Hole for Camping Emergency",
+        "availability": "unknown",
+        "quote": null,
+        "note": "Rod only, no striker; one result shows an alternate title 'Flint And Steel'."
+      }
     },
     {
       "id": "bayite-1-2-x-5-xl-drilled-ferro-rod-with-toggle",
@@ -704,7 +974,16 @@
           "confidence": "reported",
           "source": "https://www.trueprepper.com/alone-gear-list/"
         }
-      ]
+      ],
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "bayite Ferro Rods 1/2\" X 5'' XL Survival Fire Starter Drilled Flint Steel Ferrocerium Rod with Toggl",
+        "availability": "unknown",
+        "quote": null,
+        "note": "Title truncated in results; search summary says it is a two-pack, which our detail does not mention."
+      }
     },
     {
       "id": "light-my-fire-swedish-firesteel-2-0-army",
@@ -722,7 +1001,16 @@
       "brand_url": null,
       "asin_source": "WebSearch (allowed_domains amazon.com) query: \"Light My Fire Swedish FireSteel 2.0 Army\" -> https://www.amazon.com/Light-Fire-Swedish-FireSteel-Emergency/dp/B004412IHE",
       "notes": "Search snippet said this listing was currently unavailable. Light My Fire's site now sells a newer 'Swedish FireSteel army 2in1' (lightmyfire.com/products/swedish-firesteel-army-2in1), not the 2.0, so brand_url is null.",
-      "used_by": []
+      "used_by": [],
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "Light My Fire Swedish FireSteel 2.0 Army 12,000 Strike Fire Starter with Emergency Whistle - Orange",
+        "availability": "unavailable",
+        "quote": "currently unavailable, with no stated restock date",
+        "note": "Search summary reports no restock date."
+      }
     },
     {
       "id": "konvoysg-flint-and-steel-kit-carbon-steel-striker",
@@ -742,7 +1030,16 @@
       "notes": "Brand page is KonvoySG's 'Fire Starting Leather Gift Kit - Obsidian Black', which appears to match the Amazon black-leather set. Forum reviews are mixed on striker hardness. The brand photo is a styled shot on wood, not a plain background.",
       "used_by": [],
       "image_w": 600,
-      "image_h": 600
+      "image_h": 600,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "KonvoySG Carbon Steel Fire Striker, English Flint Stone & Char Cloth Traditional Hand Forged Fire Starter with Emergency Tinder Jute Bag - Camping, Hiking, Emergency - Leather Gift Set (BLACK LEATHER)",
+        "availability": "unknown",
+        "quote": null,
+        "note": "A second result shows an alternate title 'The Artisan Heritage Fire Kit' under the same ASIN."
+      }
     },
     {
       "id": "coopers-bay-flint-steel-firestarter-package",
@@ -760,7 +1057,16 @@
       "brand_url": null,
       "asin_source": "WebSearch (allowed_domains amazon.com) query: \"flint and steel fire starting kit char cloth high carbon striker\" -> https://www.amazon.com/Coopers-Bay-Flint-Firestarter-Package/dp/B0C4VCYBWQ",
       "notes": "Coopers Bay's own store didn't show this exact package in search (it lists the striker alone), so brand_url is null; striker-only Amazon listing is B0CCQW1FXZ.",
-      "used_by": []
+      "used_by": [],
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "Coopers Bay Flint & Steel Firestarter Package - Starter Kit - Includes Forged Steel Striker, Flint and Charcloth - Great Package for Learning Primitive Firestarting Skills",
+        "availability": "unknown",
+        "quote": null,
+        "note": "No price or availability in results."
+      }
     },
     {
       "id": "kelty-cosmic-down-0-mummy-sleeping-bag",
@@ -772,15 +1078,24 @@
       "detail": "Kelty Cosmic Down 0 mummy sleeping bag, 550-fill DriDown, Regular",
       "asin": "B08WPD6MKC",
       "why": "A mid-priced 0°F down mummy bag that is widely sold, light to carry, and warm enough for most Alone autumns.",
-      "status": "live",
+      "status": "hold",
       "image": "products/kelty-cosmic-down-0-mummy-sleeping-bag.jpg",
       "image_source": "https://cdn.shopify.com/s/files/1/0663/5379/1152/files/35413524RR_MAIN_Kelty_S24_CosmicDown_0Longjpg__37613.1703187260.1280.1280.jpg?v=1756226404",
       "brand_url": "https://www.kelty.com/products/cosmic-down-0",
       "asin_source": "WebSearch (allowed_domains amazon.com) query: \"Kelty Cosmic 0 degree down sleeping bag\" -> https://www.amazon.com/Kelty-Cosmic-Degree-Down-Sleeping/dp/B08WPD6MKC",
-      "notes": "Unsure: Amazon listing describes the 2021 550-fill model; Kelty's current page (Cosmic Down 0, 2024 photos) may be a newer revision. Several Cosmic 0 listings showed unavailable (B07DL6LXVS, B015GXSORQ are older versions). For Arctic-type seasons a -20°F to -40°F bag would be warmer.",
+      "notes": "Held 2026-12-08: Amazon listing shows \"Currently unavailable. We don't know when or if this item will be back in stock.\" in search results; another pick covers this gear. Set status back to live if it is in stock. Unsure: Amazon listing describes the 2021 550-fill model; Kelty's current page (Cosmic Down 0, 2024 photos) may be a newer revision. Several Cosmic 0 listings showed unavailable (B07DL6LXVS, B015GXSORQ are older versions). For Arctic-type seasons a -20°F to -40°F bag would be warmer.",
       "used_by": [],
       "image_w": 600,
-      "image_h": 600
+      "image_h": 600,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "Kelty Cosmic 0 Down Mummy Sleeping Bag - 550 Fill Duck Down Winter Backpacking Sleeping Bag, Regular",
+        "availability": "unavailable",
+        "quote": "Currently unavailable. We don't know when or if this item will be back in stock.",
+        "note": "Page's internal ASIN field reportedly shows B08MJLNFSF, so this may be a redirected or merged listing."
+      }
     },
     {
       "id": "marmot-trestles-elite-eco-0-synthetic-sleeping-bag",
@@ -792,13 +1107,22 @@
       "detail": "Marmot Trestles Elite Eco 0° synthetic sleeping bag, Regular",
       "asin": "B07L4N7ZN1",
       "why": "A synthetic 0°F bag that keeps insulating when damp, which matters in wet Alone locations.",
-      "status": "live",
+      "status": "hold",
       "image": null,
       "image_source": null,
       "brand_url": null,
       "asin_source": "WebSearch (allowed_domains amazon.com) query: \"Marmot Trestles Elite Eco -20 OR 0 sleeping bag\" -> https://www.amazon.com/Marmot-Trestles-Elite-Sleeping-Orange/dp/B07L4N7ZN1",
-      "notes": "Listing says EN comfort about 15.6°F, limit 2.3°F. B0DT4Z4VG1 is a newer Trestles Elite Eco 0 listing; B07L4PHXYM is Long. marmot.com is behind a bot check, so no brand page/image captured.",
-      "used_by": []
+      "notes": "Held 2026-12-08: Amazon listing shows \"currently unavailable\" in search results; another pick covers this gear. Set status back to live if it is in stock. Listing says EN comfort about 15.6°F, limit 2.3°F. B0DT4Z4VG1 is a newer Trestles Elite Eco 0 listing; B07L4PHXYM is Long. marmot.com is behind a bot check, so no brand page/image captured.",
+      "used_by": [],
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "Marmot Trestles Elite Eco 0° Synthetic Sleeping Bag",
+        "availability": "unavailable",
+        "quote": "currently unavailable",
+        "note": "URL slug says Orange while summary says green; Regular size not confirmed in results."
+      }
     },
     {
       "id": "teton-sports-celsius-xl-25-f-sleeping-bag",
@@ -818,7 +1142,16 @@
       "notes": "TETON's ratings are 'survival' ratings, so comfort is much warmer than -25°F. Heavy and bulky. Brand page shown is the Celsius XL -25°F in green/tan; the Amazon ASIN is the blue left-zip colorway.",
       "used_by": [],
       "image_w": 600,
-      "image_h": 600
+      "image_h": 600,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "Teton Celsius XL -25F Sleeping Bag; Cold Weather Sleeping Bag; Great for Family Camping; Free Compression Sack Blue, Left Zip",
+        "availability": "unknown",
+        "quote": null,
+        "note": "Page's internal ASIN field reportedly shows B00DDP386C; the clp page is a multi-size Celsius parent."
+      }
     },
     {
       "id": "therm-a-rest-z-lite-sol-closed-cell-foam-pad",
@@ -838,7 +1171,16 @@
       "notes": "Blue/Silver Regular appears as B07YLRMQWD; B07CYWX18W and B08G5HMHQH are other Z Lite Sol listings (size not stated); B0CN4R2QS2 is Small.",
       "used_by": [],
       "image_w": 600,
-      "image_h": 600
+      "image_h": 600,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "variant",
+        "listing_title": "Therm-a-Rest Z Lite Sol Camping and Backpacking Sleeping Pad, Blue/Silver, Small - 20 x 51 Inches (another result: ...Limon/Silver, Regular - 20 x 72 Inches)",
+        "availability": "unknown",
+        "quote": null,
+        "note": "Same ASIN is a multi-size/colour listing; first result title shows Small Blue/Silver, a Regular Limon/Silver title also appears."
+      }
     },
     {
       "id": "therm-a-rest-neoair-xtherm-nxt-insulated-air-pad",
@@ -850,15 +1192,24 @@
       "detail": "Therm-a-Rest NeoAir XTherm NXT insulated air pad, Regular (R 7.3), Vapor",
       "asin": "B0BMCTFKH7",
       "why": "A very warm (R 7.3) insulated air pad for frozen ground, if you accept the puncture risk.",
-      "status": "live",
+      "status": "hold",
       "image": "products/therm-a-rest-neoair-xtherm-nxt-insulated-air-pad.jpg",
       "image_source": "https://cdn.shopify.com/s/files/1/0574/0642/3174/files/11633_thermarest_neoair_xtherm_nxt_neptune_regular_angle.jpg?v=1795634030",
       "brand_url": "https://www.thermarest.com/products/neoair-xtherm-nxt-sleeping-pad",
       "asin_source": "WebSearch (allowed_domains amazon.com) query: \"Therm-a-Rest NeoAir XTherm NXT sleeping pad regular\" -> https://www.amazon.com/Therm-Rest-Ultralight-Backpacking-Sleeping/dp/B0BMCTFKH7",
-      "notes": "Neptune-color Regular listings are B0CS4P19QQ and B0D92WR5YM; the brand photo shows Neptune.",
+      "notes": "Held 2026-12-08: Amazon listing shows \"currently unavailable ... doesn't know when or if it will return to stock\" in search results; another pick covers this gear. Set status back to live if it is in stock. Neptune-color Regular listings are B0CS4P19QQ and B0D92WR5YM; the brand photo shows Neptune.",
       "used_by": [],
       "image_w": 600,
-      "image_h": 600
+      "image_h": 600,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "Therm-a-Rest NeoAir XTherm NXT Ultralight Camping and Backpacking Sleeping Pad, Vapor, Regular",
+        "availability": "unavailable",
+        "quote": "currently unavailable ... doesn't know when or if it will return to stock",
+        "note": "R-value 7.3, Vapor, Regular confirmed."
+      }
     },
     {
       "id": "sol-escape-bivvy-with-hood",
@@ -870,15 +1221,24 @@
       "detail": "SOL Escape Bivvy with hood, green, 84 x 31 in",
       "asin": "B00EZEPCB4",
       "why": "A light, breathable, heat-reflecting bivy that keeps a sleeping bag dry and adds warmth.",
-      "status": "live",
+      "status": "hold",
       "image": "products/sol-escape-bivvy-with-hood.jpg",
       "image_source": "https://cdn.shopify.com/s/files/1/0707/4604/6758/files/200.jpg?v=1765158677",
       "brand_url": "https://www.surviveoutdoorslonger.com/products/escape-bivvy",
       "asin_source": "WebSearch (allowed_domains amazon.com) query: \"SOL Escape Bivvy breathable\" -> https://amazon.com/S-L-Reflective-Escape-Bivvy/dp/B00EZEPCB4",
-      "notes": "Another green-with-hood listing is B0D5T1YJYH; orange with hood is B0D5MVV53H; older orange is B0075ZS096; XL is B0CYJX3QCL. Brand photo shows the packaged green bivvy.",
+      "notes": "Held 2026-12-08: Amazon listing shows \"currently unavailable ... doesn't know when or if the item will be back in stock\" in search results; another pick covers this gear. Set status back to live if it is in stock. Another green-with-hood listing is B0D5T1YJYH; orange with hood is B0D5MVV53H; older orange is B0075ZS096; XL is B0CYJX3QCL. Brand photo shows the packaged green bivvy.",
       "used_by": [],
       "image_w": 600,
-      "image_h": 600
+      "image_h": 600,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "SOL Escape Bivvy with Hood, Reflects 70% Body Heat, Green, 84\" x 31\"",
+        "availability": "unavailable",
+        "quote": "currently unavailable ... doesn't know when or if the item will be back in stock",
+        "note": "Other titles under the same ASIN mention a 42 gsm version."
+      }
     },
     {
       "id": "snugpak-stratosphere-wgte-one-person-waterproof-bivvy-shelte",
@@ -898,7 +1258,16 @@
       "notes": "The older pre-WGTE Stratosphere is B005BN4RY6 (olive).",
       "used_by": [],
       "image_w": 600,
-      "image_h": 600
+      "image_h": 600,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "Snugpak Stratosphere WGTE Waterproof 1-Person Bivvy Tent with Breathable Canopy, Mesh Mosquito Net - Small Tent with Flame Retardant, PU-Coated Flysheet, Groundsheet - With Aluminium Poles & Sack",
+        "availability": "unknown",
+        "quote": null,
+        "note": ""
+      }
     },
     {
       "id": "outdoor-research-helium-ul-bivy",
@@ -918,7 +1287,16 @@
       "notes": "Unsure: two Helium UL listings appeared (B0GL51SF4W and B0HH61R5LV); the older Helium Bivy (B09V4C2B25) is no longer on OR's site.",
       "used_by": [],
       "image_w": 600,
-      "image_h": 600
+      "image_h": 600,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "Outdoor Research Helium UL Bivy",
+        "availability": "unknown",
+        "quote": null,
+        "note": "Result shows Light Pewter; Pertex Shield/single pole not confirmed in results."
+      }
     },
     {
       "id": "kelty-noahs-tarp-12",
@@ -938,7 +1316,16 @@
       "notes": "B083BQBCFF is Kelty's multi-size listing (9, 12, 16 ft); the size it opens on was not confirmed, so the 12 ft option may need selecting. B0BVVZTCB7 ('KELTY Noah's TARP 12 34082022012 ... Main Unit Only') is a 12 ft-specific listing whose model number matches Kelty's SKU 4082022012, but its wording suggests a third-party import listing. Verify which to use.",
       "used_by": [],
       "image_w": 600,
-      "image_h": 600
+      "image_h": 600,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "variant",
+        "listing_title": "Kelty Noah’s Tarp Sun Shelter and Multi-Use Awning Rainfly, Portable Canopy UV Protection, Waterproof + Durable, 3 Sizes for Customized Pitch",
+        "availability": "unavailable",
+        "quote": "Currently unavailable",
+        "note": "Multi-size parent (9x9, 12x12, 16x16 ft) so our 12x12 is one option; unavailability is from a later snapshot per search summary."
+      }
     },
     {
       "id": "dd-tarp-4x4",
@@ -978,7 +1365,16 @@
       "notes": "Each colorway has its own ASIN; Amazon titles this one 'Chocolate/Latte' and ENO lists it as Latte/Chocolate (SKU DN019). Other DoubleNest ASINs seen: B0C3J7CB4V (Grey/Forest, not on ENO's site now), B09KNX5BS9 (Red/Charcoal), B0052CQDMA (older Charcoal/Royal listing). Straps sold separately.",
       "used_by": [],
       "image_w": 600,
-      "image_h": 400
+      "image_h": 400,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "ENO DoubleNest Hammock - Lightweight, Portable, 1 to 2 Person Hammock - for Camping, Hiking, Backpacking, Travel, a Festival, or The Beach - Chocolate/Latte",
+        "availability": "available",
+        "quote": null,
+        "note": "Sold by NetRush, shipped by Amazon; straps not included."
+      }
     },
     {
       "id": "hennessy-hammock-expedition-zip",
@@ -998,7 +1394,16 @@
       "notes": "B004GYWO6E is an older 'Hennessy Hammock - Expedition Zip' (HH04) listing. A newer 'Expedition Zip' listing, B0HLSQT46J, matches the current model (brand SKU M16, 70D rainfly) but showed as currently unavailable in search snippets. B008CE3ACQ has an 'Expedition-Asym-Zip' URL but an 'Expedition Classic' title, so avoid it. Rated to 250 lb and 6 ft.",
       "used_by": [],
       "image_w": 600,
-      "image_h": 300
+      "image_h": 300,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "Hennessy Hammock - Expedition Zip",
+        "availability": "unknown",
+        "quote": null,
+        "note": "Listing data shows blue nylon, 2.6 lb."
+      }
     },
     {
       "id": "arcturus-military-wool-blanket",
@@ -1018,7 +1423,16 @@
       "notes": "Color variation listing; the brand image shows Olive Green. Listing says 80% wool, 20% synthetic.",
       "used_by": [],
       "image_w": 600,
-      "image_h": 600
+      "image_h": 600,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "Arcturus Military Wool Blanket, Twin, 64\" x 88\", Warm, Thick, Washable",
+        "availability": "unknown",
+        "quote": null,
+        "note": "Camel colour; fibre content reported as 80% wool with 20% synthetic."
+      }
     },
     {
       "id": "rothco-wool-blanket",
@@ -1038,7 +1452,16 @@
       "notes": "Rothco's Olive Drab 62 x 80 variation has UPC 613902909304 (item 9093). Amazon listings disagree on care (hand wash vs dry clean).",
       "used_by": [],
       "image_w": 600,
-      "image_h": 600
+      "image_h": 600,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "Rothco Wool Outdoor Blanket, Olive Drab (62\" x 80\")",
+        "availability": "unknown",
+        "quote": null,
+        "note": "Second page under same ASIN lists a 66x90 option and a different manufacturer name; 70% wool."
+      }
     },
     {
       "id": "rothco-g-i-type-rip-stop-poncho",
@@ -1058,7 +1481,16 @@
       "notes": "Item number 4865 in the Amazon title matches Rothco's Olive Drab variation (UPC 613902486508). Other colors have separate ASINs (e.g. B018MUFW2A, ACU Digital).",
       "used_by": [],
       "image_w": 405,
-      "image_h": 600
+      "image_h": 600,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "Rothco 4865: G.I. Type Rip-Stop Poncho: Military Surplus",
+        "availability": "unknown",
+        "quote": null,
+        "note": "Another title for the same ASIN is ACU Digital Camo, so the listing spans colours; Olive Drab not confirmed."
+      }
     },
     {
       "id": "frogg-toggs-ultra-lite2-rain-poncho",
@@ -1078,7 +1510,16 @@
       "notes": "Several Ultra-Lite2 poncho ASINs exist (also B08WQY3XW6, B0CTJHBHHY, B0BKLTS6ZK, B0C15G8Y59); which is the main in-stock listing wasn't confirmed. Brand image shows Khaki (SKU FTP1714-04). Nonwoven polypropylene tears more easily than ripstop.",
       "used_by": [],
       "image_w": 600,
-      "image_h": 600
+      "image_h": 600,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "FROGG TOGGS Ultra-Lite2 Reusable Waterproof Breathable Poncho",
+        "availability": "unknown",
+        "quote": null,
+        "note": ""
+      }
     },
     {
       "id": "lodge-carbon-steel-skillet",
@@ -1098,7 +1539,16 @@
       "notes": "This ASIN is the CRS10 bundled with a silicone handle holder (remove it over a fire). A skillet-only CRS10 ASIN wasn't confirmed; B0HR7VHZWQ ('Lodge 10\" Carbon Steel Skillet') is a newer listing worth checking. Brand page covers 8/10/12 in; 10 in is SKU CRS10.",
       "used_by": [],
       "image_w": 600,
-      "image_h": 600
+      "image_h": 600,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "Lodge Manufacturing Company carbon steel skillet, 10-Inch, Black/Orange",
+        "availability": "unknown",
+        "quote": null,
+        "note": "Part number CRS10HH61 with silicone handle holder confirmed."
+      }
     },
     {
       "id": "gsi-outdoors-guidecast-frying-pan",
@@ -1118,7 +1568,16 @@
       "notes": "ASIN is the 8 in size; the 10 in (60610) is probably a better size for one person cooking fish but its ASIN wasn't found. I didn't pick GSI's carbon steel frypan because GSI says it is not for open campfires.",
       "used_by": [],
       "image_w": 600,
-      "image_h": 464
+      "image_h": 464,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "GSI Outdoors Guidecast 8” Frypan I Cast Iron, Lightweight, Gourmet Frying Pan, Camp Cookware : Sports & Outdoors",
+        "availability": "unknown",
+        "quote": null,
+        "note": "Page body shows a different ASIN (B0BFJ3NXHJ) with model 60608, so URL and page details are slightly inconsistent."
+      }
     },
     {
       "id": "toaks-titanium-2000ml-pot-with-bail-handle",
@@ -1151,7 +1610,16 @@
         }
       ],
       "image_w": 600,
-      "image_h": 595
+      "image_h": 595,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "TOAKS Titanium 2000ml Pot with Bail Handle : Sports & Outdoors",
+        "availability": "unknown",
+        "quote": null,
+        "note": ""
+      }
     },
     {
       "id": "msr-alpine-stowaway-pot",
@@ -1231,7 +1699,16 @@
       "notes": "Brand SKU 144. The untreated version is brand SKU 143 and has its own Amazon listing(s); B001CTVNV8 ('Sea to Summit Mosquito Head Nets') showed up in results, variant not confirmed. The brand image shows the net in its retail packaging.",
       "used_by": [],
       "image_w": 600,
-      "image_h": 600
+      "image_h": 600,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "Sea to Summit Permethrin-Treated Mosquito Head Net for Insects and Bugs",
+        "availability": "unknown",
+        "quote": null,
+        "note": "Listing title is rebranded as permethrin-treated; Insect Shield wording is in the URL."
+      }
     },
     {
       "id": "coghlans-mosquito-head-net",
@@ -1251,7 +1728,16 @@
       "notes": "The brand page sells model 2508 (SKU 2508, UPC 056389025080), which matches this ASIN's URL slug 'Coghlans-2508-Mosquito-Head-Net'. The older model 8941 has a long-running listing, B000WFXDMK. Mesh counts differ between Amazon listings. The brand image shows the net being worn, on a white background.",
       "used_by": [],
       "image_w": 600,
-      "image_h": 600
+      "image_h": 600,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "Coghlan's Mosquito Head Net: Ultra-Fine Mesh Protection for Outdoor Camping, Hiking & Fishing",
+        "availability": "unknown",
+        "quote": null,
+        "note": "Model 2508 per URL."
+      }
     },
     {
       "id": "best-glide-ase-survival-gill-net",
@@ -1271,7 +1757,16 @@
       "notes": "The Amazon title is 'Best Glide ASE Adventurer Survival Gill Net'; the brand page calls it 'Survival Gill Net' (SKU FG1151; leaded foot line, floating top line). One Amazon reviewer says it arrived at half the advertised length. Gill nets are banned for sport fishing in most US states (the brand says so too). The brand's only product photos are small (main image 262 px). TruePrepper lists the Season 4 Baird brothers' net as '12 x 4 gill net', the same size, but names no brand.",
       "used_by": [],
       "image_w": 262,
-      "image_h": 262
+      "image_h": 262,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "Best Glide ASE Adventurer Survival Gill Net : Sports & Outdoors",
+        "availability": "unknown",
+        "quote": null,
+        "note": "1.5 in mesh confirmed; 12 ft x 4 ft and FG1151 not confirmed in results (listing shows packaged dims 11.8 x 2.8 x 1.3 in)."
+      }
     },
     {
       "id": "poui-come-dream-fishing-gill-net",
@@ -1289,7 +1784,16 @@
       "brand_url": null,
       "asin_source": "WebSearch (amazon.com results): survival gill net monofilament",
       "notes": "Generic import brand with no official site found, so brand_url and image_url are null. Height and twine specs come from the seller; check them on the listing. Same legal caveat as any gill net.",
-      "used_by": []
+      "used_by": [],
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "POUI COME DREAM Fishing Gill Net 98ft Monofilament Nylon 2 Inch Grid",
+        "availability": "unknown",
+        "quote": null,
+        "note": "Net depth listed as 1.7 m (5.5 ft)."
+      }
     },
     {
       "id": "best-glide-ase-compact-survival-fishing-kit",
@@ -1309,7 +1813,16 @@
       "notes": "It holds only about 50 ft of line, far less than the show's usual 300 yd and 25 hooks, so pair it with a bulk spool (see the KastKing companion). The fuller Standard kit (FG1141) only turned up on Amazon as a 2-pack (B0H9K9NKSK). The image is the brand's kit-in-bag gallery photo (1175 px), because the og:image is only 265 px.",
       "used_by": [],
       "image_w": 600,
-      "image_h": 454
+      "image_h": 454,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "Best Glide ASE Survival Fishing Kit - Compact : Sports & Outdoors",
+        "availability": "unknown",
+        "quote": null,
+        "note": "Model FG1250."
+      }
     },
     {
       "id": "best-glide-ase-emergency-survival-fishing-kit-basic-version",
@@ -1329,7 +1842,16 @@
       "notes": "The Amazon title is 'Best Glide ASE Survival Fishing Kit - Basic'. The listing says it meets Canada and Alaska overflight requirements. It has even less line than the Compact kit.",
       "used_by": [],
       "image_w": 600,
-      "image_h": 393
+      "image_h": 393,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "Best Glide ASE Survival Fishing Kit - Basic : Sports & Outdoors",
+        "availability": "unknown",
+        "quote": null,
+        "note": "Another snapshot of the same ASIN is titled 'Standard Version (Pack of 2)' with model FG1141, so the listing looks merged/inconsistent; our FG1179-P not confirmed."
+      }
     },
     {
       "id": "eagle-claw-panfish-hook-assortment",
@@ -1349,7 +1871,16 @@
       "notes": "Amazon title: 'Eagle Claw PANFISH/Crappie Hook Assortment ... 80 Hooks, Sizes 2 to 8 ... (619H)'. On the brand page it is the 'Panfish' variant (SKU 619H, UPC 047708637602) of Species Hook Assortment Kits.",
       "used_by": [],
       "image_w": 600,
-      "image_h": 600
+      "image_h": 600,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "Eagle Claw PANFISH/Crappie Hook Assortment, Fishing Hooks for Freshwater PANFISH/Crappie, 80 Hooks, Sizes 2 to 8, Brown, One Size (619H) : Fishing Hooks : Sports & Outdoors",
+        "availability": "unknown",
+        "quote": null,
+        "note": "Page body lists a different ASIN (B008MGCG2E), so possible mislinked/merged listing."
+      }
     },
     {
       "id": "kastking-worlds-premium-monofilament-fishing-line",
@@ -1389,7 +1920,16 @@
       "notes": "All metal and pre-drilled to take a pole. Brand page variant: AFISH5J, 4-1/2 x 3-3/4 x 9-1/2 in, UPC 047708714884.",
       "used_by": [],
       "image_w": 600,
-      "image_h": 600
+      "image_h": 600,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "Eagle Claw AFISH5J 5 Prong Jumbo Fish Spear : Sports & Outdoors",
+        "availability": "unknown",
+        "quote": null,
+        "note": "Manufacturer shown as Green Supply."
+      }
     },
     {
       "id": "eagle-claw-frog-spear",
@@ -1409,7 +1949,16 @@
       "notes": "Same brand page as the primary (variant selector): SKU 11020-001, UPC 047708706438. Reviews are mixed on tine durability against rocks.",
       "used_by": [],
       "image_w": 600,
-      "image_h": 600
+      "image_h": 600,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "Eagle Claw 11020-001 Frog Spear, Multi, 3 Tine : Fishing Equipment : Sports & Outdoors",
+        "availability": "unknown",
+        "quote": null,
+        "note": "Reviewers report prongs breaking."
+      }
     },
     {
       "id": "brass-survival-and-snare-wire",
@@ -1427,7 +1976,16 @@
       "brand_url": null,
       "asin_source": "WebSearch (amazon.com results): brass snare wire 22 gauge survival",
       "notes": "No manufacturer site found, so brand_url and image_url are null. Archery retailers sell the same item (vendor 'Brass Smith', item 1006297, UPC 841187100165); one search summary called the Amazon seller Predator Archery. 25 ft is tiny next to the roughly 2 lb of wire contestants may bring, so several spools would be needed.",
-      "used_by": []
+      "used_by": [],
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "Brass Survival And Snare Wire .025 Diameter 25 Ft. : Industrial & Scientific",
+        "availability": "unknown",
+        "quote": null,
+        "note": "Brand shown as Predator Archery (manufacturer Brass Smith); our 'Brass' brand is generic; 22 ga / .025 in / 25 ft match."
+      }
     },
     {
       "id": "hanascar-snare-wire",
@@ -1445,7 +2003,16 @@
       "brand_url": null,
       "asin_source": "WebSearch (amazon.com results): brass snare wire 22 gauge survival",
       "notes": "The brand name comes only from a search summary of the Amazon listing; unverified, and no brand site was found. No steel snare wire from a known brand turned up: Allen Company's 20 ft stainless snare wire (9511, B08SHYZZJK) is marked discontinued at Zoro.",
-      "used_by": []
+      "used_by": [],
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "Snare Wire, Soft Brass, 24 Gauge, 100 ft. Pack: Amazon.com: Tools & Home Improvement",
+        "availability": "unavailable",
+        "quote": "currently unavailable",
+        "note": "Search summary says the listing shows currently unavailable."
+      }
     },
     {
       "id": "samick-sage-62-inch-takedown-recurve-bow",
@@ -1478,7 +2045,16 @@
         }
       ],
       "image_w": 600,
-      "image_h": 600
+      "image_h": 600,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "Amazon.com : Samick Sage Archery Takedown Recurve Bow 62 inch - Bows for Teens to Adults - Beginners to Advanced, for Hunting & Target Practice, 50LB Draw Weight Right Handed : Recurve Archery Bows : Sports & Outdoors",
+        "availability": "unknown",
+        "quote": null,
+        "note": ""
+      }
     },
     {
       "id": "southwest-archery-spyder-62-inch-takedown-recurve-bow",
@@ -1498,7 +2074,16 @@
       "notes": "Southwest Archery's own product page links to Amazon ASIN B01CLY02ZA (variant not identified). The 64 in Spyder XL suits draws over about 28-29 in. Some Spyder listings are kits with arrows, so check what is included.",
       "used_by": [],
       "image_w": 600,
-      "image_h": 600
+      "image_h": 600,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "Southwest Archery Spyder Takedown Recurve Bow - Hunting & Target Bow - Fast, Accurate, Versatile - Handcrafted Riser - Fiber Glass Maple Limbs - 62\" Right Hand, 45lb with Stringer Tool : Sports & Outdoors",
+        "availability": "unknown",
+        "quote": null,
+        "note": "Seen via /clp/ page only."
+      }
     },
     {
       "id": "easton-carbon-legacy-arrows",
@@ -1518,7 +2103,16 @@
       "notes": "A 500 spine commonly suits a 40-50 lb recurve at about 28-29 in draw; check Easton's chart. Points and broadheads may be sold separately. The brand image is a wide 2048x307 shot of an arrow. In testing, eastonarchery.com served this image to a curl user agent but returned 403 to a Chrome user agent, so hotlinking may fail; download and self-host it, or check it in a browser.",
       "used_by": [],
       "image_w": 600,
-      "image_h": 90
+      "image_h": 90,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "EASTON CARBON LEGACY ARROWS 500 4 IN. FEATHERS 6 PK. : Sports & Outdoors",
+        "availability": "unknown",
+        "quote": null,
+        "note": "Alternate URL slug says barbed helical feathers; 500 spine, 4 in, 6-pk confirmed."
+      }
     },
     {
       "id": "simpleshot-scout-xt-slingshot",
@@ -1538,7 +2132,16 @@
       "notes": "Other colors: Double Black B00E0KPZG0, Original Green B00E0KPZLK. The brand page has variant SKUs (Camo 1A20000E).",
       "used_by": [],
       "image_w": 600,
-      "image_h": 600
+      "image_h": 600,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "SimpleShot Scout XT Slingshot with Target, Ammo and Bands for Professional Hunting and Powerful Target Shooting (Camo) : Hunting Slingshots : Sports & Outdoors",
+        "availability": "unknown",
+        "quote": null,
+        "note": "ASIN appears as a multi-colour listing (Camo, Double Black, Original Green); other snapshots show clay vs steel ammo and a Flippinout URL slug."
+      }
     },
     {
       "id": "barnett-black-widow-hunter-slingshot",
@@ -1558,7 +2161,16 @@
       "notes": "The Amazon title brands it 'King Rat Slingshots by Barnett, Black Widow Hunter Slingshot' with Double-X tapered bands, .38 ammo and a leather pouch. Brand SKU BAR50001. The older basic Black Widow listing (B00D2WGTQ2) showed as currently unavailable. Wrist-braced slingshots are restricted in some jurisdictions.",
       "used_by": [],
       "image_w": 600,
-      "image_h": 498
+      "image_h": 498,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "King Rat Slingshots by Barnett, Black Widow Hunter Slingshot, Includes Double-X Tapered Speed Bands, Hotshot .38 Caliber Ammo, & Brushed Leather Pouch : Sports & Outdoors",
+        "availability": "unknown",
+        "quote": null,
+        "note": "Title is King Rat series bundle with bands, ammo and pouch; folding/wrist-brace not clearly confirmed."
+      }
     },
     {
       "id": "atwood-rope-mfg-550-paracord",
@@ -1578,7 +2190,16 @@
       "notes": "Amazon listing is a multi-color variation family; color is picked on the page. Brand page and photo are the Black 100 ft colorway (SKU SO550100Blk).",
       "used_by": [],
       "image_w": 600,
-      "image_h": 600
+      "image_h": 600,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "Atwood Rope MFG 550 Paracord 100 Feet 7-Strand Core Nylon Parachute Cord Outside Survival Gear Made in USA",
+        "availability": "unknown",
+        "quote": null,
+        "note": "Sold in several colours."
+      }
     },
     {
       "id": "titan-survivorcord-550-paracord",
@@ -1605,7 +2226,16 @@
         }
       ],
       "image_w": 600,
-      "image_h": 600
+      "image_h": 600,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "variant",
+        "listing_title": "TITAN SurvivorCord 550 Paracord - 25ft, 100ft, 500ft & Color Options",
+        "availability": "unknown",
+        "quote": null,
+        "note": "Multi-length parent listing (25/100/500 ft plus colours); 100 ft hank must be selected; a second title says 3 strands with firestarter, not clearly matching our fishing line/brass wire/jute description."
+      }
     },
     {
       "id": "sgt-knots-solid-braid-dacron-polyester-rope",
@@ -1625,7 +2255,16 @@
       "notes": "The brand's store (sgtknots.com) now carries RopeHub branding on this product page; the 3/8 in x 100 ft White variant is listed there.",
       "used_by": [],
       "image_w": 600,
-      "image_h": 600
+      "image_h": 600,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "SGT KNOTS Solid Braid Dacron Polyester Rope - Moisture, Oil, UV, Rot Resistant for Boating, Anchor, Towing, Mooring Lines, Antenna Guy Line (3/8\" x 100ft, White) : Sports & Outdoors",
+        "availability": "unknown",
+        "quote": null,
+        "note": ""
+      }
     },
     {
       "id": "ravenox-double-braid-polyester-rope",
@@ -1637,15 +2276,24 @@
       "detail": "Ravenox Double Braid Polyester Rope, 3/8 in x 100 ft, White with Green Tracer (made in USA)",
       "asin": "B07P9WPYYN",
       "why": "US-made double braid polyester rated around 5,000 lb at 3/8 in, a rugged general-purpose camp rope.",
-      "status": "live",
+      "status": "hold",
       "image": "products/ravenox-double-braid-polyester-rope.jpg",
       "image_source": "https://cdn.shopify.com/s/files/1/0838/8677/files/Ravenox_Double_Braid_Polyester_Pulling_Rope_Cord_Cordage_Ranch_Camping_Hiking_Jeep_Truck_DIY_Horse_Halter_Logo.webp?v=1705845019",
       "brand_url": "https://www.ravenox.com/products/double-braid-polyester-pulling-rope",
       "asin_source": "WebSearch (amazon.com results): Ravenox rope 3/8 inch 100 feet",
-      "notes": "Amazon listing is a size variation family; search snippets placed the 3/8 in x 100 ft White/Green Tracer variant on it, but the exact ASIN-to-size mapping is unconfirmed (a related listing is amazon.com/clp/B07P6N5GLG). Brand photo shows a full spool; cut lengths of 100 ft have no eye splice.",
+      "notes": "Held 2026-12-08: Amazon listing shows \"Currently Unavailable\" in search results; another pick covers this gear. Set status back to live if it is in stock. Amazon listing is a size variation family; search snippets placed the 3/8 in x 100 ft White/Green Tracer variant on it, but the exact ASIN-to-size mapping is unconfirmed (a related listing is amazon.com/clp/B07P6N5GLG). Brand photo shows a full spool; cut lengths of 100 ft have no eye splice.",
       "used_by": [],
       "image_w": 600,
-      "image_h": 600
+      "image_h": 600,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "variant",
+        "listing_title": "Ravenox Double Braid Polyester Rope",
+        "availability": "unavailable",
+        "quote": "Currently Unavailable",
+        "note": "Search summary describes this page as 3/8 in x 50 ft white with green tracer (not 100 ft); page body lists different ASIN B07P9XZSLF, so this is likely a sibling variant."
+      }
     },
     {
       "id": "gorilla-tape",
@@ -1665,7 +2313,16 @@
       "notes": "Gorilla's own page covers Black Gorilla Tape but lists only the 10 yd and 50 yd rolls, not 35 yd (model 6035180 on Amazon).",
       "used_by": [],
       "image_w": 600,
-      "image_h": 600
+      "image_h": 600,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "GORILLA Duct Tape, Heavy Duty and Weather Resistant, Black, 1.88\" x 35 yd",
+        "availability": "unknown",
+        "quote": null,
+        "note": "Alt title: Gorilla Duct Tape, Black Tape, 1.88\" x 35 yd (Pack of 1)."
+      }
     },
     {
       "id": "duck-max-strength-duct-tape",
@@ -1685,7 +2342,16 @@
       "notes": null,
       "used_by": [],
       "image_w": 600,
-      "image_h": 600
+      "image_h": 600,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "Duck Brand Max Strength Duct Tape - 1 Roll - Heavy Duty Hold - 1.88 Inch x 35 Yards - Black (240867) : Industrial & Scientific",
+        "availability": "unknown",
+        "quote": null,
+        "note": ""
+      }
     },
     {
       "id": "speedy-stitcher-sewing-awl-kit-110",
@@ -1705,7 +2371,16 @@
       "notes": "Brand site has one products page for all kits rather than a page per kit; the photo is the #110 kit package. The Amazon listing is model SEW110-BRK.",
       "used_by": [],
       "image_w": 600,
-      "image_h": 600
+      "image_h": 600,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "Speedy Stitcher Sewing Awl Kit with 180-yard Tube of Thread, Natural",
+        "availability": "unknown",
+        "quote": null,
+        "note": "Model SEW110; 4 needles confirmed."
+      }
     },
     {
       "id": "gear-aid-sewing-kit-with-heavy-duty-needles-and-thread",
@@ -1725,7 +2400,16 @@
       "notes": "Brand page SKU is 80051; the twist-tube contents match the Amazon '19-piece' description, but the SKU on the Amazon listing wasn't confirmed. A separate 'Gear Aid Outdoor Sewing Kit' listing (B06VVRQ36Q) is a different item.",
       "used_by": [],
       "image_w": 600,
-      "image_h": 600
+      "image_h": 600,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "GEAR AID Sewing Kit with Heavy-Duty Needles and Thread for Outdoor Gear Repairs, 19-piece : Arts, Crafts & Sewing",
+        "availability": "unknown",
+        "quote": null,
+        "note": ""
+      }
     },
     {
       "id": "the-carnivore-bar-everyday-bar",
@@ -1745,7 +2429,16 @@
       "notes": "Comes in flavors (Salted, Apple Pie, Blueberry Lemon Thyme); some flavors add honey or fruit, so Salted is the closest to traditional pemmican. The brand page has carried pre-sale/sold-out notices, so stock may be intermittent. The Amazon title is only 'Everyday Bar'. Brand domain is carnivorebar.com.",
       "used_by": [],
       "image_w": 600,
-      "image_h": 400
+      "image_h": 400,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "Amazon.com : Everyday Bar : Everything Else",
+        "availability": "unavailable",
+        "quote": "currently unavailable",
+        "note": "Listing is 10-pack, beef and grass-fed tallow; title is just 'Everyday Bar'."
+      }
     },
     {
       "id": "tanka-bar-slow-smoked-original",
@@ -1763,7 +2456,16 @@
       "brand_url": null,
       "asin_source": "WebSearch (amazon.com results): Tanka Bar buffalo cranberry original",
       "notes": "Several Tanka listings showed as currently unavailable; another 12-pack ASIN is B005JXHLBY. Brand site (tankabar.com, a Shopify store) rate-limited every fetch, so brand_url and image_url are null.",
-      "used_by": []
+      "used_by": [],
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "TANKA Original Buffalo Tanka Bar 12PK, 1 OZ : Grocery & Gourmet Food",
+        "availability": "unavailable",
+        "quote": "currently unavailable",
+        "note": "Bison and cranberry 12-pack of 1 oz bars."
+      }
     },
     {
       "id": "peoples-choice-old-fashioned-original-beef-jerky",
@@ -1783,7 +2485,16 @@
       "notes": "Amazon title reads 'People's Choice Beef Jerky - Sugar Free, 16g Protein - Original 16 oz Bag'; 'sugar free' matches the Old Fashioned line rather than the Classic line, but the line name isn't in the title.",
       "used_by": [],
       "image_w": 600,
-      "image_h": 600
+      "image_h": 600,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "People's Choice Beef Jerky - Sugar Free, 16g Protein - Original 16 oz Bag",
+        "availability": "unknown",
+        "quote": null,
+        "note": "Search text did not show price or availability."
+      }
     },
     {
       "id": "jack-links-original-beef-jerky",
@@ -1803,7 +2514,16 @@
       "notes": "The search snippet showed this 10 oz listing as 'Currently unavailable', so a different size may be needed. The brand page is the general Original Beef Jerky page (photo shows the 2.85 oz bag).",
       "used_by": [],
       "image_w": 600,
-      "image_h": 600
+      "image_h": 600,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "Jack Link's Beef Jerky, Original, 10 Ounce package : Grocery & Gourmet Food",
+        "availability": "unavailable",
+        "quote": "currently unavailable and does not know when or if it will return to stock",
+        "note": ""
+      }
     },
     {
       "id": "ghirardelli-premium-dark-72-cacao-chocolate-bars",
@@ -1823,7 +2543,16 @@
       "notes": "Ghirardelli renamed 'Intense Dark' to 'Premium Dark'; another 12-pack listing uses the older name (B07PQPCCR3).",
       "used_by": [],
       "image_w": 600,
-      "image_h": 600
+      "image_h": 600,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "GHIRARDELLI PREMIUM DARK Chocolate Bar, 72% Cacao, 3.5oz, 12 Pack : Grocery & Gourmet Food",
+        "availability": "unknown",
+        "quote": null,
+        "note": "Spanish-language page said 'no disponible' but the summary was hedged, so availability left unknown; URL slug names it Intense Dark Twilight Delight."
+      }
     },
     {
       "id": "lindt-excellence-85-cocoa-dark-chocolate-bars",
@@ -1843,7 +2572,16 @@
       "notes": "The search result URL for this ASIN was Amazon's Spanish-language path (/-/es/); another 12-pack listing is B0C3RMLJQF.",
       "used_by": [],
       "image_w": 600,
-      "image_h": 600
+      "image_h": 600,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "Lindt EXCELLENCE 85% Cocoa Dark Chocolate Candy Bar, 3.5 oz., 12 Pack",
+        "availability": "available",
+        "quote": null,
+        "note": ""
+      }
     },
     {
       "id": "sailor-boy-pilot-bread-crackers",
@@ -1861,7 +2599,16 @@
       "brand_url": null,
       "asin_source": "WebSearch (amazon.com results): Sailor Boy Pilot Bread crackers",
       "notes": "The search snippet showed this listing as 'Currently unavailable'. A canned version is sold as Future Essentials Pilot Bread #2.5 can (B09C14KW98). No official brand product page found (web search budget ran out before I could look), so brand_url and image_url are null.",
-      "used_by": []
+      "used_by": [],
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "Sailor Boy Pilot Bread Crackers, 2 lb",
+        "availability": "unavailable",
+        "quote": "currently unavailable",
+        "note": ""
+      }
     },
     {
       "id": "mre-depot-military-surplus-hardtack-army-bread",
@@ -1881,7 +2628,16 @@
       "notes": "The Amazon title is 'MRE Depot Hardtack Biscuits' and the snippet describes a #10 can with flour, water and salt; I'm assuming it's the same item as the brand page but haven't confirmed it. MRE Depot is a surplus retailer that sells under its own name. A #10 can is bulky for a weight-limited kit.",
       "used_by": [],
       "image_w": 600,
-      "image_h": 600
+      "image_h": 600,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "MRE Depot Hardtack Biscuits",
+        "availability": "unknown",
+        "quote": null,
+        "note": "Listing title says 'Hardtack Biscuits' not 'Military Surplus Hardtack Army Bread'; #10 can with 34-36 pieces matches."
+      }
     },
     {
       "id": "redmond-real-salt-ancient-fine-sea-salt",
@@ -1901,7 +2657,16 @@
       "notes": "Several recent winners took a salt block (Gina Chick, Australia S1); a block is a different product.",
       "used_by": [],
       "image_w": 600,
-      "image_h": 600
+      "image_h": 600,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "Redmond Real Salt - Ancient Fine Sea Salt, Unrefined Mineral Salt, 26 Ounce Pouch (1Pack)",
+        "availability": "unknown",
+        "quote": null,
+        "note": ""
+      }
     },
     {
       "id": "morton-coarse-kosher-salt",
@@ -1921,7 +2686,16 @@
       "notes": "Contains yellow prussiate of soda as an anticaking agent; no iodine.",
       "used_by": [],
       "image_w": 490,
-      "image_h": 600
+      "image_h": 600,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "Morton Kosher Salt Coarse Cooking Salt (48 oz / 3 lb), 1-Pack",
+        "availability": "unknown",
+        "quote": null,
+        "note": "Search text did not show price or availability."
+      }
     },
     {
       "id": "datrex-3600-calorie-emergency-food-bar",
@@ -1941,7 +2715,16 @@
       "notes": "The brand's only product page for the DX3600F sells it as a 20-pack case. Datrex blocked my direct fetch, so the image URL (gallery image, read via WebFetch) wasn't checked for size.",
       "used_by": [],
       "image_w": 600,
-      "image_h": 600
+      "image_h": 600,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "Datrex 3600 Emergency Food Bar - 3 Day/72 Hour Bar - Single Pack",
+        "availability": "unknown",
+        "quote": null,
+        "note": "18 bars at 200 cal each per listing."
+      }
     },
     {
       "id": "s-o-s-rations-emergency-3600-calorie-food-bar",
@@ -1961,7 +2744,16 @@
       "notes": "The brand page covers the whole SOS ration line, not just this pack. The 3600 product image there is only 354x514 px.",
       "used_by": [],
       "image_w": 354,
-      "image_h": 514
+      "image_h": 514,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "SOS Food Labs, Inc. S.O.S. Rations Emergency 3600 Calorie Food Bar - 3 Day / 72 Hour Package with 5 Year Shelf Life Net wt. 1.60lbs (756g)",
+        "availability": "unknown",
+        "quote": null,
+        "note": "9 pieces per listing."
+      }
     },
     {
       "id": "dr-bronners-pure-castile-bar-soap",
@@ -1981,7 +2773,16 @@
       "notes": "Multipacks have separate ASINs (e.g. 6-pack B001ET77O8).",
       "used_by": [],
       "image_w": 600,
-      "image_h": 600
+      "image_h": 600,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "Dr. Bronner's Pure-Castile Bar Soap, Peppermint, 5 oz, 1-Pack",
+        "availability": "available",
+        "quote": null,
+        "note": ""
+      }
     },
     {
       "id": "kirks-original-coco-castile-bar-soap",
@@ -2001,7 +2802,16 @@
       "notes": "Brand domain is kirkssoap.com (kirksnatural.com didn't load).",
       "used_by": [],
       "image_w": 600,
-      "image_h": 600
+      "image_h": 600,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "Kirk's Castile: Coco Castile Bar Soap, Original 4 oz (2 pack)",
+        "availability": "available",
+        "quote": null,
+        "note": ""
+      }
     },
     {
       "id": "kinco-901-lined-heavy-duty-grain-suede-pigskin-ski-glove",
@@ -2021,7 +2831,16 @@
       "notes": "Each size has its own ASIN: this one is 901-M, bundled with a Nikwax waterproofing sachet. Another listing, B0D7JX6Y1D, appears to be XL.",
       "used_by": [],
       "image_w": 478,
-      "image_h": 600
+      "image_h": 600,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "Kinco, 901-M Men's Pigskin Leather Ski Glove, HeatKeep Thermal Lining, Draylon Thread, Medium, Golden, with Nikwax Waterproof Wax",
+        "availability": "unknown",
+        "quote": null,
+        "note": "Listing is size Medium and bundled with Nikwax wax; our detail gives no size and mentions Omni-Cuff, which the title does not."
+      }
     },
     {
       "id": "wells-lamont-1132-mens-grain-cowhide-leather-work-gloves",
@@ -2041,7 +2860,16 @@
       "notes": "Each size has its own ASIN: this one is 1132L. Others: 1132M B00004R9RX, 1132XL B00004R9RZ.",
       "used_by": [],
       "image_w": 600,
-      "image_h": 600
+      "image_h": 600,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "Wells Lamont Men's Work Gloves, Grain Cowhide Leather, Ball & Tape, Large",
+        "availability": "available",
+        "quote": null,
+        "note": "Model 1132L, Large, Saddletan."
+      }
     },
     {
       "id": "slumberjack-latitude-20-f-synthetic",
@@ -2066,7 +2894,16 @@
           "confidence": "reported",
           "source": "https://www.trueprepper.com/alone-gear-list/"
         }
-      ]
+      ],
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "Slumberjack Latitude -20 Degree Synthetic Sleeping Bag : Winter Sleeping Bags : Sports & Outdoors",
+        "availability": "unavailable",
+        "quote": "currently unavailable",
+        "note": "Listing first available 2011, so possibly discontinued."
+      }
     },
     {
       "id": "fleetwood-timber-ridge-takedown-recurve",
@@ -2091,7 +2928,16 @@
           "confidence": "reported",
           "source": "https://www.trueprepper.com/alone-gear-list/"
         }
-      ]
+      ],
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "Fleetwood Timber Ridge Take Down Recurve 35-55 lbs : Sports & Outdoors",
+        "availability": "unavailable",
+        "quote": "currently unavailable",
+        "note": "Listing is a 35-55 lb draw, right-hand 60 in bow."
+      }
     },
     {
       "id": "showa-temres-282-waterproof-insulated-work-gloves",
@@ -2116,7 +2962,16 @@
           "confidence": "confirmed",
           "source": "https://www.outdoorlife.com/gear/clothing-that-won-alone/"
         }
-      ]
+      ],
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "SHOWA TEMRES 282 Waterproof Insulated Winter Work Gloves, Medium, Single Pair",
+        "availability": "unknown",
+        "quote": null,
+        "note": "Listing is size Medium; URL slug says Atlas."
+      }
     },
     {
       "id": "uberleben-kraftig-grip-fire-starter-1-2-in-ferrocerium-rod",
@@ -2136,7 +2991,16 @@
       "notes": "The Amazon listing's title and summary (1/2 in thick, 7 in long, 550 paracord, 20,000 strikes) match the brand page. A second ASIN, B0D7XBPV7Q, has an identical Amazon title and is probably an older listing for the same product. Also seen in search but not chosen: Kräftig PRO B0DTB4396Q and Hexå (1/2 in hex rod) B0DT9T1BZ6. The brand site is uberleben.co (uberleben.com redirects there). Image is 3000 px (og:image).",
       "used_by": [],
       "image_w": 600,
-      "image_h": 600
+      "image_h": 600,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "Überleben Kräftig Grip Ferro Rod Fire Starter for Survival w/Multi-Tool Fire Striker - 1/2\" Thick Fire Steel, 20,000 Strikes - Waterproof Flint and Steel Camping Fire Starter w/Wood Handle, Lanyard",
+        "availability": "unknown",
+        "quote": null,
+        "note": ""
+      }
     },
     {
       "id": "exotac-firerod-xl-replaceable-1-2-in-ferrocerium-rod",
@@ -2156,7 +3020,16 @@
       "notes": "No separate striker: Exotac's page says to strike it with a knife spine, which suits Alone kits because contestants always carry a knife. Brand specs: 1/2 in rod, up to 20,000 strikes, 3.8 oz. The listing's colour was not confirmed; a search summary tied model 002030-ORG (Blaze Orange) to an XL listing, and the brand image is the orange one. Brand prices vary by colour ($34.98 Gunmetal, $69.95 others). Light My Fire's Swedish FireSteel army 2in1 includes a striker but is not 1/2 in, and I found no clean US ASIN for the current 2in1 version.",
       "used_by": [],
       "image_w": 600,
-      "image_h": 399
+      "image_h": 399,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "Exotac fireROD XL Ferrocerium Firestarter with Replaceable 1/2 in. Diameter Waterproof Ferro Rod Striker, Heavy-Duty Flammable Repair Tape, and Tinder Capsule Compartment with Included quickLIGHT Tabs",
+        "availability": "unknown",
+        "quote": null,
+        "note": "Colour (Blaze Orange) not confirmed in title."
+      }
     },
     {
       "id": "allen-company-hunting-snare-wire",
@@ -2176,7 +3049,16 @@
       "notes": "The 20 gauge figure comes from retailers (Canadian Tire, Sylvester's, Pyramyd Air); Allen's own page doesn't state it. Allen's site showed it in stock on 2026-12-08, but Zoro marks 9511 discontinued; the Amazon listing's stock status was not checked (Amazon pages not fetched). The search result was Amazon's Hebrew-language view of the amazon.com listing. A 20 ft coil is small next to the roughly 2 lb of wire contestants may bring. Allen also makes a 165 ft stainless coil (item 9512, 20 gauge, https://byallen.com/products/snare-wire-165-l-stainless-steel), but I found no Amazon US ASIN for it.",
       "used_by": [],
       "image_w": 600,
-      "image_h": 600
+      "image_h": 600,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "Allen Company Snare Wire, Stainless Steel, 20FT",
+        "availability": "unavailable",
+        "quote": "currently out of stock",
+        "note": "Item 9511; gauge not stated in the result; out-of-stock info came from a Hebrew-language page."
+      }
     },
     {
       "id": "allen-company-hunting-snare-wire-2",
@@ -2216,7 +3098,16 @@
       "notes": "The current brand product is '27oz Classic with Flip Seal Sport Cap' (tagged single-wall, non-insulated), and B0DK9NS2WR is the Amazon listing in that series for Brushed. Its model number wasn't shown in search, but the Black listing in the same series (B0DK9MZ739) shows model 1011193, which matches the brand's Black SKU. I chose Brushed because coloured versions have a powder coat that would burn in a fire. The older Sport Cap version is B08JXBK4CD (Brushed Stainless); B0093IQYQ4 is marked discontinued. The plastic cap and straw must come off before heating. The page's og:image is the Baltic colour (K27CFSS-BAL.jpg), so I used the Brushed variant image (2000 px) instead.",
       "used_by": [],
       "image_w": 600,
-      "image_h": 600
+      "image_h": 600,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "Klean Kanteen 27 oz Classic Water Bottle with Flip Seal Sport Cap & Straw - 100% Leakproof Spout & Cap - BPA-Free Stainless Steel - Easy-Sip Water Bottle - Cupholder Friendly - Brushed",
+        "availability": "unknown",
+        "quote": null,
+        "note": "Part number 1011192 confirmed."
+      }
     },
     {
       "id": "pathfinder-stainless-steel-bottle-cook-set-32-oz-single-wall",
@@ -2236,7 +3127,16 @@
       "notes": "Amazon titles it 'The Pathfinder School Stainless Steel 32oz Water Bottle, Cup with Bat Wing Handles, and Stove Set'. The model matches the brand SKU PF32BCS-101 (UPC 817414017513). The brand site showed this set as sold out on 2026-12-08. Not chosen: the GEN3 Bottle Cooking Kit, which adds a bag, ferro rod and spork (B07GDTN4ST Coyote Tan, B0B781RT6S Black), and the Camp Cooking Set with an alcohol stove (B0DGMGCJZ1). Guyot Designs' 38 oz bottle (B001PLZ6N4) appears discontinued. Image is og:image, 1024 px.",
       "used_by": [],
       "image_w": 600,
-      "image_h": 600
+      "image_h": 600,
+      "checked": {
+        "date": "2026-12-08",
+        "method": "web search for the ASIN, amazon.com results only",
+        "verdict": "match",
+        "listing_title": "The Pathfinder School Stainless Steel 32oz Water Bottle, Cup with Bat Wing Handles, and Stove Set",
+        "availability": "unknown",
+        "quote": null,
+        "note": "Model PF32BCS-101 confirmed."
+      }
     }
   ]
 }

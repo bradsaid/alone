@@ -56,7 +56,7 @@ Every item on a survivalist's page links to a specific Amazon product from `data
 
 Gear types with no product fall back to an Amazon search for the gear type's `query`. Product roles: `primary`, `alternate`, `raw`, `used` (seen on the show), `companion` (shown as "Pair it with", e.g. arrows for a bow).
 
-**Check before trusting**: the ASINs came from web searches of Amazon listings, not from opening each page. Open `reports/product-review.html` after a build and click through. To pull a product off the site, set `"status": "hold"`. Holds currently cover listings that looked unavailable or ambiguous.
+**Checking ASINs**: the ASINs came from web searches of Amazon listings, not from opening each page (Amazon serves a CAPTCHA to automated fetches). On 2026-12-08 every ASIN was re-checked by searching the ASIN itself on amazon.com; each product's `checked` field records the listing title Amazon gives it, any "currently unavailable" notice, and a note. All 100 pointed at the intended product. Listings shown as unavailable were put on hold where another pick covers the same gear. `reports/product-review.html` lists the live products still flagged at the top, so a quick look in a browser settles them. To pull a product off the site, set `"status": "hold"`; to put it back, `"live"`.
 
 **Adding a product**: add an entry to `data/products.json` with `id`, `gear`, `role`, `brand`, `name`, `asin`, `why` and `image_source` (the photo URL on the brand's own site), then run `node scripts/fetch-product-images.js` and commit the new photo in `src/assets/products/`.
 
