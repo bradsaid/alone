@@ -276,6 +276,14 @@ function build() {
   const personCell = (p, sub = '') => `<a class="person" href="${u(p.url)}">${avatar(p)}<span><strong>${esc(p.name)}</strong>${sub ? `<small>${sub}</small>` : ''}</span></a>`;
 
   // ---------- layout ----------
+  // Default share image and logo, rendered from scripts/og/ by scripts/render-og.sh.
+  const OG_IMAGE = { path: '/assets/og-default.jpg', w: 1200, h: 630, alt: `${SITE}: ${config.tagline}` };
+  const ORG_ID = abs('/#organization');
+  // ItemList structured data for list pages: entries are { name, path }.
+  const itemList = (name, entries) => ({
+    '@context': 'https://schema.org', '@type': 'ItemList', name, numberOfItems: entries.length,
+    itemListElement: entries.map((e, i) => ({ '@type': 'ListItem', position: i + 1, name: e.name, url: abs(e.path) })),
+  });
   const cssFile = fs.readFileSync(path.join(ROOT, 'src/assets/style.css'));
   const jsFile = fs.readFileSync(path.join(ROOT, 'src/assets/app.js'));
   const ver = crypto.createHash('md5').update(cssFile).update(jsFile).digest('hex').slice(0, 8);
@@ -314,7 +322,14 @@ ${noindex ? '<meta name="robots" content="noindex">\n' : ''}<meta property="og:t
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(clip(description))}">
 <meta property="og:url" content="${esc(abs(p))}">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="${esc(abs(OG_IMAGE.path))}">
+<meta property="og:image:width" content="${OG_IMAGE.w}">
+<meta property="og:image:height" content="${OG_IMAGE.h}">
+<meta property="og:image:alt" content="${esc(OG_IMAGE.alt)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(clip(description))}">
+<meta name="twitter:image" content="${esc(abs(OG_IMAGE.path))}">
 <meta name="theme-color" content="#14211b">
 <link rel="icon" href="${u('/assets/favicon.svg')}" type="image/svg+xml">
 ${['barlow-condensed-700-latin', 'barlow-condensed-800-latin', 'barlow-400-latin'].map((f) => `<link rel="preload" href="${u(`/assets/fonts/${f}.woff2`)}" as="font" type="font/woff2" crossorigin>`).join('\n')}
@@ -374,10 +389,10 @@ ${body}
       path: '/',
       title: SITE,
       description: `The 10 items every Alone survivalist brought, season by season. Profiles of all ${people.size} survivalists, season guides, winners' kits and the most-packed gear.`,
-      jsonld: [{
-        '@context': 'https://schema.org', '@type': 'WebSite', name: SITE, url: abs('/'),
-        potentialAction: { '@type': 'SearchAction', target: abs('/search/') + '?q={search_term_string}', 'query-input': 'required name=search_term_string' },
-      }],
+      jsonld: [
+        { '@context': 'https://schema.org', '@type': 'Organization', '@id': ORG_ID, name: SITE, url: abs('/'), logo: { '@type': 'ImageObject', url: abs('/assets/logo-512.png'), width: 512, height: 512 }, ...(config.contact_email ? { email: config.contact_email } : {}) },
+        { '@context': 'https://schema.org', '@type': 'WebSite', '@id': abs('/#website'), name: SITE, url: abs('/'), description: config.tagline, inLanguage: 'en-US', publisher: { '@id': ORG_ID } },
+      ],
       bodyClass: 'home',
       body: `
 <section class="hero">
@@ -468,6 +483,7 @@ ${latest ? `
     title: 'Alone Season Guides: Every Season & Location',
     description: `Guides to all ${seasons.length} seasons of Alone, including spin-offs: locations, winners, days lasted, final standings and every survivalist's 10 items.`,
     crumbs: [{ name: 'Seasons', path: '/seasons/' }],
+    jsonld: [itemList('Alone seasons', seasons.map((s) => ({ name: s.full, path: s.url })))],
     body: `
 <section class="wrap section">
   <h1>Season guides</h1>
@@ -585,6 +601,7 @@ ${withKits ? `
     title: 'Alone Survivalists: Every Contestant Profile',
     description: `Profiles of all ${people.size} Alone survivalists: hometowns, placements, days lasted and the 10 items each one brought.`,
     crumbs: [{ name: 'Survivalists', path: '/survivalists/' }],
+    jsonld: [itemList('Alone survivalists', peopleList.map((p) => ({ name: p.name, path: p.url })))],
     body: `
 <section class="wrap section">
   <h1>Survivalists</h1>
@@ -682,6 +699,7 @@ ${appsDesc.map((a) => {
     title: 'Alone Gear: Most-Packed Items Ranked',
     description: `Every item Alone survivalists have brought, ranked by how often it was packed across ${kits.length} kits, with winners' picks and where to buy each one.`,
     crumbs: [{ name: 'Gear', path: '/gear/' }],
+    jsonld: [itemList('Most-packed gear on Alone', gearRanked.map((g) => ({ name: g.name, path: g.url })))],
     body: `
 <section class="wrap section">
   <h1>Alone gear rankings</h1>
@@ -808,6 +826,7 @@ ${related.length ? `
       title: "Every Alone Winner's 10 Items",
       description: `The full kit of every Alone winner, season by season, plus the items winners pack most often and where to buy them.`,
       crumbs: [{ name: 'Winners', path: '/winners/' }],
+      jsonld: [itemList("Alone winners' kits", winnerKits.map((w) => ({ name: `${kitNames(w).join(' & ')} (${w.season.full})`, path: w.person.url })))],
       body: `
 <section class="wrap section">
   <h1>Every winner's 10 items</h1>
