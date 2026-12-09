@@ -96,11 +96,11 @@
       "asin": "B0001IX7OW",
       "why": "A cheap, light, nearly indestructible bushcraft classic for limbing and small firewood.",
       "status": "live",
-      "image": null,
-      "image_source": null,
+      "image": "products/bahco-laplander-396-lap-folding-saw.jpg",
+      "image_source": "https://laminas-toolbank.ardsoftware.com/toolbank-images/images/BAH396LAP.JPG",
       "brand_url": "https://www.bahco.com/int_en/foldable-pruning-saw-with-2-component-handle-for-dry-wood-plastic-bone-cutting-7-tpi-7-1-2--396-lap.html",
       "asin_source": "WebSearch (allowed_domains amazon.com) query: \"Bahco Laplander folding saw 7-1/2 inch\" -> https://www.amazon.com/Bahco-396-LAP-Laplander-Folding-Inch/dp/B0001IX7OW",
-      "notes": "Other Amazon listings for the same saw: B07PVVRDD7 and B009VEGFF0 (frustration-free packaging). Brand page is Cloudflare-protected, so no image captured.",
+      "notes": "Other Amazon listings for the same saw: B07PVVRDD7 and B009VEGFF0 (frustration-free packaging). Brand page is Cloudflare-protected, so no image captured. Photo 2026-12-08: Bahco's catalog image via Toolbank, Bahco's UK distributor (linked from careytools.com), since bahco.com blocks automated downloads.",
       "used_by": [],
       "checked": {
         "date": "2026-12-08",
@@ -110,7 +110,9 @@
         "availability": "unknown",
         "quote": null,
         "note": ""
-      }
+      },
+      "image_w": 600,
+      "image_h": 450
     },
     {
       "id": "husqvarna-26-wooden-multi-purpose-axe",
@@ -785,11 +787,11 @@
       "asin": "B000KOOUOS",
       "why": "A light folding spade with a saw stored in the handle, popular with bushcrafters.",
       "status": "live",
-      "image": null,
-      "image_source": null,
+      "image": "products/glock-entrenching-tool-with-saw-and-pouch.jpg",
+      "image_source": "https://www.keepshooting.com/media/catalog/product/cache/207e23213cf636ccdef205098cf3c8a3/0/1/01M1Q5WTEXTNC5P5N2NW93H2G4.webp",
       "brand_url": "https://eu.glock.com/en/Products/GLOCK-Entrenching-tools",
       "asin_source": "WebSearch (allowed_domains amazon.com) query: \"Glock entrenching tool folding shovel with saw\" -> https://www.amazon.com/Glock-Entrenching-Tool-Saw-Pouch/dp/B000KOOUOS",
-      "notes": "Glock's EU product page loads its images by script, so no image captured; the US Glock site redirects away from this page.",
+      "notes": "Glock's EU product page loads its images by script, so no image captured; the US Glock site redirects away from this page. Photo 2026-12-08: GLOCK catalog image (tool and pouch on white) via KeepShooting, since GLOCK's site loads images by script and blocks automated access.",
       "used_by": [],
       "checked": {
         "date": "2026-12-08",
@@ -799,7 +801,9 @@
         "availability": "unknown",
         "quote": null,
         "note": "Model GLKET17170."
-      }
+      },
+      "image_w": 600,
+      "image_h": 600
     },
     {
       "id": "gerber-e-tool-folding-spade-with-serrated-edge",
@@ -1995,17 +1999,17 @@
       "gear": "snare-wire",
       "role": "primary",
       "for_raw": null,
-      "brand": "Brass",
-      "name": "Survival and Snare Wire",
-      "detail": "Brass Survival and Snare Wire, 22 gauge (.025 in), 25 ft",
+      "brand": "Minnesota Trapline",
+      "name": "Brass Snare Wire",
+      "detail": "Minnesota Trapline Brass Snare Wire, 22 gauge (.025 in) soft brass, 25 ft (UPC 841187100165)",
       "asin": "B0FR383BMB",
       "why": "Soft 22-gauge brass holds a noose shape for rabbit and squirrel snares and twists off without cutters.",
       "status": "live",
-      "image": null,
-      "image_source": null,
+      "image": "products/brass-survival-and-snare-wire.jpg",
+      "image_source": "https://cdn11.bigcommerce.com/s-a0f6sfml69/products/44011/images/1536023/1006297_1__12013.1782839758.1280.1280.jpg?c=1",
       "brand_url": null,
       "asin_source": "WebSearch (amazon.com results): brass snare wire 22 gauge survival",
-      "notes": "No manufacturer site found, so brand_url and image_url are null. Archery retailers sell the same item (vendor 'Brass Smith', item 1006297, UPC 841187100165); one search summary called the Amazon seller Predator Archery. 25 ft is tiny next to the roughly 2 lb of wire contestants may bring, so several spools would be needed.",
+      "notes": "No manufacturer site found, so brand_url and image_url are null. Archery retailers sell the same item (vendor 'Brass Smith', item 1006297, UPC 841187100165); one search summary called the Amazon seller Predator Archery. 25 ft is tiny next to the roughly 2 lb of wire contestants may bring, so several spools would be needed. 2026-12-08: the package photo names the maker, Minnesota Trapline Products, Pennock MN, with the same UPC 841187100165 as the listing (sold as Brass Smith BSW-25 / distributor item 1006297). Photo is that catalog image via COPS Plus (copsplus.com); no maker site found.",
       "used_by": [],
       "checked": {
         "date": "2026-12-08",
@@ -2015,7 +2019,9 @@
         "availability": "unknown",
         "quote": null,
         "note": "Brand shown as Predator Archery (manufacturer Brass Smith); our 'Brass' brand is generic; 22 ga / .025 in / 25 ft match."
-      }
+      },
+      "image_w": 600,
+      "image_h": 600
     },
     {
       "id": "hanascar-snare-wire",
@@ -3012,11 +3018,11 @@
       "asin": "B015WU50K2",
       "why": null,
       "status": "live",
-      "image": null,
-      "image_source": null,
+      "image": "products/showa-temres-282-waterproof-insulated-work-gloves.jpg",
+      "image_source": "https://cdn11.bigcommerce.com/s-1gtbylhith/products/31262/images/62381/showa-best-glove-inc-showa-temres-282-cold-weather-gloves-waterproof-thermal-insulated-enhanced-grip__65230.1734371932.1280.1280.jpg?c=1",
       "brand_url": null,
       "asin_source": "https://www.outdoorlife.com/gear/clothing-that-won-alone/",
-      "notes": "Added from on-show evidence",
+      "notes": "Added from on-show evidence Photo 2026-12-08: SHOWA catalog image (blue TEMRES 282) via Safety Services Inc., since showagroup.com blocks automated downloads.",
       "used_by": [
         {
           "slug": "clay-hayes",
@@ -3033,7 +3039,9 @@
         "availability": "unknown",
         "quote": null,
         "note": "Listing is size Medium; URL slug says Atlas."
-      }
+      },
+      "image_w": 600,
+      "image_h": 600
     },
     {
       "id": "uberleben-kraftig-grip-fire-starter-1-2-in-ferrocerium-rod",
@@ -3067,7 +3075,7 @@
     {
       "id": "exotac-firerod-xl-replaceable-1-2-in-ferrocerium-rod",
       "gear": "ferro-rod",
-      "role": "alternate",
+      "role": "primary",
       "for_raw": null,
       "brand": "Exotac",
       "name": "fireROD XL",
@@ -3079,7 +3087,7 @@
       "image_source": "https://cdn.shopify.com/s/files/1/1829/8159/products/exotac-fireROD-xl-orange.jpg?v=1598899125",
       "brand_url": "https://www.exotac.com/products/firerod-xl",
       "asin_source": "WebSearch (allowed_domains amazon.com) query: \"Exotac fireROD ferrocerium\" -> https://www.amazon.com/Exotac-Ferrocerium-Firestarter-Replaceable-Compartment/dp/B0BN365MDS",
-      "notes": "No separate striker: Exotac's page says to strike it with a knife spine, which suits Alone kits because contestants always carry a knife. Brand specs: 1/2 in rod, up to 20,000 strikes, 3.8 oz. The listing's colour was not confirmed; a search summary tied model 002030-ORG (Blaze Orange) to an XL listing, and the brand image is the orange one. Brand prices vary by colour ($34.98 Gunmetal, $69.95 others). Light My Fire's Swedish FireSteel army 2in1 includes a striker but is not 1/2 in, and I found no clean US ASIN for the current 2in1 version.",
+      "notes": "No separate striker: Exotac's page says to strike it with a knife spine, which suits Alone kits because contestants always carry a knife. Brand specs: 1/2 in rod, up to 20,000 strikes, 3.8 oz. The listing's colour was not confirmed; a search summary tied model 002030-ORG (Blaze Orange) to an XL listing, and the brand image is the orange one. Brand prices vary by colour ($34.98 Gunmetal, $69.95 others). Light My Fire's Swedish FireSteel army 2in1 includes a striker but is not 1/2 in, and I found no clean US ASIN for the current 2in1 version. Made a primary 2026-12-08 so it is the ferro-rod pick while the Überleben Kräftig is held (the Kräftig entry comes first, so it becomes the pick again if un-held). The owner's link audit listed this ASIN as Correct, In Stock.",
       "used_by": [],
       "image_w": 600,
       "image_h": 399,
