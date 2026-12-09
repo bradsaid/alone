@@ -20,7 +20,7 @@ Requires Node 18 or newer. The build prints:
 
 | Path | What it is |
 | --- | --- |
-| `site.config.json` | Site name, tagline, address, Amazon tag |
+| `site.config.json` | Site name, tagline, address, Amazon tag, and the author and contact email shown on the About and Contact pages (empty values hide those parts) |
 | `data/seasons/*.json` | One file per season or spin-off: season facts plus every contestant's placement, days, bio and items |
 | `data/unpublished/` | *Alone: The Beast* and *The Skills Challenge*. Researched but not built: no personal item lists, and most results are missing. Move a file into `data/seasons/` to publish it |
 | `data/products.json` | Amazon products for each gear type (ASIN, brand photo, short note, who used it on the show) |

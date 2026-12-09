@@ -198,7 +198,16 @@ function build() {
         <a class="btn-amz" href="${esc(pr.url)}" ${AFF}>View on Amazon<span aria-hidden="true">↗</span></a>
       </div>
     </article>`;
-  const discl = `<p class="disclosure">Links to Amazon are affiliate links: we may earn a commission at no extra cost to you. <a href="${u('/about/#disclosure')}">More</a></p>`;
+  // The affiliate disclosure goes near the top of every page with Amazon links (see page()), with
+  // the date of the oldest check among the product listings that page links to.
+  const checkedOn = Object.fromEntries(allProducts.filter((p) => p.asin && p.checked && p.checked.date).map((p) => [p.asin, p.checked.date]));
+  const disclosureFor = (body) => {
+    if (!body.includes('rel="sponsored')) return '';
+    const dates = [...new Set([...body.matchAll(/amazon\.com\/dp\/([A-Z0-9]{10})/g)].map((m) => checkedOn[m[1]]).filter(Boolean))].sort();
+    return `<p class="disclosure">Links to Amazon are affiliate links: we may earn a commission at no extra cost to you.${dates.length ? ` Product links last checked ${fmtDate(dates[0])}.` : ''} <a href="${u('/about/#disclosure')}">More</a></p>`;
+  };
+  const firstOf = (name) => name.split(' ')[0];
+  const gearWord = (g) => g.name.split(' /')[0].toLowerCase();
 
   function kitList(app, { compact = false } = {}) {
     if (!app.items.length) return `<p class="muted">The item list for ${esc(app.name)} hasn't been confirmed yet.</p>`;
@@ -216,8 +225,9 @@ function build() {
           const pr = productFor(it.gear, it.raw, app);
           if (!pr) return `<div class="kit-buy">${amazonBtn(it.gear, it.raw)}</div>`;
           const used = usedBy(pr, app);
-          const first = esc(app.name.split(' ')[0]);
-          const label = !used ? 'Our pick' : used.confidence === 'confirmed' ? `What ${first} used` : `Reportedly ${first}'s`;
+          const first = esc(firstOf(app.name));
+          const label = used ? (used.confidence === 'confirmed' ? `What ${first} used` : `Reportedly ${first}'s`)
+            : pr.re ? 'Same brand as listed' : `Our ${esc(gearWord(it.gear))} pick`;
           return `<div class="kit-buy">
           <a class="kit-thumb" href="${esc(pr.url)}" ${AFF} tabindex="-1">${productImg(pr)}</a>
           <span class="kit-pick"><small${used ? ' class="used"' : ''}${used && used.source ? ` title="Source: ${esc(used.source)}"` : ''}>${label}</small><a href="${esc(pr.url)}" ${AFF}>${esc(pr.title)}</a></span>
@@ -226,6 +236,30 @@ function build() {
         })()}
       </li>`).join('')}
     </ol>`;
+  }
+
+  // A short summary above a full kit, written from the data: how the survivalist did, how their
+  // choices compare with everyone else's, and what the products shown under each item are.
+  const topTen = new Set(gearRanked.slice(0, 10));
+  function kitSummary(a) {
+    if (!a.items.length) return '';
+    const first = firstOf(a.name);
+    const out = [];
+    const days = typeof a.days === 'number' ? ` after ${plural(a.days, 'day')}` : '';
+    if (a.placement === 1) out.push(`${first} won ${a.season.full}${days}.`);
+    else if (a.placement) out.push(`${first} finished ${ordinal(a.placement)} on ${a.season.full}${days}.`);
+    else if (a.season.status === 'airing') out.push(`${first} is on ${a.season.full}, which is still airing.`);
+    const gs = [...new Set(a.items.map((it) => it.gear).filter(Boolean))];
+    const common = gs.filter((g) => topTen.has(g)).length;
+    if (common) out.push(`${common === gs.length && common === a.items.length ? `All ${common}` : `${common} of the ${a.items.length}`} items on the list ${common === 1 ? 'is' : 'are'} among the ten most-packed on the show.`);
+    const rare = gs.slice().sort((x, y) => x.pct - y.pct)[0];
+    if (rare && rare.pct <= 20) out.push(`The rarest choice was the ${gearWord(rare)}, packed in ${rare.pct}% of kits.`);
+    const prs = a.items.map((it) => productFor(it.gear, it.raw, a)).filter(Boolean);
+    const used = prs.filter((pr) => usedBy(pr, a)).length;
+    out.push(used
+      ? `${plural(used, 'product')} below ${used === 1 ? 'is one' : 'are ones'} sources tie to ${first}. The rest are our picks for that type of item, not necessarily what ${first} carried.`
+      : `Unless marked otherwise, each product below is our pick for that type of item, not necessarily the one ${first} carried.`);
+    return `<p class="kit-summary">${esc(out.join(' '))}</p>`;
   }
 
   const seasonCard = (s) => {
@@ -261,6 +295,11 @@ function build() {
     if (full.length > 60) warnings.push(`title over 60 chars (${full.length}): ${full}`);
     const cr = crumbsHtml(crumbs);
     const ld = [...jsonld, cr.ld].filter(Boolean);
+    // A page can place the disclosure itself with <!--disclosure-->; otherwise it goes under the breadcrumbs.
+    const disc = disclosureFor(body);
+    const placed = body.includes('<!--disclosure-->');
+    body = body.replace('<!--disclosure-->', disc);
+    const top = cr.html + (placed ? '' : disc);
     const nav = [['/seasons/', 'Seasons'], ['/survivalists/', 'Survivalists'], ['/gear/', 'Gear'], ['/winners/', 'Winners'], ['/shop/', 'Shop']];
     const html = `<!DOCTYPE html>
 <html lang="en">
@@ -297,7 +336,7 @@ ${ld.map((x) => `<script type="application/ld+json">${JSON.stringify(x).replace(
   </div>
 </header>
 <main id="main">
-${cr.html ? `<div class="wrap">${cr.html}</div>` : ''}
+${top ? `<div class="wrap">${top}</div>` : ''}
 ${body}
 </main>
 <footer class="site-footer">
@@ -312,6 +351,7 @@ ${body}
       <a href="${u('/gear/')}">Gear rankings</a>
       <a href="${u('/winners/')}">Winners' kits</a>
       <a href="${u('/about/')}">About &amp; disclosure</a>
+      ${config.contact_email ? `<a href="${u('/contact/')}">Contact</a>` : ''}
     </nav>
     <div class="fine">
       <p id="disclosure-short">As an Amazon Associate we earn from qualifying purchases.</p>
@@ -368,6 +408,7 @@ ${body}
     <h2>Most-packed gear</h2>
     <a class="more" href="${u('/gear/')}">Full gear rankings →</a>
   </div>
+  <!--disclosure-->
   <div class="gear-grid">
     ${topGear.map((g, i) => `
     <article class="card gear-card">
@@ -380,7 +421,6 @@ ${body}
       ${amazonBtn(g)}
     </article>`).join('')}
   </div>
-  ${discl}
 </section>
 
 <section class="band">
@@ -532,7 +572,6 @@ ${withKits ? `
       <td class="right">${amazonBtn(g, '', true)}</td>
     </tr>`).join('')}</tbody>
   </table></div>
-  ${discl}
 </section>` : ''}
 
 <nav class="wrap pager" aria-label="Seasons">
@@ -611,8 +650,8 @@ ${appsDesc.map((a) => {
       <h2>${p.apps.length > 1 ? `${esc(a.season.full)}: ` : ''}${a.items_shared_with_partner && a.partner
         ? `The ${a.items.length || 10} items ${esc(firstName)} &amp; ${esc(a.partner.split(' ')[0])} shared`
         : `The ${a.items.length || 10} items ${esc(firstName)} brought`}</h2>
+      ${kitSummary(a)}
       ${kitList(a)}
-      ${a.items.length ? discl : ''}
       ${a.items_source ? `<p class="source">Item list source: <a href="${esc(a.items_source)}" rel="nofollow noopener" target="_blank">${esc(new URL(a.items_source).hostname.replace(/^www\./, ''))}</a></p>` : ''}
     </div>
     <aside class="side">
@@ -668,7 +707,6 @@ ${appsDesc.map((a) => {
       <td class="right">${amazonBtn(g, '', true)}</td>
     </tr>`).join('')}</tbody>
   </table></div>
-  ${discl}
 </section>`,
   });
 
@@ -701,7 +739,6 @@ ${appsDesc.map((a) => {
   <div class="section-head"><h2>Where to buy</h2><a class="more" href="${esc(amazonSearch(g.query))}" ${AFF}>More ${esc(g.name.toLowerCase())} options on Amazon ↗</a></div>
   ${g.products.length ? `<div class="pick-grid">${[...g.picks, ...g.products.filter((p) => p.re)].map((pr, i) => pickCard(pr, g, pr.re ? 'Brand named on a kit list' : pr.role === 'used' ? 'Seen on the show' : pr.role === 'companion' ? 'Pair it with' : i === 0 ? 'Top pick' : 'Also good')).join('')}</div>`
     : `<a class="btn-amz lg" href="${esc(amazonSearch(g.query))}" ${AFF}>See ${esc(g.name.toLowerCase())} options on Amazon<span aria-hidden="true">↗</span></a>`}
-  ${discl}
 </section>
 
 ${uses.length ? `
@@ -746,7 +783,7 @@ ${related.length ? `
 <section class="wrap section">
   <h1>Shop Alone gear</h1>
   <p class="lede">Our pick for each item survivalists bring on <em>Alone</em>, grouped by what it's for. Percentages show how often each item has been packed across ${plural(kits.length, 'kit')}.</p>
-  ${discl}
+  <!--disclosure-->
   ${groups.length ? groups.map(({ c, gs }) => `
   <h2 class="shop-cat" id="${c.slug}">${esc(c.name)}</h2>
   <div class="shop-grid">${gs.map((g) => `
@@ -786,8 +823,7 @@ ${related.length ? `
       <td class="days-cell"><span>${n} of ${wKits}</span>${bar(n, wKits)}</td>
       <td class="right">${amazonBtn(g, '', true)}</td>
     </tr>`).join('')}</tbody>
-  </table></div>
-  ${discl}` : ''}
+  </table></div>` : ''}
 </section>
 <section class="wrap section">
   <div class="winner-grid">
@@ -803,27 +839,62 @@ ${related.length ? `
     });
   }
 
-  // ---------- about, search, 404 ----------
-  page({
-    path: '/about/',
-    title: 'About & Affiliate Disclosure',
-    description: `About ${SITE}, an independent fan guide to the items survivalists bring on Alone, and how our Amazon affiliate links work.`,
-    crumbs: [{ name: 'About', path: '/about/' }],
-    body: `
+  // ---------- about, contact, search, 404 ----------
+  {
+    const author = config.author || {};
+    const email = config.contact_email || '';
+    const live = allProducts.filter((pr) => pr.asin && pr.status !== 'hold');
+    const checkDates = live.map((pr) => pr.checked && pr.checked.date).filter(Boolean).sort();
+    if (!author.name) warnings.push('site.config.json: author.name is empty, so the About page has no "Who runs this site" section');
+    if (!email) warnings.push('site.config.json: contact_email is empty, so there is no Contact page');
+    if (author.photo && !fs.existsSync(path.join(ROOT, 'src/assets', author.photo))) warnings.push(`site.config.json: author photo src/assets/${author.photo} not found`);
+    const mail = email ? `<a href="mailto:${esc(email)}">${esc(email)}</a>` : '';
+    page({
+      path: '/about/',
+      title: 'About & Affiliate Disclosure',
+      description: `About ${SITE}, an independent fan guide to the items survivalists bring on Alone: who runs it, how products are picked and checked, and how our Amazon affiliate links work.`,
+      crumbs: [{ name: 'About', path: '/about/' }],
+      body: `
 <section class="wrap section prose">
   <h1>About ${esc(SITE)}</h1>
   <p>${esc(SITE)} is an independent fan site about HISTORY's survival series <em>Alone</em>. Every survivalist chooses 10 items from the show's approved gear list before being dropped off alone in the wilderness. We log every kit, season by season, so fans can see what people chose, how those choices played out, and where to find the same kind of gear.</p>
+  ${author.name ? `<h2 id="who">Who runs this site</h2>
+  <div class="author">
+    ${author.photo ? `<img class="author-photo" src="${u('/assets/' + author.photo)}" alt="${esc(author.name)}" width="120" height="120">` : ''}
+    <div>
+      <p><strong>${esc(author.name)}</strong></p>
+      ${author.bio ? `<p>${esc(author.bio)}</p>` : ''}
+    </div>
+  </div>` : ''}
   <h2>Where the information comes from</h2>
-  <p>Item lists come from the cast information HISTORY publishes for each season, checked against episode coverage and community references. Placements and days lasted follow the broadcast results. Profiles and gear notes are written by us. Each survivalist page links to the source of its item list. If you spot a mistake, let us know and we will fix it.</p>
+  <p>Item lists come from the cast information HISTORY publishes for each season, checked against episode coverage and community references. Placements and days lasted follow the broadcast results. Profiles and gear notes are written by us. Each survivalist page links to the source of its item list. If you spot a mistake, ${email ? `email ${mail}` : 'let us know'} and we will fix it.</p>
+  <h2 id="picks">How we pick products</h2>
+  <p>For each kind of item survivalists bring, we pick a product that fits the job on an <em>Alone</em>-style trip: well reviewed, widely available and sensibly priced. A product labeled "Our … pick" (for example "Our ferro rod pick") is the same type of item a survivalist packed, not necessarily the exact brand or model they carried. "Same brand as listed" means the kit list names that brand. When a reliable source shows the exact product someone used, we say so: "What … used" when the survivalist or the brand confirms it, "Reportedly …'s" when the source is a fan gear list. Nobody pays us to feature a product.</p>
+  <p>Product photos come from each manufacturer's website and belong to their owners.</p>
+  <h2 id="checks">How we check links</h2>
+  <p>Every product link goes to one specific Amazon listing. For each one we look the listing up on Amazon, confirm that its title matches the product we describe (brand, model, size and pack count), and record the date. Listings that show as unavailable, have no new offer, or open on a different variant are taken off the site until we find a replacement. ${checkDates.length ? `All ${plural(live.length, 'product')} we link to ${live.length === 1 ? 'was' : 'were'} last checked between ${fmtDate(checkDates[0])} and ${fmtDate(checkDates[checkDates.length - 1])}.`.replace(/between (.+) and \1\./, 'on $1.') : ''} Each page with product links shows the date of its oldest check near the top.</p>
   <h2 id="disclosure">Affiliate disclosure</h2>
   <p>As an Amazon Associate we earn from qualifying purchases. Buttons marked "Amazon" link to Amazon product pages or search results, and if you buy something after clicking one we may earn a small commission at no extra cost to you.</p>
-  <h2 id="picks">How we pick products</h2>
-  <p>For each kind of item survivalists bring, we pick a product that fits the job on an <em>Alone</em>-style trip: well reviewed, widely available and sensibly priced. A pick labeled "Our pick" is the same type of item a survivalist packed, not necessarily the exact brand or model they carried. When a reliable source shows the exact product someone used, we label it that way instead. Nobody pays us to feature a product.</p>
-  <p>Product photos come from each manufacturer's website and belong to their owners.</p>
+  ${email ? `<h2 id="contact">Contact</h2>
+  <p>Corrections, dead links and suggestions: ${mail}. See the <a href="${u('/contact/')}">contact page</a>.</p>` : ''}
   <h2>Not affiliated with the show</h2>
   <p>This site is not affiliated with, endorsed or sponsored by HISTORY, A&amp;E Television Networks or the producers of <em>Alone</em>. Show names and trademarks belong to their owners.</p>
 </section>`,
-  });
+    });
+    if (email) page({
+      path: '/contact/',
+      title: 'Contact',
+      description: `Contact ${SITE}: report a mistake in a kit list, a dead product link, or suggest a correction.`,
+      crumbs: [{ name: 'Contact', path: '/contact/' }],
+      body: `
+<section class="wrap section prose">
+  <h1>Contact</h1>
+  <p>Email ${mail}.</p>
+  <p>The most useful messages point to a specific page and say what is wrong: an item a survivalist didn't bring, a wrong placement or day count, or an Amazon link that is dead or goes to the wrong product. A source (an episode, HISTORY's cast page or the survivalist's own post) helps us fix it quickly.</p>
+  <p>We don't accept payment to feature products. See <a href="${u('/about/#picks')}">how we pick products</a>.</p>
+</section>`,
+    });
+  }
 
   page({
     path: '/search/',

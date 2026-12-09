@@ -4,5 +4,12 @@
   "site_url": "https://alonegearlist.com",
   "base_path": "",
   "amazon_tag": "nanda066f-20",
-  "cname": "alonegearlist.com"
+  "cname": "alonegearlist.com",
+  "author": {
+    "name": "",
+    "photo": "",
+    "bio": ""
+  },
+  "contact_email": "",
+  "_author_note": "author and contact_email are shown on the About and Contact pages. Leave them empty to hide those parts. photo is a path under src/assets/, e.g. \"author.jpg\"."
 }

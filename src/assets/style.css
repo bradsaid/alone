@@ -131,6 +131,11 @@ small { font-size: .85em; }
 .btn-amz.lg { font-size: 1.1rem; padding: .75rem 1.3rem; }
 .disclosure { font-size: .82rem; color: var(--ink-2); margin: .9rem 0 0; }
 .band .disclosure { color: var(--lichen); }
+.crumbs + .disclosure { margin-top: .35rem; }
+.kit-summary { color: var(--ink-2); max-width: 70ch; margin: -.2rem 0 1rem; }
+.author { display: flex; gap: 1.1rem; align-items: flex-start; }
+.author-photo { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; flex: none; }
+.author p { margin-top: 0; }
 
 /* chips, tags, badges */
 .chip { --c: var(--c-other); display: inline-flex; align-items: center; gap: .35rem; font-size: .8rem; font-weight: 600; line-height: 1; padding: .3rem .6rem .3rem .5rem; border-radius: 999px; background: color-mix(in srgb, var(--c) 12%, white); color: color-mix(in srgb, var(--c) 80%, black); border: 1px solid color-mix(in srgb, var(--c) 30%, white); text-decoration: none; white-space: nowrap; font-family: var(--body); cursor: pointer; }
