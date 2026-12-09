@@ -2970,15 +2970,15 @@
       "gear": "bow-and-arrows",
       "role": "used",
       "for_raw": null,
-      "brand": null,
-      "name": "Fleetwood Timber Ridge Takedown Recurve",
+      "brand": "Fleetwood",
+      "name": "Timber Ridge Takedown Recurve",
       "detail": "Fleetwood Timber Ridge Takedown Recurve",
       "asin": "B08YT76YLJ",
       "why": null,
       "status": "live",
-      "image": null,
-      "image_source": null,
-      "brand_url": null,
+      "image": "products/fleetwood-timber-ridge-takedown-recurve.jpg",
+      "image_source": "https://shopwri.com/upc/18185/2475Recurve.png",
+      "brand_url": "https://shopwri.com/Fleetwood.cgi",
       "asin_source": "WebSearch (allowed_domains amazon.com) for the ASIN -> https://www.amazon.com/Fleetwood-Timber-Ridge-Recurve-Bow/dp/B08YT76YLJ",
       "notes": "ASIN changed 2026-12-08 from B07RY4MTGW (listing showed currently unavailable) to B08YT76YLJ, a listing for the same product. Added from on-show evidence",
       "used_by": [
@@ -2997,7 +2997,9 @@
         "availability": "unknown",
         "quote": null,
         "note": "Same Timber Ridge takedown model (recurve or longbow limbs), listed at 35 lb draw; page details also cite B07S29SSV7; no unavailable notice in results."
-      }
+      },
+      "image_w": 118,
+      "image_h": 600
     },
     {
       "id": "showa-temres-282-waterproof-insulated-work-gloves",
