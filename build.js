@@ -277,6 +277,25 @@ function build() {
 
   // ---------- layout ----------
   // Default share image and logo, rendered from scripts/og/ by scripts/render-og.sh.
+  // Google Analytics 4 (site.config.json ga4_id). The tag only runs on the live domain, so local
+  // previews and test renders aren't counted.
+  const GA4 = (config.ga4_id || '').trim();
+  const GA_ON = /^G-[A-Z0-9]+$/.test(GA4);
+  if (!GA4) warnings.push('site.config.json: ga4_id is empty, so visits are not counted');
+  else if (!GA_ON) warnings.push(`site.config.json: ga4_id "${GA4}" is not a GA4 measurement ID (G-XXXXXXXXXX), so visits are not counted`);
+  const gaTag = GA_ON ? `<script>
+if (location.hostname === ${JSON.stringify(new URL(SITE_URL).hostname)}) {
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { dataLayer.push(arguments); };
+  gtag('js', new Date());
+  gtag('config', '${GA4}');
+  var ga = document.createElement('script');
+  ga.async = true;
+  ga.src = 'https://www.googletagmanager.com/gtag/js?id=${GA4}';
+  document.head.appendChild(ga);
+}
+</script>
+` : '';
   const OG_IMAGE = { path: '/assets/og-default.jpg', w: 1200, h: 630, alt: `${SITE}: ${config.tagline}` };
   const ORG_ID = abs('/#organization');
   // Share cards for survivalist and season pages, written to reports/share-cards.json for
@@ -325,7 +344,7 @@ function build() {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(full)}</title>
+${gaTag}<title>${esc(full)}</title>
 <meta name="description" content="${esc(clip(description))}">
 <link rel="canonical" href="${esc(abs(p))}">
 ${noindex ? '<meta name="robots" content="noindex">\n' : ''}<meta property="og:type" content="website">
@@ -376,6 +395,7 @@ ${body}
       <a href="${u('/winners/')}">Winners' kits</a>
       <a href="${u('/about/')}">About &amp; disclosure</a>
       ${config.contact_email ? `<a href="${u('/contact/')}">Contact</a>` : ''}
+      ${GA_ON ? `<a href="${u('/about/#privacy')}">Privacy</a>` : ''}
     </nav>
     <div class="fine">
       <p id="disclosure-short">As an Amazon Associate we earn from qualifying purchases.</p>
@@ -932,6 +952,9 @@ ${related.length ? `
   <p>Every product link goes to one specific Amazon listing. For each one we look the listing up on Amazon, confirm that its title matches the product we describe (brand, model, size and pack count), and record the date. Listings that show as unavailable, have no new offer, or open on a different variant are taken off the site until we find a replacement. ${checkDates.length ? `All ${plural(live.length, 'product')} we link to ${live.length === 1 ? 'was' : 'were'} last checked between ${fmtDate(checkDates[0])} and ${fmtDate(checkDates[checkDates.length - 1])}.`.replace(/between (.+) and \1\./, 'on $1.') : ''} Each page with product links shows the date of its oldest check near the top.</p>
   <h2 id="disclosure">Affiliate disclosure</h2>
   <p>As an Amazon Associate we earn from qualifying purchases. Buttons marked "Amazon" link to Amazon product pages or search results, and if you buy something after clicking one we may earn a small commission at no extra cost to you.</p>
+  ${GA_ON ? `<h2 id="privacy">Privacy</h2>
+  <p>We use Google Analytics to count visits and see which pages and links get used. It sets cookies and records things like the pages you view, the site that sent you, your approximate location, and your device and browser. It doesn't give us your name or email address. See <a href="https://policies.google.com/technologies/partner-sites">how Google uses this information</a>, or opt out with <a href="https://tools.google.com/dlpage/gaoptout">Google's opt-out browser add-on</a>.</p>
+  <p>When you follow a link to Amazon, Amazon sets its own cookies so it can credit the purchase to us. <a href="https://www.amazon.com/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ">Amazon's privacy notice</a> covers what it collects.</p>` : ''}
   ${email ? `<h2 id="contact">Contact</h2>
   <p>Corrections, dead links and suggestions: ${mail}. See the <a href="${u('/contact/')}">contact page</a>.</p>` : ''}
   <h2>Not affiliated with the show</h2>

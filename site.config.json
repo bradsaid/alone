@@ -11,5 +11,7 @@
     "bio": ""
   },
   "contact_email": "",
-  "_author_note": "author and contact_email are shown on the About and Contact pages. Leave them empty to hide those parts. photo is a path under src/assets/, e.g. \"author.jpg\"."
+  "ga4_id": "",
+  "_author_note": "author and contact_email are shown on the About and Contact pages. Leave them empty to hide those parts. photo is a path under src/assets/, e.g. \"author.jpg\".",
+  "_ga4_note": "ga4_id is the Google Analytics 4 measurement ID (G-XXXXXXXXXX). When set, every page counts visits on the live domain and the About page gets a Privacy section. Leave empty for no analytics."
 }
