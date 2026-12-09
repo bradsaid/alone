@@ -26,6 +26,8 @@ Requires Node 18 or newer. The build prints:
 | `data/products.json` | Amazon products for each gear type (ASIN, brand photo, short note, who used it on the show) |
 | `data/candidates/` | Raw product research the products file was built from |
 | `scripts/fetch-product-images.js` | Downloads and shrinks brand photos into `src/assets/products/` |
+| `scripts/render-share-cards.js` | Renders the share image (og:image) for each survivalist and season page into `src/assets/og/` |
+| `scripts/render-og.sh` | Renders the default share image and the logo from `scripts/og/` |
 | `reports/product-review.html` | Written by every build (not deployed, not committed): every product with its photo and an untagged Amazon link, for checking |
 | `data/gear.json` | The gear catalog: categories, item types, the patterns that map raw item text to a type, write-ups, Amazon search queries |
 | `build.js` | The generator (every page template is in here) |
@@ -61,6 +63,10 @@ Gear types with no product fall back to an Amazon search for the gear type's `qu
 **Adding a product**: add an entry to `data/products.json` with `id`, `gear`, `role`, `brand`, `name`, `asin`, `why` and `image_source` (the photo URL on the brand's own site), then run `node scripts/fetch-product-images.js` and commit the new photo in `src/assets/products/`.
 
 **Photos** are the manufacturers' own product photos, not Amazon's. Amazon only allows its images through the Creators API, which needs approval tied to recent sales. Once you have Creators API keys, product photos can come from Amazon instead, along with live stock checks.
+
+## Share images
+
+Survivalist and season pages each have their own 1200×630 share card in `src/assets/og/`; other pages use `src/assets/og-default.jpg`. After adding a season or changing a kit, run `node build.js && node scripts/render-share-cards.js && node build.js`, then commit the new cards. The script only re-renders cards whose content changed (`FORCE=1` redoes all), and `node build.js` warns when a card is missing; that page uses the default image until it's rendered.
 
 ## Amazon Associates
 

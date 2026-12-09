@@ -279,6 +279,13 @@ function build() {
   // Default share image and logo, rendered from scripts/og/ by scripts/render-og.sh.
   const OG_IMAGE = { path: '/assets/og-default.jpg', w: 1200, h: 630, alt: `${SITE}: ${config.tagline}` };
   const ORG_ID = abs('/#organization');
+  // Share cards for survivalist and season pages, written to reports/share-cards.json for
+  // scripts/render-share-cards.js. `label` shortens a kit item for the card.
+  const shareCards = [];
+  const cardLabel = (it) => {
+    const head = it.raw.split(/:\s| [–-] /)[0].trim();
+    return head.length > 30 && it.gear ? it.gear.name.split(' /')[0] : clip(head, 30);
+  };
   // ItemList structured data for list pages: entries are { name, path }.
   const itemList = (name, entries) => ({
     '@context': 'https://schema.org', '@type': 'ItemList', name, numberOfItems: entries.length,
@@ -297,7 +304,11 @@ function build() {
     };
   }
 
-  function page({ path: p, title, description, body, crumbs, jsonld = [], noindex = false, bodyClass = '' }) {
+  function page({ path: p, title, description, body, crumbs, jsonld = [], noindex = false, bodyClass = '', card = null }) {
+    // A page with a rendered share card (src/assets/og/<key>.jpg) uses it; others use the default image.
+    const og = card && fs.existsSync(path.join(ROOT, 'src/assets/og', `${card.key}.jpg`))
+      ? { path: `/assets/og/${card.key}.jpg`, w: 1200, h: 630, alt: card.alt } : OG_IMAGE;
+    if (card) shareCards.push(card);
     let full = title === SITE ? SITE : `${title} | ${SITE}`;
     if (full.length > 60) full = title;
     if (full.length > 60) warnings.push(`title over 60 chars (${full.length}): ${full}`);
@@ -322,14 +333,14 @@ ${noindex ? '<meta name="robots" content="noindex">\n' : ''}<meta property="og:t
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(clip(description))}">
 <meta property="og:url" content="${esc(abs(p))}">
-<meta property="og:image" content="${esc(abs(OG_IMAGE.path))}">
-<meta property="og:image:width" content="${OG_IMAGE.w}">
-<meta property="og:image:height" content="${OG_IMAGE.h}">
-<meta property="og:image:alt" content="${esc(OG_IMAGE.alt)}">
+<meta property="og:image" content="${esc(abs(og.path))}">
+<meta property="og:image:width" content="${og.w}">
+<meta property="og:image:height" content="${og.h}">
+<meta property="og:image:alt" content="${esc(og.alt)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(clip(description))}">
-<meta name="twitter:image" content="${esc(abs(OG_IMAGE.path))}">
+<meta name="twitter:image" content="${esc(abs(og.path))}">
 <meta name="theme-color" content="#14211b">
 <link rel="icon" href="${u('/assets/favicon.svg')}" type="image/svg+xml">
 ${['barlow-condensed-700-latin', 'barlow-condensed-800-latin', 'barlow-400-latin'].map((f) => `<link rel="preload" href="${u(`/assets/fonts/${f}.woff2`)}" as="font" type="font/woff2" crossorigin>`).join('\n')}
@@ -533,6 +544,13 @@ ${latest ? `
       title: [`${s.full}: ${s.loc} Cast & Gear`, `${s.full}: ${s.loc}`].find((t) => s.loc && t.length <= 60) || `${s.full} Cast & Gear`,
       description: `${s.full}${s.year ? ` (${s.year})` : ''}${s.location ? ` in ${s.location}` : ''}: all ${s.contestants.length} survivalists, final standings, days lasted and the 10 items each person packed.`,
       crumbs: [{ name: 'Seasons', path: '/seasons/' }, { name: s.name, path: s.url }],
+      card: {
+        key: `season-${s.slug}`, kind: 'season', alt: `${s.full}${s.loc ? `: ${s.loc}` : ''}, cast and gear`,
+        eyebrow: [s.kind === 'main' ? 'Alone' : 'Spin-off', s.year].filter(Boolean).join(' · '),
+        title: s.full, sub: [s.loc, s.country].filter(Boolean).join(', '),
+        winner: s.status === 'airing' ? 'Still airing' : s.winner ? `Winner: ${s.winner}${s.winner_days ? ` · ${s.winner_days} days` : ''}` : '',
+        lines: withKits >= 3 ? seasonTop.slice(0, 6).map(([g, n]) => `${g.name.split(' /')[0]}|${n} of ${withKits}`) : [],
+      },
       jsonld: [{
         '@context': 'https://schema.org', '@type': 'TVSeason', name: s.full, url: abs(s.url),
         ...(s.kind === 'main' ? { seasonNumber: s.season } : {}),
@@ -643,7 +661,29 @@ ${withKits ? `
         ? `${p.name} brought ${listify(topNames)} and more on ${L.season.full}. See all ${L.items.length} items, where ${firstName} placed and how many days they lasted.`
         : `${p.name} on ${L.season.full}: profile, placement and days lasted.`,
       crumbs: [{ name: 'Survivalists', path: '/survivalists/' }, { name: p.name, path: p.url }],
-      jsonld: [{ '@context': 'https://schema.org', '@type': 'Person', name: p.name, url: abs(p.url), ...(L.hometown ? { homeLocation: { '@type': 'Place', name: L.hometown } } : {}) }],
+      card: (() => {
+        // The card shows the latest appearance with a published kit (else the latest appearance).
+        const K = [...p.apps].reverse().find((a) => a.items.length) || L;
+        return {
+          key: `survivalist-${p.slug}`, kind: 'survivalist', alt: `${p.name}'s ${K.items.length ? `${K.items.length} items` : 'profile'} on ${K.season.full}`,
+          eyebrow: p.apps.map((a) => a.season.full).join(' · '), title: p.name,
+          badge: `${p.apps.length > 1 ? `${K.season.short}: ` : ''}${placeText(K)}${typeof K.days === 'number' ? ` · ${plural(K.days, 'day')}` : ''}`, win: K.placement === 1,
+          lines: K.items.map(cardLabel),
+        };
+      })(),
+      jsonld: [
+        { '@context': 'https://schema.org', '@type': 'Person', name: p.name, url: abs(p.url), ...(L.hometown ? { homeLocation: { '@type': 'Place', name: L.hometown } } : {}) },
+        ...p.apps.filter((a) => a.items.length).map((a) => {
+          const seen = new Set();
+          return {
+            '@context': 'https://schema.org', '@type': 'ItemList', name: `${kitNames(a).join(' & ')}: items packed on ${a.season.full}`, numberOfItems: a.items.length,
+            itemListElement: a.items.map((it) => {
+              const url = it.gear && !seen.has(it.gear) ? (seen.add(it.gear), abs(it.gear.url)) : null;
+              return { '@type': 'ListItem', position: it.n, name: it.raw, ...(url ? { url } : {}) };
+            }),
+          };
+        }),
+      ],
       body: `
 <section class="wrap section page-head profile-head">
   ${avatar(p, 'xl')}
@@ -958,6 +998,11 @@ ${related.length ? `
     ...gearRanked.map((g) => ({ t: 'Gear', n: g.name, u: u(g.url), d: `${g.pct}% of kits · ${plural(g.winKits, 'winning kit')}`, k: g.cat.name })),
   ];
   fs.writeFileSync(path.join(OUT, 'search-index.json'), JSON.stringify(searchIndex));
+
+  fs.mkdirSync(path.join(ROOT, 'reports'), { recursive: true });
+  fs.writeFileSync(path.join(ROOT, 'reports/share-cards.json'), JSON.stringify(shareCards, null, 1));
+  const missingCards = shareCards.filter((c) => !fs.existsSync(path.join(ROOT, 'src/assets/og', `${c.key}.jpg`))).length;
+  if (missingCards) warnings.push(`${missingCards} share card(s) not rendered yet: run node scripts/render-share-cards.js (pages use the default image meanwhile)`);
 
   const today = new Date().toISOString().slice(0, 10);
   fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
