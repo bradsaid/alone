@@ -133,6 +133,19 @@
       "blurb": "A long blade for clearing brush and chopping in warmer, wetter locations. In the northern forests where Alone usually films, most people choose an axe instead."
     },
     {
+      "slug": "shovel",
+      "name": "Shovel",
+      "category": "tools",
+      "match": [
+        "shovel",
+        "spade",
+        "trenching",
+        "entrenching"
+      ],
+      "query": "folding shovel entrenching tool",
+      "blurb": "Useful for digging out a shelter, banking snow, moving coals and digging fire pits. It is a less common pick that pays off in snow and on rocky ground."
+    },
+    {
       "slug": "sharpener",
       "name": "Sharpening Stone / File",
       "category": "tools",
@@ -164,19 +177,6 @@
       ],
       "query": "fixed blade bushcraft knife",
       "blurb": "A fixed-blade knife is the one tool nearly every survivalist packs. It cleans fish and game, carves traps and spoons, and makes feather sticks for fire."
-    },
-    {
-      "slug": "shovel",
-      "name": "Shovel",
-      "category": "tools",
-      "match": [
-        "shovel",
-        "spade",
-        "trenching",
-        "entrenching"
-      ],
-      "query": "folding shovel entrenching tool",
-      "blurb": "Useful for digging out a shelter, banking snow, moving coals and digging fire pits. It is a less common pick that pays off in snow and on rocky ground."
     },
     {
       "slug": "auger",
