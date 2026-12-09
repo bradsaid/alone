@@ -343,14 +343,14 @@
       "brand": "Leatherman",
       "name": "Surge multi-tool",
       "detail": "Leatherman Surge 21-in-1 heavy-duty multi-tool, stainless steel with nylon sheath",
-      "asin": "B001AC4JMC",
+      "asin": "B019EN7UVK",
       "why": "Leatherman's biggest pliers and longest blades, built for hard daily use.",
       "status": "live",
       "image": "products/leatherman-surge-21-in-1-heavy-duty-multi-tool.jpg",
       "image_source": "https://cdn.shopify.com/s/files/1/0627/4986/8125/files/surge_20260402201845_8ac4.jpg?v=1777560187",
       "brand_url": "https://www.leatherman.com/products/surge",
-      "asin_source": "WebSearch (allowed_domains amazon.com) query: \"LEATHERMAN Surge heavy duty multitool\" -> https://www.amazon.com/LEATHERMAN-Surge-Multitool-Stainless-Sheath/dp/B001AC4JMC",
-      "notes": "Other Surge listings: B019EN7UVK (stainless, FFP), B000BS03YY, B001GH0GP0 (black).",
+      "asin_source": "WebSearch (allowed_domains amazon.com) for the ASIN -> https://www.amazon.com/LEATHERMAN-Multitool-Replaceable-Spring-Action-Stainless/dp/B019EN7UVK",
+      "notes": "ASIN changed 2026-12-08 from B001AC4JMC (listing showed currently unavailable) to B019EN7UVK, a listing for the same product. Other Surge listings: B019EN7UVK (stainless, FFP), B000BS03YY, B001GH0GP0 (black).",
       "used_by": [
         {
           "slug": "sam-larson",
@@ -377,10 +377,10 @@
         "date": "2026-12-08",
         "method": "web search for the ASIN, amazon.com results only",
         "verdict": "match",
-        "listing_title": "LEATHERMAN - Surge Multitool, Stainless Steel with Nylon Sheath",
-        "availability": "unavailable",
-        "quote": "currently unavailable, and Amazon doesn't know when or if it will be back in stock",
-        "note": ""
+        "listing_title": "LEATHERMAN, Surge Heavy Duty Multitool with Premium Replaceable Wire Cutters and Spring-Action Scissors, Stainless Steel with Premium Nylon Sheath (FFP)",
+        "availability": "unknown",
+        "quote": null,
+        "note": "Model 830158-FFP; listing says not discontinued; no unavailable notice in results."
       }
     },
     {
@@ -630,14 +630,14 @@
       "brand": "Condor",
       "name": "Bushcraft Parang machete",
       "detail": "Condor Bushcraft Parang machete, 13\" 1075 carbon steel blade, ballistic nylon sheath (SKU 60953)",
-      "asin": "B00CW3SJHY",
+      "asin": "B00E90IDV0",
       "why": "A convex-ground parang that chops harder than a thin machete and still handles brush.",
       "status": "live",
       "image": "products/condor-bushcraft-parang-machete.jpg",
       "image_source": "https://cdn11.bigcommerce.com/s-yr1ecc6mhd/images/stencil/1280w/products/1718/2548/60953__83305.1733373041.jpg?c=1",
       "brand_url": "https://condortk.com/category/survival/bushcraft-parang-machete-w-ballistic/",
-      "asin_source": "WebSearch (allowed_domains amazon.com) query: \"Condor Bushcraft Parang machete\" -> https://www.amazon.com/Condor-Tool-Knife-Bushcraft-Polypropylene/dp/B00CW3SJHY",
-      "notes": "B00E90IDV0 is another listing for the same parang; B09WFR86F5 adds a sharpener.",
+      "asin_source": "WebSearch (allowed_domains amazon.com) for the ASIN -> https://us.amazon.com/Condor-Bushcraft-Parang-Machete-Ballistic/dp/B00E90IDV0",
+      "notes": "ASIN changed 2026-12-08 from B00CW3SJHY (listing showed currently unavailable) to B00E90IDV0, a listing for the same product. B00E90IDV0 is another listing for the same parang; B09WFR86F5 adds a sharpener.",
       "used_by": [],
       "image_w": 600,
       "image_h": 600,
@@ -645,10 +645,10 @@
         "date": "2026-12-08",
         "method": "web search for the ASIN, amazon.com results only",
         "verdict": "match",
-        "listing_title": "Condor Tool & Knife Bushcraft Parang Machete Knife - Heavy Duty Machete with Sheath - 1075 High Carbon Steel - High Impact Polypropylene Handle - Ballistic Nylon Sheath - 13in Blade - 22.9oz : Patio, Lawn & Garden",
-        "availability": "unavailable",
-        "quote": "one listing shows the item currently unavailable",
-        "note": "Search snapshots conflict: one says currently unavailable, another shows $65.99; model CTK42313HC."
+        "listing_title": "Condor Bushcraft Tough, High Impact, and Comfortable Parang Machete with Ballistic Nylon Sheath",
+        "availability": "unknown",
+        "quote": null,
+        "note": "Part number CTK423-13HC, 13 in 1075 carbon steel blade; no unavailable notice in results."
       }
     },
     {
@@ -1179,7 +1179,8 @@
         "listing_title": "Therm-a-Rest Z Lite Sol Camping and Backpacking Sleeping Pad, Blue/Silver, Small - 20 x 51 Inches (another result: ...Limon/Silver, Regular - 20 x 72 Inches)",
         "availability": "unknown",
         "quote": null,
-        "note": "Same ASIN is a multi-size/colour listing; first result title shows Small Blue/Silver, a Regular Limon/Silver title also appears."
+        "note": "Same ASIN is a multi-size/colour listing; first result title shows Small Blue/Silver, a Regular Limon/Silver title also appears.",
+        "accepted": "No size-specific Z Lite Sol listing turned up (B07YLRMQWD and B08SR6HCW4 are multi-size too), so the shopper picks Regular on Amazon."
       }
     },
     {
@@ -2263,7 +2264,8 @@
         "listing_title": "TITAN SurvivorCord 550 Paracord - 25ft, 100ft, 500ft & Color Options",
         "availability": "unknown",
         "quote": null,
-        "note": "Multi-length parent listing (25/100/500 ft plus colours); 100 ft hank must be selected; a second title says 3 strands with firestarter, not clearly matching our fishing line/brass wire/jute description."
+        "note": "Multi-length parent listing (25/100/500 ft plus colours); 100 ft hank must be selected; a second title says 3 strands with firestarter, not clearly matching our fishing line/brass wire/jute description.",
+        "accepted": "No 100 ft-only SurvivorCord 550 listing turned up (B0F2FLP8JD is multi-length too), so the shopper picks 100 ft. Search results confirm the three inner strands: 25 lb fishing line, 30-gauge brass wire, waxed jute tinder."
       }
     },
     {
@@ -2934,17 +2936,17 @@
       "gear": "sleeping-bag",
       "role": "used",
       "for_raw": null,
-      "brand": null,
-      "name": "Slumberjack Latitude -20°F synthetic",
+      "brand": "Slumberjack",
+      "name": "Latitude -20°F synthetic sleeping bag",
       "detail": "Slumberjack Latitude -20°F synthetic",
       "asin": "B004Q4JZV6",
       "why": null,
-      "status": "live",
+      "status": "hold",
       "image": null,
       "image_source": null,
       "brand_url": null,
       "asin_source": "https://www.trueprepper.com/alone-gear-list/",
-      "notes": "Added from on-show evidence",
+      "notes": "Held 2026-12-08: both Latitude -20 listings (B004Q4JZV6 from 2011, B000AD3PFY from 2005) show currently unavailable, so the bag looks discontinued. Kits now show the sleeping-bag pick (TETON Celsius XL -25°F, also synthetic). Added from on-show evidence",
       "used_by": [
         {
           "slug": "zachary-fowler",
@@ -2971,14 +2973,14 @@
       "brand": null,
       "name": "Fleetwood Timber Ridge Takedown Recurve",
       "detail": "Fleetwood Timber Ridge Takedown Recurve",
-      "asin": "B07RY4MTGW",
+      "asin": "B08YT76YLJ",
       "why": null,
       "status": "live",
       "image": null,
       "image_source": null,
       "brand_url": null,
-      "asin_source": "https://www.trueprepper.com/alone-gear-list/",
-      "notes": "Added from on-show evidence",
+      "asin_source": "WebSearch (allowed_domains amazon.com) for the ASIN -> https://www.amazon.com/Fleetwood-Timber-Ridge-Recurve-Bow/dp/B08YT76YLJ",
+      "notes": "ASIN changed 2026-12-08 from B07RY4MTGW (listing showed currently unavailable) to B08YT76YLJ, a listing for the same product. Added from on-show evidence",
       "used_by": [
         {
           "slug": "juan-pablo-quinonez",
@@ -2991,10 +2993,10 @@
         "date": "2026-12-08",
         "method": "web search for the ASIN, amazon.com results only",
         "verdict": "match",
-        "listing_title": "Fleetwood Timber Ridge Take Down Recurve 35-55 lbs : Sports & Outdoors",
-        "availability": "unavailable",
-        "quote": "currently unavailable",
-        "note": "Listing is a 35-55 lb draw, right-hand 60 in bow."
+        "listing_title": "Fleetwood Timber Ridge Recurve Bow (35)",
+        "availability": "unknown",
+        "quote": null,
+        "note": "Same Timber Ridge takedown model (recurve or longbow limbs), listed at 35 lb draw; page details also cite B07S29SSV7; no unavailable notice in results."
       }
     },
     {

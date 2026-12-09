@@ -885,7 +885,8 @@ ${pages.filter((pg) => !pg.noindex).map((pg) => `  <url><loc>${esc(abs(pg.path))
   if (allProducts.length) {
     const statusOf = (pr) => !pr.asin ? 'no ASIN' : pr.status === 'hold' ? 'hold' : 'live';
     // "checked" comes from searching each ASIN on amazon.com (see data/products.json).
-    const needsLook = (pr) => pr.checked && (pr.checked.verdict !== 'match' || pr.checked.availability === 'unavailable');
+    // `checked.accepted` marks a flag that was reviewed and is fine as is (e.g. a multi-size listing).
+    const needsLook = (pr) => pr.checked && !pr.checked.accepted && (pr.checked.verdict !== 'match' || pr.checked.availability === 'unavailable');
     const checkedCell = (pr) => {
       const c = pr.checked;
       if (!c) return pr.asin ? '<span class="bad">not checked</span>' : '—';
@@ -894,6 +895,7 @@ ${pages.filter((pg) => !pg.noindex).map((pg) => `  <url><loc>${esc(abs(pg.path))
         + (c.availability === 'unavailable' ? ` · <span class="bad">unavailable${c.quote ? `: “${esc(c.quote)}”` : ''}</span>` : '')
         + (c.listing_title ? `<br><small>Amazon: ${esc(clip(c.listing_title, 140))}</small>` : '')
         + (c.note ? `<br><small class="note">${esc(c.note)}</small>` : '')
+        + (c.accepted ? `<br><small class="ok">Reviewed, fine as is: ${esc(c.accepted)}</small>` : '')
         + `<br><small>${esc(c.date)}</small>`;
     };
     const rows = allProducts.slice().sort((a, b) => a.gear.localeCompare(b.gear) || (roleRank[a.role] ?? 2) - (roleRank[b.role] ?? 2)).map((pr) => `<tr class="${statusOf(pr).replace(' ', '-')}">
