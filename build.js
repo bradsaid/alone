@@ -91,19 +91,30 @@ function build() {
   const seasonDir = path.join(ROOT, 'data/seasons');
   const seasons = fs.readdirSync(seasonDir).filter((f) => f.endsWith('.json')).map((f) => {
     const s = JSON.parse(fs.readFileSync(path.join(seasonDir, f), 'utf8'));
-    s.kind = s.series === 'Alone' ? 'main' : 'spinoff';
-    s.name = s.kind === 'main' ? `Season ${s.season}` : (s.season > 1 ? `${s.series} Season ${s.season}` : s.series);
+    // Three kinds: HISTORY's main series ("Alone"), its spin-offs ("Alone: Frozen") and
+    // international versions ("Alone Australia"), which number their own seasons.
+    s.kind = s.series === 'Alone' ? 'main' : /^Alone:/.test(s.series) ? 'spinoff' : 'international';
+    const intl = s.kind === 'international';
+    s.code = s.series_short || (intl ? s.series.replace(/^Alone\s+/, '').slice(0, 2).toUpperCase() : '');
+    s.name = s.kind === 'main' ? `Season ${s.season}` : intl || s.season > 1 ? `${s.series} Season ${s.season}` : s.series;
     s.full = s.kind === 'main' ? `Alone Season ${s.season}` : s.name;
-    s.short = s.kind === 'main' ? `S${s.season}` : s.series.replace(/^Alone:\s*/, '');
+    s.short = s.kind === 'main' ? `S${s.season}` : intl ? `${s.code} S${s.season}` : s.series.replace(/^Alone:\s*/, '');
+    s.kindLabel = s.kind === 'main' ? 'Alone' : intl ? s.series : 'Spin-off';
+    s.when = s.premiere_date || `${s.year || 9999}-12-31`;
     s.url = `/seasons/${s.slug}/`;
     // Short place name for cards and titles: data may set location_short, else the text before the first comma.
     s.loc = s.location_short || (s.location ? s.location.split(/,|\(/)[0].trim() : null);
     s.contestants = (s.contestants || []).slice().sort((a, b) => (a.placement ?? 99) - (b.placement ?? 99));
     return s;
-  }).sort((a, b) => (a.kind === b.kind ? 0 : a.kind === 'main' ? -1 : 1) || (a.kind === 'main' ? a.season - b.season : (a.year - b.year) || a.season - b.season));
+  }).sort((a, b) => {
+    const rank = { main: 0, international: 1, spinoff: 2 };
+    return rank[a.kind] - rank[b.kind] || (a.kind === 'spinoff' ? (a.year - b.year) || a.season - b.season : a.series.localeCompare(b.series) || a.season - b.season);
+  });
   seasons.forEach((s, i) => (s.order = i));
   const mainSeasons = seasons.filter((s) => s.kind === 'main');
   const spinoffs = seasons.filter((s) => s.kind === 'spinoff');
+  const intlSeries = [...new Set(seasons.filter((s) => s.kind === 'international').map((s) => s.series))];
+  const HAS_AU = intlSeries.includes('Alone Australia');
 
   const people = new Map();
   const unmatched = new Map();
@@ -122,14 +133,15 @@ function build() {
         return { n: i + 1, raw, gear: g };
       });
       app.items.forEach((it) => it.gear && it.gear.uses.push({ app, raw: it.raw }));
-      if (app.items.length && app.items.length !== 10) warnings.push(`${s.slug}: ${c.name} has ${app.items.length} items`);
+      app.partial = app.items.length > 0 && c.items_complete === false;
+      if (app.items.length && app.items.length !== 10 && !app.partial) warnings.push(`${s.slug}: ${c.name} has ${app.items.length} items`);
       if (c.placement === 1 && s.winner_days && c.days !== s.winner_days) warnings.push(`${s.slug}: winner ${c.name} has ${c.days} days but the season says ${s.winner_days}`);
       p.apps.push(app);
       allApps.push(app);
     }
   }
   for (const p of people.values()) {
-    p.apps.sort((a, b) => a.season.order - b.season.order);
+    p.apps.sort((a, b) => a.season.when.localeCompare(b.season.when) || a.season.order - b.season.order);
     p.latest = p.apps[p.apps.length - 1];
     p.first = p.apps[0];
     p.best = p.apps.reduce((b, a) => ((a.placement ?? 99) < (b.placement ?? 99) ? a : b));
@@ -139,9 +151,12 @@ function build() {
   const peopleList = [...people.values()].sort((a, b) => a.name.localeCompare(b.name));
   // One entry per distinct kit (team members who shared a list collapse into one).
   const uniqueKits = (apps) => { const m = new Map(); apps.forEach((a) => m.has(a.kitKey) || m.set(a.kitKey, a)); return [...m.values()]; };
-  const kits = uniqueKits(allApps.filter((a) => a.items.length));
+  // Statistics (counts, percentages, rankings) use complete kits only, so a partly known list
+  // doesn't drag percentages down. Partial lists still appear on profiles and gear pages.
+  const statKit = (a) => a.items.length > 0 && !a.partial;
+  const kits = uniqueKits(allApps.filter(statKit));
   for (const g of gear) {
-    const gk = uniqueKits(g.uses.map((x) => x.app));
+    const gk = uniqueKits(g.uses.map((x) => x.app).filter(statKit));
     g.count = gk.length;
     g.pct = kits.length ? Math.round((100 * g.count) / kits.length) : 0;
     g.winKits = gk.filter((a) => a.placement === 1).length;
@@ -151,6 +166,7 @@ function build() {
   const gearRanked = gear.filter((g) => g.count > 0).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
   const winners = allApps.filter((a) => a.placement === 1).sort((a, b) => a.season.order - b.season.order || a.name.localeCompare(b.name));
   const winnerKits = uniqueKits(winners);
+  const statWinnerKits = winnerKits.filter(statKit);
   const kitMates = (a) => allApps.filter((x) => x.kitKey === a.kitKey && x !== a);
   const kitNames = (a) => [a, ...kitMates(a)].map((x) => x.name);
   const maxDaysEver = Math.max(1, ...allApps.map((a) => a.days || 0));
@@ -210,9 +226,11 @@ function build() {
   const gearWord = (g) => g.name.split(' /')[0].toLowerCase();
 
   function kitList(app, { compact = false } = {}) {
-    if (!app.items.length) return `<p class="muted">The item list for ${esc(app.name)} hasn't been confirmed yet.</p>`;
+    if (!app.items.length) return app.season.allowed_items && app.season.allowed_items.length
+      ? `<p class="muted">${esc(app.season.broadcaster || 'HISTORY')} hasn't published ${esc(app.name)}'s 10 items, and we haven't found a reliable source that lists them. They were chosen from <a href="${u(app.season.url)}#approved">this season's approved list</a>.</p>`
+      : `<p class="muted">The item list for ${esc(app.name)} hasn't been confirmed yet.</p>`;
     if (compact) {
-      return `<ol class="kit-mini">${app.items.map((it) => `<li><span class="n">${pad2(it.n)}</span><span class="t">${esc(it.raw)}</span>${it.gear ? `<a class="dot c-${it.gear.cat.slug}" href="${u(it.gear.url)}" title="${esc(it.gear.name)} on Alone" aria-label="${esc(it.gear.name)}"></a>` : ''}</li>`).join('')}</ol>`;
+      return `${app.partial ? `<p class="kit-partial">${app.items.length} of 10 items known</p>` : ''}<ol class="kit-mini">${app.items.map((it) => `<li><span class="n">${pad2(it.n)}</span><span class="t">${esc(it.raw)}</span>${it.gear ? `<a class="dot c-${it.gear.cat.slug}" href="${u(it.gear.url)}" title="${esc(it.gear.name)} on Alone" aria-label="${esc(it.gear.name)}"></a>` : ''}</li>`).join('')}</ol>`;
     }
     return `<ol class="kit">${app.items.map((it) => `
       <li class="kit-item">
@@ -250,10 +268,10 @@ function build() {
     else if (a.placement) out.push(`${first} finished ${ordinal(a.placement)} on ${a.season.full}${days}.`);
     else if (a.season.status === 'airing') out.push(`${first} is on ${a.season.full}, which is still airing.`);
     const gs = [...new Set(a.items.map((it) => it.gear).filter(Boolean))];
-    const common = gs.filter((g) => topTen.has(g)).length;
+    const common = a.partial ? 0 : gs.filter((g) => topTen.has(g)).length;
     if (common) out.push(`${common === gs.length && common === a.items.length ? `All ${common}` : `${common} of the ${a.items.length}`} items on the list ${common === 1 ? 'is' : 'are'} among the ten most-packed on the show.`);
     const rare = gs.slice().sort((x, y) => x.pct - y.pct)[0];
-    if (rare && rare.pct <= 20) out.push(`The rarest choice was the ${gearWord(rare)}, packed in ${rare.pct}% of kits.`);
+    if (rare && rare.pct <= 20 && !a.partial) out.push(`The rarest choice was the ${gearWord(rare)}, packed in ${rare.pct}% of kits.`);
     const prs = a.items.map((it) => productFor(it.gear, it.raw, a)).filter(Boolean);
     const used = prs.filter((pr) => usedBy(pr, a)).length;
     out.push(used
@@ -265,7 +283,7 @@ function build() {
   const seasonCard = (s) => {
     const w = s.contestants.filter((c) => c.placement === 1);
     return `<a class="card season-card" href="${u(s.url)}">
-      <span class="eyebrow">${esc(s.kind === 'main' ? `Season ${s.season}` : s.series)}${s.year ? ` · ${s.year}` : ''}</span>
+      <span class="eyebrow">${esc(s.kind === 'spinoff' ? s.series : s.kind === 'international' ? `${s.series} S${s.season}` : `Season ${s.season}`)}${s.year ? ` · ${s.year}` : ''}</span>
       <strong class="season-loc">${esc(s.loc || 'Location TBA')}</strong>
       <span class="muted">${esc(s.country || '')}</span>
       ${s.subtitle ? `<span class="season-sub">${esc(s.subtitle)}</span>` : ''}
@@ -276,7 +294,6 @@ function build() {
   const personCell = (p, sub = '') => `<a class="person" href="${u(p.url)}">${avatar(p)}<span><strong>${esc(p.name)}</strong>${sub ? `<small>${sub}</small>` : ''}</span></a>`;
 
   // ---------- layout ----------
-  // Default share image and logo, rendered from scripts/og/ by scripts/render-og.sh.
   // Google Analytics 4 (site.config.json ga4_id). The tag only runs on the live domain, so local
   // previews and test renders aren't counted.
   const GA4 = (config.ga4_id || '').trim();
@@ -296,6 +313,7 @@ if (location.hostname === ${JSON.stringify(new URL(SITE_URL).hostname)}) {
 }
 </script>
 ` : '';
+  // Default share image and logo, rendered from scripts/og/ by scripts/render-og.sh.
   const OG_IMAGE = { path: '/assets/og-default.jpg', w: 1200, h: 630, alt: `${SITE}: ${config.tagline}` };
   const ORG_ID = abs('/#organization');
   // Share cards for survivalist and season pages, written to reports/share-cards.json for
@@ -399,7 +417,7 @@ ${body}
     </nav>
     <div class="fine">
       <p id="disclosure-short">As an Amazon Associate we earn from qualifying purchases.</p>
-      <p>An independent fan site. Not affiliated with, endorsed or sponsored by HISTORY, A&amp;E Networks or the producers of <em>Alone</em>.</p>
+      <p>An independent fan site. Not affiliated with, endorsed or sponsored by HISTORY, A&amp;E Networks${HAS_AU ? ', SBS, ITV Studios Australia' : ''} or the producers of <em>Alone</em>.</p>
       <p>© ${YEAR} ${esc(SITE)}</p>
     </div>
   </div>
@@ -429,7 +447,7 @@ ${body}
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <p class="eyebrow light">The unofficial field guide to HISTORY's <em>Alone</em></p>
+      <p class="eyebrow light">The unofficial field guide to HISTORY's <em>Alone</em>${HAS_AU ? ' and <em>Alone Australia</em>' : ''}</p>
       <h1>Ten items.<br>Every survivalist.<br><span>Every season.</span></h1>
       <p class="lede">${esc(config.tagline)} See what each contestant chose, how long it lasted them, and where to get the same gear.</p>
       <form class="hero-search" action="${u('/search/')}" method="get" role="search">
@@ -473,7 +491,7 @@ ${body}
       <h2>Season guides</h2>
       <a class="more" href="${u('/seasons/')}">All seasons →</a>
     </div>
-    <div class="season-grid">${seasons.slice().reverse().map(seasonCard).join('')}</div>
+    <div class="season-grid">${seasons.slice().sort((a, b) => b.when.localeCompare(a.when) || b.order - a.order).map(seasonCard).join('')}</div>
   </div>
 </section>
 
@@ -538,6 +556,7 @@ ${latest ? `
 <section class="wrap section">
   <h2>Main series</h2>
   <div class="season-grid">${mainSeasons.map(seasonCard).join('')}</div>
+  ${intlSeries.map((name) => `<h2>${esc(name)}</h2><div class="season-grid">${seasons.filter((s) => s.series === name).map(seasonCard).join('')}</div>`).join('')}
   ${spinoffs.length ? `<h2>Spin-offs</h2><div class="season-grid">${spinoffs.map(seasonCard).join('')}</div>` : ''}
 </section>`,
   });
@@ -546,7 +565,8 @@ ${latest ? `
     const prev = seasons[i - 1], next = seasons[i + 1];
     const max = Math.max(1, ...s.contestants.map((c) => c.days || 0));
     const apps = allApps.filter((a) => a.season === s);
-    const seasonKits = uniqueKits(apps.filter((a) => a.items.length));
+    const shownKits = uniqueKits(apps.filter((a) => a.items.length));
+    const seasonKits = shownKits.filter(statKit);
     const seasonGear = new Map();
     seasonKits.forEach((a) => new Set(a.items.map((it) => it.gear).filter(Boolean)).forEach((g) => seasonGear.set(g, (seasonGear.get(g) || 0) + 1)));
     const seasonTop = [...seasonGear.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10);
@@ -565,22 +585,22 @@ ${latest ? `
       description: `${s.full}${s.year ? ` (${s.year})` : ''}${s.location ? ` in ${s.location}` : ''}: all ${s.contestants.length} survivalists, final standings, days lasted and the 10 items each person packed.`,
       crumbs: [{ name: 'Seasons', path: '/seasons/' }, { name: s.name, path: s.url }],
       card: {
-        key: `season-${s.slug}`, kind: 'season', alt: `${s.full}${s.loc ? `: ${s.loc}` : ''}, cast and gear`,
-        eyebrow: [s.kind === 'main' ? 'Alone' : 'Spin-off', s.year].filter(Boolean).join(' · '),
+        key: `season-${s.slug}`, kind: 'season', ...(s.kind === 'international' ? { series: s.series } : {}), alt: `${s.full}${s.loc ? `: ${s.loc}` : ''}, cast and gear`,
+        eyebrow: [s.kindLabel, s.year].filter(Boolean).join(' · '),
         title: s.full, sub: [s.loc, s.country].filter(Boolean).join(', '),
         winner: s.status === 'airing' ? 'Still airing' : s.winner ? `Winner: ${s.winner}${s.winner_days ? ` · ${s.winner_days} days` : ''}` : '',
         lines: withKits >= 3 ? seasonTop.slice(0, 6).map(([g, n]) => `${g.name.split(' /')[0]}|${n} of ${withKits}`) : [],
       },
       jsonld: [{
         '@context': 'https://schema.org', '@type': 'TVSeason', name: s.full, url: abs(s.url),
-        ...(s.kind === 'main' ? { seasonNumber: s.season } : {}),
+        ...(s.kind !== 'spinoff' ? { seasonNumber: s.season } : {}),
         ...(s.premiere_date ? { startDate: s.premiere_date } : {}),
         ...(s.episodes ? { numberOfEpisodes: s.episodes } : {}),
         partOfSeries: { '@type': 'TVSeries', name: s.series },
       }],
       body: `
 <section class="wrap section page-head">
-  <p class="eyebrow">${esc(s.kind === 'main' ? 'Alone' : 'Spin-off')}${s.year ? ` · ${s.year}` : ''}</p>
+  <p class="eyebrow">${esc(s.kindLabel)}${s.year ? ` · ${s.year}` : ''}</p>
   <h1>${esc(s.full)}</h1>
   ${s.subtitle ? `<p class="sub">Branded <em>${esc(s.subtitle)}</em></p>` : ''}
   ${s.summary ? `<p class="lede">${esc(s.summary)}</p>` : ''}
@@ -600,12 +620,20 @@ ${latest ? `
   </table></div>` : '<p class="muted">The cast for this season hasn\'t been added yet.</p>'}
 </section>
 
-${withKits ? `
+${s.allowed_items && s.allowed_items.length ? `
+<section class="wrap section" id="approved">
+  <h2>The approved item list</h2>
+  <p>Each survivalist chose 10 items from this list of ${s.allowed_items.length}, on top of a set clothing allowance and a basic safety kit.${s.allowed_items_source ? ` Source: <a href="${esc(s.allowed_items_source)}" rel="nofollow noopener" target="_blank">${esc(new URL(s.allowed_items_source).hostname.replace(/^www\./, ''))}</a>.` : ''}</p>
+  <ul class="allowed">${s.allowed_items.map((raw) => { const g = matchGear(raw); return `<li>${g && g.count ? `<a href="${u(g.url)}">${esc(raw)}</a>` : esc(raw)}</li>`; }).join('')}</ul>
+</section>` : ''}
+
+${shownKits.length ? `
 <section class="wrap section">
-  <div class="section-head"><h2>What everyone packed</h2><span class="muted">${plural(withKits, 'kit')}</span></div>
+  <div class="section-head"><h2>What everyone packed</h2><span class="muted">${plural(shownKits.length, 'kit')}${shownKits.length > withKits ? `, ${shownKits.length - withKits} partly known` : ''}</span></div>
   ${apps.some((a) => !a.items.length) ? `<p class="muted">Item lists for ${listify(apps.filter((a) => !a.items.length).map((a) => esc(a.name)))} weren't published.</p>` : ''}
+  ${shownKits.length > withKits ? `<p class="muted">${esc(s.broadcaster || 'HISTORY')} didn't publish every survivalist's full list. Where only some items are known, the card says how many, and those kits aren't counted in the percentages on this site.</p>` : ''}
   <div class="kit-grid">
-    ${uniqueKits(apps.filter((a) => a.items.length)).map((a) => `
+    ${shownKits.map((a) => `
     <article class="card kit-card">
       ${[a, ...kitMates(a)].map((x) => personCell(x.person, `${placeText(x)} · ${daysText(x)}`)).join('')}
       ${kitList(a, { compact: true })}
@@ -613,7 +641,9 @@ ${withKits ? `
     </article>`).join('')}
   </div>
 </section>
+` : ''}
 
+${withKits ? `
 <section class="wrap section">
   <h2>Most-packed items in ${esc(s.full)}</h2>
   <div class="table-wrap"><table class="data">
@@ -689,6 +719,8 @@ ${withKits ? `
           eyebrow: p.apps.map((a) => a.season.full).join(' · '), title: p.name,
           badge: `${p.apps.length > 1 ? `${K.season.short}: ` : ''}${placeText(K)}${typeof K.days === 'number' ? ` · ${plural(K.days, 'day')}` : ''}`, win: K.placement === 1,
           lines: K.items.map(cardLabel),
+          ...(K.partial ? { partial: true } : {}),
+          ...(K.season.kind === 'international' ? { series: K.season.series } : {}),
         };
       })(),
       jsonld: [
@@ -724,8 +756,9 @@ ${appsDesc.map((a) => {
     <div>
       <h2>${p.apps.length > 1 ? `${esc(a.season.full)}: ` : ''}${a.items_shared_with_partner && a.partner
         ? `The ${a.items.length || 10} items ${esc(firstName)} &amp; ${esc(a.partner.split(' ')[0])} shared`
-        : `The ${a.items.length || 10} items ${esc(firstName)} brought`}</h2>
+        : a.partial ? `${a.items.length} of the 10 items ${esc(firstName)} brought` : `The ${a.items.length || 10} items ${esc(firstName)} brought`}</h2>
       ${kitSummary(a)}
+      ${a.partial ? `<p class="kit-partial">Only ${a.items.length} of ${esc(firstName)}'s 10 items have been published. We'll add the rest if a reliable source lists them.</p>` : ''}
       ${kitList(a)}
       ${a.items_source ? `<p class="source">Item list source: <a href="${esc(a.items_source)}" rel="nofollow noopener" target="_blank">${esc(new URL(a.items_source).hostname.replace(/^www\./, ''))}</a></p>` : ''}
     </div>
@@ -806,7 +839,7 @@ ${appsDesc.map((a) => {
   <dl class="facts">
     <div><dt>Kits with one</dt><dd>${g.count} <small>of ${kits.length}</small></dd></div>
     <div><dt>Share of kits</dt><dd>${g.pct}%</dd></div>
-    <div><dt>Winning kits with one</dt><dd>${g.winKits} <small>of ${winnerKits.length}</small></dd></div>
+    <div><dt>Winning kits with one</dt><dd>${g.winKits} <small>of ${statWinnerKits.length}</small></dd></div>
     <div><dt>Avg days lasted</dt><dd>${g.avgDays ?? '—'}</dd></div>
   </dl>
 </section>
@@ -830,6 +863,7 @@ ${uses.length ? `
       <td class="num" data-v="${a.days ?? -1}">${esc(a.days ?? '—')}</td>
     </tr>`).join('')}</tbody>
   </table></div>
+  ${uses.some((x) => x.app.partial) ? `<p class="muted small">Includes ${plural(uniqueKits(uses.filter((x) => x.app.partial).map((x) => x.app)).length, 'survivalist')} whose full item list isn't known; they aren't counted in the figures above.</p>` : ''}
 </section>` : ''}
 
 ${related.length ? `
@@ -878,9 +912,9 @@ ${related.length ? `
   // ---------- winners ----------
   {
     const wGear = new Map();
-    winnerKits.forEach((w) => new Set(w.items.map((it) => it.gear).filter(Boolean)).forEach((g) => wGear.set(g, (wGear.get(g) || 0) + 1)));
+    statWinnerKits.forEach((w) => new Set(w.items.map((it) => it.gear).filter(Boolean)).forEach((g) => wGear.set(g, (wGear.get(g) || 0) + 1)));
     const wTop = [...wGear.entries()].sort((a, b) => b[1] - a[1]).slice(0, 12);
-    const wKits = winnerKits.filter((w) => w.items.length).length;
+    const wKits = statWinnerKits.length;
     page({
       path: '/winners/',
       title: "Every Alone Winner's 10 Items",
@@ -934,7 +968,7 @@ ${related.length ? `
       body: `
 <section class="wrap section prose">
   <h1>About ${esc(SITE)}</h1>
-  <p>${esc(SITE)} is an independent fan site about HISTORY's survival series <em>Alone</em>. Every survivalist chooses 10 items from the show's approved gear list before being dropped off alone in the wilderness. We log every kit, season by season, so fans can see what people chose, how those choices played out, and where to find the same kind of gear.</p>
+  <p>${esc(SITE)} is an independent fan site about HISTORY's survival series <em>Alone</em>${HAS_AU ? ' and its Australian version, SBS\'s <em>Alone Australia</em>' : ''}. Every survivalist chooses 10 items from the show's approved gear list before being dropped off alone in the wilderness. We log every kit, season by season, so fans can see what people chose, how those choices played out, and where to find the same kind of gear.</p>
   ${author.name ? `<h2 id="who">Who runs this site</h2>
   <div class="author">
     ${author.photo ? `<img class="author-photo" src="${u('/assets/' + author.photo)}" alt="${esc(author.name)}" width="120" height="120">` : ''}
@@ -944,7 +978,7 @@ ${related.length ? `
     </div>
   </div>` : ''}
   <h2>Where the information comes from</h2>
-  <p>Item lists come from the cast information HISTORY publishes for each season, checked against episode coverage and community references. Placements and days lasted follow the broadcast results. Profiles and gear notes are written by us. Each survivalist page links to the source of its item list. If you spot a mistake, ${email ? `email ${mail}` : 'let us know'} and we will fix it.</p>
+  <p>Item lists come from the cast information HISTORY publishes for each season, checked against episode coverage and community references.${HAS_AU ? ' SBS doesn\'t publish full item lists for <em>Alone Australia</em>, so those come from its published items articles, contestant interviews and the survivalists\' own posts; where only some of a survivalist\'s items are known, their page says so and that kit is left out of our percentages.' : ''} Placements and days lasted follow the broadcast results. Profiles and gear notes are written by us. Each survivalist page links to the source of its item list. If you spot a mistake, ${email ? `email ${mail}` : 'let us know'} and we will fix it.</p>
   <h2 id="picks">How we pick products</h2>
   <p>For each kind of item survivalists bring, we pick a product that fits the job on an <em>Alone</em>-style trip: well reviewed, widely available and sensibly priced. A product labeled "Our … pick" (for example "Our ferro rod pick") is the same type of item a survivalist packed, not necessarily the exact brand or model they carried. "Same brand as listed" means the kit list names that brand. When a reliable source shows the exact product someone used, we say so: "What … used" when the survivalist or the brand confirms it, "Reportedly …'s" when the source is a fan gear list. Nobody pays us to feature a product.</p>
   <p>Product photos are the manufacturers' own photos, taken from their websites or, when a site can't be used, from their dealers' catalogs. They belong to their owners. We don't use Amazon's images.</p>
@@ -958,7 +992,7 @@ ${related.length ? `
   ${email ? `<h2 id="contact">Contact</h2>
   <p>Corrections, dead links and suggestions: ${mail}. See the <a href="${u('/contact/')}">contact page</a>.</p>` : ''}
   <h2>Not affiliated with the show</h2>
-  <p>This site is not affiliated with, endorsed or sponsored by HISTORY, A&amp;E Television Networks or the producers of <em>Alone</em>. Show names and trademarks belong to their owners.</p>
+  <p>This site is not affiliated with, endorsed or sponsored by HISTORY, A&amp;E Television Networks${HAS_AU ? ', SBS, ITV Studios Australia' : ''} or the producers of <em>Alone</em>${HAS_AU ? ' or <em>Alone Australia</em>' : ''}. Show names and trademarks belong to their owners.</p>
 </section>`,
     });
     if (email) page({

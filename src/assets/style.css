@@ -357,3 +357,8 @@ table.data { width: 100%; border-collapse: collapse; font-size: .97rem; }
   .pick { grid-template-columns: 96px minmax(0, 1fr); }
   .kit-pick { width: auto; flex: 1; min-width: 140px; }
 }
+
+/* Partly known item lists and the approved-items list (Alone Australia) */
+.kit-partial { font-size: .85rem; color: var(--ink-2); margin: .25rem 0 .5rem; }
+.allowed { columns: 3 12rem; padding-left: 1.1rem; margin: .75rem 0 0; }
+.allowed li { break-inside: avoid; margin: .15rem 0; }

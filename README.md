@@ -1,6 +1,6 @@
 # Alone Gear List
 
-A static fan site for HISTORY's *Alone*: season guides, survivalist profiles, and the 10 items each survivalist brought, with Amazon affiliate links for every item.
+A static fan site for HISTORY's *Alone* and SBS's *Alone Australia*: season guides, survivalist profiles, and the 10 items each survivalist brought, with Amazon affiliate links for every item.
 
 It has no dependencies. `build.js` reads the JSON in `data/` and writes plain HTML to `dist/`, and GitHub Actions publishes `dist/` to GitHub Pages.
 
@@ -21,7 +21,7 @@ Requires Node 18 or newer. The build prints:
 | Path | What it is |
 | --- | --- |
 | `site.config.json` | Site name, tagline, address, Amazon tag, the author and contact email shown on the About and Contact pages, and the Google Analytics ID (`ga4_id`; empty values hide those parts) |
-| `data/seasons/*.json` | One file per season or spin-off: season facts plus every contestant's placement, days, bio and items |
+| `data/seasons/*.json` | One file per season, spin-off or international season (`australia-s1.json`…): season facts plus every contestant's placement, days, bio and items |
 | `data/unpublished/` | *Alone: The Beast* and *The Skills Challenge*. Researched but not built: no personal item lists, and most results are missing. Move a file into `data/seasons/` to publish it |
 | `data/products.json` | Amazon products for each gear type (ASIN, brand photo, short note, who used it on the show) |
 | `data/candidates/` | Raw product research the products file was built from |
@@ -47,7 +47,11 @@ Requires Node 18 or newer. The build prints:
 
 **Fix a contestant**: edit their entry in `data/seasons/<season>.json`. A person who appears in more than one season (returning seasons, *Alone: Frozen*) must use the same `slug` everywhere; the profile page then shows every appearance.
 
-**Add a season**: add `data/seasons/s13.json` using the same shape as the others. Optional fields: `status: "airing"` (no winner yet), `location_short` (the name shown on cards; defaults to the text before the first comma of `location`), `partner` / `team` on contestants (Season 4).
+**Add a season**: add `data/seasons/s14.json` using the same shape as the others. Optional fields: `status: "airing"` (no winner yet), `location_short` (the name shown on cards; defaults to the text before the first comma of `location`), `partner` / `team` on contestants (Season 4).
+
+**Series**: `"series": "Alone"` is HISTORY's main series; a series starting `Alone:` (e.g. `Alone: Frozen`) is a spin-off; anything else (e.g. `Alone Australia`) is an international version with its own season numbers, its own section on `/seasons/`, and a short code from `series_short` (`AU`, shown as "AU S2"). `broadcaster` (e.g. `"SBS"`) names who publishes the lists; it defaults to HISTORY.
+
+**Item lists that are only partly known** (common for *Alone Australia*, where SBS doesn't publish full lists): list the known items and set `"items_complete": false`. The page says how many of the 10 are known, and the kit is left out of every count and percentage, so a three-item list doesn't skew the rankings. A season's `allowed_items` (the approved list contestants chose from) and `allowed_items_source` are shown on its page; contestants with no known items link to it. Put only items a source says the person chose in `items`; things they're merely seen using on screen go in `notes`.
 
 ## Products and photos
 

@@ -18,7 +18,14 @@
       "brand_url": "https://silkysaws.com/silky-bigboy-2000-folding-saw/",
       "asin_source": "WebSearch (allowed_domains amazon.com) query: \"Silky BigBoy 2000 folding saw\" -> https://www.amazon.com/Professional-BIGBOY-Folding-Landscaping-356-36/dp/B0014CA3JQ",
       "notes": "Do not confuse with B000CE8RLS (BIGBOY 360 mm Large Teeth 354-36, straight blade) or the Outback Edition 754-36.",
-      "used_by": [],
+      "used_by": [
+        {
+          "slug": "kate-grarock",
+          "season": "australia-s1",
+          "confidence": "confirmed",
+          "source": "https://kategrarock.com/pages/alone"
+        }
+      ],
       "image_w": 600,
       "image_h": 600,
       "checked": {
@@ -762,6 +769,12 @@
           "season": "s03",
           "confidence": "reported",
           "source": "https://morethanjustsurviving.com/alone-season-3-survival-gear/"
+        },
+        {
+          "slug": "kate-grarock",
+          "season": "australia-s1",
+          "confidence": "confirmed",
+          "source": "https://kategrarock.com/pages/alone"
         }
       ],
       "image_w": 600,

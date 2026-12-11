@@ -62,7 +62,7 @@ h1.long { font-size: 80px; }
 function html(c) {
   const logo = fileUrl(path.join(ROOT, 'src/assets/favicon.svg'));
   const list = c.kind === 'survivalist'
-    ? (c.lines.length ? `<div class="list"><h2 class="d">The ${c.lines.length} items</h2><ol>${c.lines.map((l, i) => `<li><span class="n">${String(i + 1).padStart(2, '0')}</span><span>${esc(l)}</span></li>`).join('')}</ol></div>` : '<div></div>')
+    ? (c.lines.length ? `<div class="list"><h2 class="d">${c.partial ? `${c.lines.length} of 10 items known` : `The ${c.lines.length} items`}</h2><ol>${c.lines.map((l, i) => `<li><span class="n">${String(i + 1).padStart(2, '0')}</span><span>${esc(l)}</span></li>`).join('')}</ol></div>` : '<div></div>')
     : (c.lines.length ? `<div class="list big"><h2 class="d">Most packed</h2><ol>${c.lines.map((l) => { const [name, v] = l.split('|'); return `<li><span>${esc(name)}</span><span class="v">${esc(v)}</span></li>`; }).join('')}</ol></div>` : '<div></div>');
   const main = c.kind === 'survivalist'
     ? `<p class="eyebrow d">${esc(c.eyebrow)}</p><h1 class="d${c.title.length > 16 ? ' long' : ''}">${esc(c.title)}</h1>${c.badge ? `<span class="badge d${c.win ? ' win' : ''}">${esc(c.badge)}</span>` : ''}`
@@ -71,7 +71,7 @@ function html(c) {
   <div class="brand d"><img src="${logo}" alt="">${esc(config.site_name)}</div>
   <div class="main">${main}</div>
   ${list}
-  <div class="foot"><span>The unofficial field guide to HISTORY's <em>Alone</em></span><span class="url d">${esc(host)}</span></div>
+  <div class="foot"><span>The unofficial field guide to ${c.series ? `<em>${esc(c.series)}</em>` : "HISTORY's <em>Alone</em>"}</span><span class="url d">${esc(host)}</span></div>
 </div></body></html>`;
 }
 

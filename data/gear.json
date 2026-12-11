@@ -81,7 +81,7 @@
       "name": "Axe",
       "category": "tools",
       "match": [
-        "\\baxe\\b",
+        "(?<!small ?)\\baxe\\b",
         "\\bax\\b",
         "felling",
         "hudson bay",
@@ -113,7 +113,8 @@
         "carving knife",
         "hook knife",
         "spoon knife",
-        "whittl"
+        "whittl",
+        "draw ?knife"
       ],
       "query": "crooked knife hook knife wood carving",
       "blurb": "A curved carving blade for hollowing bowls, spoons and other camp tools. It is a specialist pick for survivalists who plan to make much of their kit from wood."
@@ -336,7 +337,7 @@
       "category": "cooking",
       "match": [
         "canteen",
-        "bottle",
+        "bottle(?!.*soap)",
         "nalgene",
         "flask"
       ],
@@ -377,7 +378,7 @@
       "category": "fishing",
       "match": [
         "gill ?net",
-        "\\bnet\\b",
+        "\\bnet\\b(?!.*\\bbag\\b)",
         "netting",
         "fishing net"
       ],
