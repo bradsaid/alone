@@ -78,6 +78,15 @@ The tag in `site.config.json` (`amazon_tag`) is added to every Amazon link. It i
 
 Built in, as Amazon requires: the disclosure sentence in every footer, a short note beside every block of affiliate buttons, the full disclosure on `/about/`, and `rel="sponsored nofollow"` on every affiliate link. The site shows no prices and no Amazon product images: Amazon only allows those through its Creators API (the Product Advertising API was shut down in 2026). Photos are the brands' own.
 
+## Click tracking
+
+When `ga4_id` is set, `src/assets/app.js` sends a Google Analytics 4 event for every click on a link that leaves the site (middle-clicks included):
+
+- `affiliate_click` for a link to Amazon, with `link_type` (`product` or `search`), `asin` or `search_term`, `item_name`, `page_path` and `is_affiliate` (the link carries our tag).
+- `outbound_click` for any other outside link (sources, brand pages), with `link_domain` and `link_url`.
+
+To see them in GA4: Reports > Engagement > Events. To break them down by product or page, register `item_name`, `asin`, `link_type`, `page_path` and `link_domain` as event-scoped custom dimensions (Admin > Custom definitions). Mark `affiliate_click` as a key event to count it as a conversion. Like the page-view tag, events are sent only on the live domain.
+
 ## Deploying to GitHub Pages
 
 1. Create a GitHub repo (e.g. `alone`) and push this folder to its `main` branch.

@@ -104,3 +104,45 @@
     });
   }
 })();
+
+// Outbound clicks, sent to Google Analytics 4 when it is loaded (live domain only).
+// A link to Amazon is an "affiliate_click"; any other link off the site is an "outbound_click".
+// Beacon transport lets the event finish while the new tab opens. Middle-clicks count too.
+(function () {
+  'use strict';
+  function clean(s) { return (s || '').replace(/[↗\s]+/g, ' ').trim().slice(0, 100); }
+  function track(e) {
+    try {
+      if (e.type === 'click' && e.button !== 0) return;
+      if (e.type === 'auxclick' && e.button !== 1) return;
+      var a = e.target && e.target.closest && e.target.closest('a[href]');
+      if (!a || typeof window.gtag !== 'function') return;
+      var url = new URL(a.href, location.href);
+      if (!/^https?:$/.test(url.protocol) || url.hostname === location.hostname) return;
+      var host = url.hostname.replace(/^www\./, '');
+      var amazon = /(^|\.)amazon\.com$/.test(host) || host === 'amzn.to';
+      var asin = (url.pathname.match(/\/(?:dp|gp\/product)\/([A-Z0-9]{10})(?:[/?]|$)/i) || [])[1];
+      var search = amazon && url.pathname.indexOf('/s') === 0 ? url.searchParams.get('k') : '';
+      // The name of what was clicked: the link's own text, or the product title beside a photo or button.
+      var card = a.closest('.pick, .kit-item, .gear-card, li, tr, article, section');
+      var titled = card && card.querySelector('h3 a, .kit-pick a, h3');
+      var img = a.querySelector('img');
+      var name = clean(a.textContent);
+      if (!name || /^(view|see|more) .*amazon$/i.test(name)) name = clean(titled && titled.textContent) || clean(img && img.alt) || name;
+      window.gtag('event', amazon ? 'affiliate_click' : 'outbound_click', {
+        retailer: amazon ? 'amazon' : host,
+        link_type: !amazon ? 'outbound' : asin ? 'product' : search ? 'search' : 'other',
+        item_name: name || undefined,
+        asin: asin ? asin.toUpperCase() : undefined,
+        search_term: search || undefined,
+        link_url: url.href,
+        link_domain: host,
+        page_path: location.pathname,
+        is_affiliate: amazon && url.searchParams.has('tag'),
+        transport_type: 'beacon'
+      });
+    } catch (err) { /* never block the click */ }
+  }
+  document.addEventListener('click', track);
+  document.addEventListener('auxclick', track);
+})();
