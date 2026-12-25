@@ -125,7 +125,7 @@
       var search = amazon && url.pathname.indexOf('/s') === 0 ? url.searchParams.get('k') : '';
       // The name of what was clicked: the link's own text, or the product title beside a photo or button.
       var card = a.closest('.pick, .kit-item, .gear-card, li, tr, article, section');
-      var titled = card && card.querySelector('h3 a, .kit-pick a, h3');
+      var titled = card && card.querySelector('h3 a, .kit-title, .kit-pick a, h3');
       var img = a.querySelector('img');
       var name = clean(a.textContent);
       if (!name || /^(view|see|more) .*amazon$/i.test(name)) name = clean(titled && titled.textContent) || clean(img && img.alt) || name;

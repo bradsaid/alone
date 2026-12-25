@@ -14,7 +14,7 @@ node build.js        # one-off build into dist/
 Requires Node 18 or newer. The build prints:
 - any raw item text that doesn't match a gear type (add a pattern in `data/gear.json`)
 - any survivalist with no item list
-- any page title over 60 characters
+- any page title over 60 characters, and any meta description outside 135–155 characters (descriptions are built from whole sentences by `fitDesc`, never cut off)
 
 ## Where things live
 
@@ -28,6 +28,8 @@ Requires Node 18 or newer. The build prints:
 | `scripts/fetch-product-images.js` | Downloads and shrinks brand photos into `src/assets/products/` |
 | `scripts/render-share-cards.js` | Renders the share image (og:image) for each survivalist and season page into `src/assets/og/` |
 | `scripts/render-og.sh` | Renders the default share image and the logo from `scripts/og/` |
+| `scripts/audit-affiliate-links.js` | After a build, checks every Amazon link for the tracking tag, `rel` and a known ASIN, and writes `reports/affiliate-link-audit.csv`: the listings to confirm in a browser. It never loads Amazon pages |
+| `data/lastmod.json` | Written by local builds and committed: the sitemap date of each page. A date moves only when that page's title, description or visible text changes. Run `node build.js` and commit this file with any change |
 | `reports/product-review.html` | Written by every build (not deployed, not committed): every product with its photo and an untagged Amazon link, for checking |
 | `data/gear.json` | The gear catalog: categories, item types, the patterns that map raw item text to a type, write-ups, Amazon search queries |
 | `build.js` | The generator (every page template is in here) |

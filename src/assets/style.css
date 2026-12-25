@@ -362,3 +362,22 @@ table.data { width: 100%; border-collapse: collapse; font-size: .97rem; }
 .kit-partial { font-size: .85rem; color: var(--ink-2); margin: .25rem 0 .5rem; }
 .allowed { columns: 3 12rem; padding-left: 1.1rem; margin: .75rem 0 0; }
 .allowed li { break-inside: avoid; margin: .15rem 0; }
+
+/* Home heading: the site name sits above the big line */
+.hero h1 .h1-site { display: block; font-size: .32em; letter-spacing: .08em; text-transform: uppercase; color: var(--lichen); margin-bottom: .5rem; line-height: 1.2; }
+/* Key facts written from the data */
+.takeaways { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.3rem 1.5rem; margin: 1.2rem 0 0; }
+.takeaways h2 { margin-top: 0; font-size: 1.5rem; }
+.qa { margin: 0; display: grid; gap: .9rem; }
+.qa dt { font-weight: 700; color: var(--spruce); }
+.qa dd { margin: .15rem 0 0; max-width: 78ch; }
+.numbers { max-width: 78ch; }
+.shop-note { max-width: 78ch; color: var(--ink-2); margin-top: .8rem; }
+.shop-data { color: var(--ink-2); }
+/* One Amazon link per kit item: the button, stretched over the photo and product name */
+.kit-buy { position: relative; }
+.kit-buy .btn-amz::after { content: ""; position: absolute; inset: 0; }
+.kit-thumb { display: block; }
+.kit-title { color: var(--spruce); font-weight: 600; }
+.kit-buy:hover .kit-title { color: var(--ember); }
+.hero h1 span { white-space: nowrap; }

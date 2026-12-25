@@ -44,6 +44,20 @@ function build() {
     if (s.length <= max) return s;
     return s.slice(0, s.lastIndexOf(' ', max - 1)).replace(/[,;:.\s]+$/, '') + '…';
   };
+  // A meta description built from whole sentences: the first base, plus whichever of the optional
+  // extra sentences bring it to 135-155 characters. Nothing is ever cut off mid-sentence.
+  const DESC_MIN = 135, DESC_MAX = 155;
+  const fitDesc = (bases, extras = []) => {
+    const cands = [];
+    for (const b of [].concat(bases)) for (let m = 0; m < (1 << extras.length); m++) cands.push([b, ...extras.filter((_, i) => m & (1 << i))].join(' ').replace(/\s+/g, ' ').trim());
+    const fits = cands.filter((c) => c.length >= DESC_MIN && c.length <= DESC_MAX);
+    if (fits.length) return fits[0];
+    const under = cands.filter((c) => c.length <= DESC_MAX).sort((a, b) => b.length - a.length);
+    return under[0] || cands.sort((a, b) => a.length - b.length)[0];
+  };
+  const pctOf = (n, d) => (d ? Math.round((100 * n) / d) : 0);
+  // Short questions and answers in plain HTML, written from the data (no FAQ markup).
+  const takeaways = (title, qa) => { qa = qa.filter((x) => x && x[1]); return qa.length ? `<div class="takeaways"><h2>${esc(title)}</h2><dl class="qa">${qa.map(([q, a]) => `<div><dt>${esc(q)}</dt><dd>${a}</dd></div>`).join('')}</dl></div>` : ''; };
   const listify = (arr) => arr.length < 2 ? arr.join('') : arr.slice(0, -1).join(', ') + ' and ' + arr[arr.length - 1];
   const hue = (s) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % 360;
   const initials = (name) => name.split(/\s+/).filter(Boolean).map((w) => w[0]).filter((c) => /\p{L}/u.test(c)).slice(0, 2).join('').toUpperCase();
@@ -170,6 +184,21 @@ function build() {
   const kitMates = (a) => allApps.filter((x) => x.kitKey === a.kitKey && x !== a);
   const kitNames = (a) => [a, ...kitMates(a)].map((x) => x.name);
   const maxDaysEver = Math.max(1, ...allApps.map((a) => a.days || 0));
+  const avgOf = (arr) => (arr.length ? Math.round(arr.reduce((a, b) => a + b, 0) / arr.length) : null);
+  const avgDaysAll = avgOf(kits.map((a) => a.days).filter((d) => typeof d === 'number'));
+  const nonWinKits = kits.length - statWinnerKits.length;
+  for (const g of gear) {
+    g.winPct = pctOf(g.winKits, statWinnerKits.length);
+    g.restPct = pctOf(g.count - g.winKits, nonWinKits);
+  }
+  // Seasons where a gear type was packed most, among seasons with at least three complete kits.
+  const seasonShare = (g) => seasons.map((s) => {
+    const sk = kits.filter((a) => a.season === s);
+    const n = sk.filter((a) => a.items.some((it) => it.gear === g)).length;
+    return { s, n, of: sk.length };
+  }).filter((x) => x.of >= 3 && x.n > 0).sort((a, b) => b.n / b.of - a.n / a.of || b.n - a.n || a.s.order - b.s.order);
+  const gearLink = (g) => `<a href="${u(g.url)}">${esc(g.name.split(' /')[0].toLowerCase())}</a>`;
+  const winnersByDays = winners.filter((w) => typeof w.days === 'number').sort((a, b) => b.days - a.days);
 
   // ---------- components ----------
   const placeText = (a) => a.placement === 1 ? 'Winner' : a.placement ? `${ordinal(a.placement)} place` : (a.season.status === 'airing' ? 'In progress' : 'Placement unknown');
@@ -189,8 +218,9 @@ function build() {
   // The used_by entry linking a product to this appearance. confidence "confirmed" means a brand or
   // the survivalist says so; "reported" means fan gear lists only.
   const usedBy = (pr, app) => (pr && app && pr.used_by.find((x) => x.slug === app.person.slug && (!x.season || x.season === app.season.slug))) || null;
-  const productImg = (pr, cls = 'pimg') => pr && pr.image
-    ? `<img class="${cls}" src="${u('/assets/' + pr.image)}" alt="${esc(pr.title)}" width="${pr.image_w || 400}" height="${pr.image_h || 400}" loading="lazy" decoding="async">`
+  // `lead` marks the one image at the top of a page: loaded eagerly at high priority. All others are lazy.
+  const productImg = (pr, cls = 'pimg', lead = false) => pr && pr.image
+    ? `<img class="${cls}" src="${u('/assets/' + pr.image)}" alt="${esc(pr.title)}" width="${pr.image_w || 400}" height="${pr.image_h || 400}" ${lead ? 'loading="eager" fetchpriority="high"' : 'loading="lazy" decoding="async"'}>`
     : `<span class="${cls} noimg" aria-hidden="true"></span>`;
   const searchQuery = (g, raw) => g ? g.query : String(raw || '').replace(/\([^)]*\)/g, '').replace(/^\s*[\d.,]+\s*(x|lbs?\.?|pounds?|oz\.?|ft\.?|feet|yards?|m)?\s*(of)?\s*/i, '').trim();
   const amazonBtn = (g, raw, small = false, app = null) => {
@@ -200,9 +230,9 @@ function build() {
     const label = small ? 'Amazon' : pr ? 'View on Amazon' : 'Shop on Amazon';
     return `<a class="btn-amz${small ? ' sm' : ''}" href="${esc(href)}" ${AFF}>${esc(label)}<span aria-hidden="true">↗</span></a>`;
   };
-  const pickCard = (pr, g, label) => `
+  const pickCard = (pr, g, label, lead = false) => `
     <article class="pick">
-      <a class="pick-media" href="${esc(pr.url)}" ${AFF} tabindex="-1">${productImg(pr)}</a>
+      <a class="pick-media" href="${esc(pr.url)}" ${AFF} tabindex="-1">${productImg(pr, 'pimg', lead)}</a>
       <div class="pick-body">
         <span class="pick-label">${esc(label)}</span>
         <h3><a href="${esc(pr.url)}" ${AFF}>${esc(pr.title)}</a></h3>
@@ -247,8 +277,8 @@ function build() {
           const label = used ? (used.confidence === 'confirmed' ? `What ${first} used` : `Reportedly ${first}'s`)
             : pr.re ? 'Same brand as listed' : `Our ${esc(gearWord(it.gear))} pick`;
           return `<div class="kit-buy">
-          <a class="kit-thumb" href="${esc(pr.url)}" ${AFF} tabindex="-1">${productImg(pr)}</a>
-          <span class="kit-pick"><small${used ? ' class="used"' : ''}${used && used.source ? ` title="Source: ${esc(used.source)}"` : ''}>${label}</small><a href="${esc(pr.url)}" ${AFF}>${esc(pr.title)}</a></span>
+          <span class="kit-thumb">${productImg(pr)}</span>
+          <span class="kit-pick"><small${used ? ' class="used"' : ''}${used && used.source ? ` title="Source: ${esc(used.source)}"` : ''}>${label}</small><span class="kit-title">${esc(pr.title)}</span></span>
           ${amazonBtn(it.gear, it.raw, false, app)}
         </div>`;
         })()}
@@ -341,14 +371,17 @@ if (location.hostname === ${JSON.stringify(new URL(SITE_URL).hostname)}) {
     };
   }
 
-  function page({ path: p, title, description, body, crumbs, jsonld = [], noindex = false, bodyClass = '', card = null }) {
+  function page({ path: p, title, fullTitle = null, description, body, crumbs, jsonld = [], noindex = false, bodyClass = '', card = null }) {
     // A page with a rendered share card (src/assets/og/<key>.jpg) uses it; others use the default image.
     const og = card && fs.existsSync(path.join(ROOT, 'src/assets/og', `${card.key}.jpg`))
       ? { path: `/assets/og/${card.key}.jpg`, w: 1200, h: 630, alt: card.alt } : OG_IMAGE;
     if (card) shareCards.push(card);
-    let full = title === SITE ? SITE : `${title} | ${SITE}`;
-    if (full.length > 60) full = title;
-    if (full.length > 60) warnings.push(`title over 60 chars (${full.length}): ${full}`);
+    let full = fullTitle || (title === SITE ? SITE : `${title} | ${SITE}`);
+    if (!fullTitle && full.length > 60) full = title;
+    if (!fullTitle && full.length > 60) warnings.push(`title over 60 chars (${full.length}): ${full}`);
+    description = String(description).replace(/\s+/g, ' ').trim();
+    if (!noindex && (description.length < DESC_MIN || description.length > DESC_MAX)) warnings.push(`description is ${description.length} chars (want ${DESC_MIN}-${DESC_MAX}): ${p}`);
+    if (/…|\.\.\.$/.test(description)) warnings.push(`description is cut off: ${p}`);
     const cr = crumbsHtml(crumbs);
     const ld = [...jsonld, cr.ld].filter(Boolean);
     // A page can place the disclosure itself with <!--disclosure-->; otherwise it goes under the breadcrumbs.
@@ -363,12 +396,12 @@ if (location.hostname === ${JSON.stringify(new URL(SITE_URL).hostname)}) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 ${gaTag}<title>${esc(full)}</title>
-<meta name="description" content="${esc(clip(description))}">
+<meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${esc(abs(p))}">
 ${noindex ? '<meta name="robots" content="noindex">\n' : ''}<meta property="og:type" content="website">
 <meta property="og:site_name" content="${esc(SITE)}">
 <meta property="og:title" content="${esc(title)}">
-<meta property="og:description" content="${esc(clip(description))}">
+<meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${esc(abs(p))}">
 <meta property="og:image" content="${esc(abs(og.path))}">
 <meta property="og:image:width" content="${og.w}">
@@ -376,7 +409,7 @@ ${noindex ? '<meta name="robots" content="noindex">\n' : ''}<meta property="og:t
 <meta property="og:image:alt" content="${esc(og.alt)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
-<meta name="twitter:description" content="${esc(clip(description))}">
+<meta name="twitter:description" content="${esc(description)}">
 <meta name="twitter:image" content="${esc(abs(og.path))}">
 <meta name="theme-color" content="#14211b">
 <link rel="icon" href="${u('/assets/favicon.svg')}" type="image/svg+xml">
@@ -437,7 +470,8 @@ ${body}
     page({
       path: '/',
       title: SITE,
-      description: `The 10 items every Alone survivalist brought, season by season. Profiles of all ${people.size} survivalists, season guides, winners' kits and the most-packed gear.`,
+      fullTitle: "Alone Gear List: Every Survivalist's 10 Items, Winners' Kits & Stats",
+      description: fitDesc(`The 10 items every Alone survivalist packed, season by season: ${people.size} profiles, ${seasons.length} season guides, every winner's kit and the most-packed gear.`),
       jsonld: [
         { '@context': 'https://schema.org', '@type': 'Organization', '@id': ORG_ID, name: SITE, url: abs('/'), logo: { '@type': 'ImageObject', url: abs('/assets/logo-512.png'), width: 512, height: 512 }, ...(config.contact_email ? { email: config.contact_email } : {}) },
         { '@context': 'https://schema.org', '@type': 'WebSite', '@id': abs('/#website'), name: SITE, url: abs('/'), description: config.tagline, inLanguage: 'en-US', publisher: { '@id': ORG_ID } },
@@ -448,7 +482,7 @@ ${body}
   <div class="wrap hero-grid">
     <div>
       <p class="eyebrow light">The unofficial field guide to HISTORY's <em>Alone</em>${HAS_AU ? ' and <em>Alone Australia</em>' : ''}</p>
-      <h1>Ten items.<br>Every survivalist.<br><span>Every season.</span></h1>
+      <h1><small class="h1-site">Alone Gear List: </small>Ten Items, Every Survivalist, <span>Every Season</span></h1>
       <p class="lede">${esc(config.tagline)} See what each contestant chose, how long it lasted them, and where to get the same gear.</p>
       <form class="hero-search" action="${u('/search/')}" method="get" role="search">
         <label class="sr" for="q-hero">Search survivalists or gear</label>
@@ -511,6 +545,25 @@ ${recentWinners.length ? `
   </div>
 </section>` : ''}
 
+<section class="wrap section">
+  ${(() => {
+    const top = gearRanked.slice(0, 5);
+    const more = gearRanked.filter((g) => g.count >= 5 && g.winPct - g.pct >= 5).sort((a, b) => (b.winPct - b.pct) - (a.winPct - a.pct)).slice(0, 3);
+    const less = gearRanked.filter((g) => g.count >= 5 && g.pct - g.winPct >= 5).sort((a, b) => (b.pct - b.winPct) - (a.pct - a.winPct)).slice(0, 3);
+    const lw = winnersByDays[0];
+    return takeaways('Alone gear at a glance', [
+      ['How many items do Alone contestants get?', `Each survivalist picks 10 items from the show's approved gear list, on top of a clothing allowance and a safety kit. This site has ${kits.length} complete kits on record from ${seasons.length} seasons.`],
+      ['What are the most-packed items on Alone?', `${listify(top.map((g) => `${gearLink(g)} (${g.pct}% of kits)`))}. See the <a href="${u('/gear/')}">full rankings</a>.`],
+      ["How do winners' kits differ?", [
+        more.length ? `Compared with all kits, winners more often packed ${listify(more.map((g) => `${gearLink(g)} (${g.winPct}% of winning kits against ${g.pct}% of all kits)`))}.` : '',
+        less.length ? `They less often packed ${listify(less.map((g) => `${gearLink(g)} (${g.winPct}% against ${g.pct}%)`))}.` : '',
+        `That is a count of ${statWinnerKits.length} winning kits, so it shows what winners chose, not what made them win.`,
+      ].filter(Boolean).join(' ')],
+      lw ? ['Who lasted longest?', `<a href="${u(lw.person.url)}">${esc(lw.name)}</a> won ${esc(lw.season.full)} after ${lw.days} days, the longest winning run in our records.`] : null,
+    ]);
+  })()}
+</section>
+
 ${latest ? `
 <section class="wrap section">
   <div class="callout">
@@ -530,7 +583,7 @@ ${latest ? `
   page({
     path: '/seasons/',
     title: 'Alone Season Guides: Every Season & Location',
-    description: `Guides to all ${seasons.length} seasons of Alone, including spin-offs: locations, winners, days lasted, final standings and every survivalist's 10 items.`,
+    description: fitDesc(`Guides to all ${seasons.length} seasons of Alone, spin-offs included: filming locations, winners, days lasted, final standings and each survivalist's 10 items.`),
     crumbs: [{ name: 'Seasons', path: '/seasons/' }],
     jsonld: [itemList('Alone seasons', seasons.map((s) => ({ name: s.full, path: s.url })))],
     body: `
@@ -582,7 +635,18 @@ ${latest ? `
     page({
       path: s.url,
       title: [`${s.full}: ${s.loc} Cast & Gear`, `${s.full}: ${s.loc}`].find((t) => s.loc && t.length <= 60) || `${s.full} Cast & Gear`,
-      description: `${s.full}${s.year ? ` (${s.year})` : ''}${s.location ? ` in ${s.location}` : ''}: all ${s.contestants.length} survivalists, final standings, days lasted and the 10 items each person packed.`,
+      description: (() => {
+        const place = [s.loc, s.country].filter(Boolean).join(', ');
+        const head = `${s.full}${s.year ? ` (${s.year})` : ''}${place ? `, filmed in ${place}` : ''}`;
+        const won = s.status === 'airing' ? 'The season is still airing.' : s.winner ? `${s.winner} won${s.winner_days ? ` after ${s.winner_days} days` : ''}.` : '';
+        const topG = seasonTop[0] ? `The most-packed item was the ${gearWord(seasonTop[0][0])}.` : '';
+        return fitDesc([
+          `${head}: all ${s.contestants.length} survivalists, final standings, days lasted and the 10 items each one packed.`,
+          `${head}: the ${s.contestants.length} survivalists, final standings and the 10 items each one packed.`,
+          `${head}: cast, final standings, days lasted and gear.`,
+          `${s.full}: cast, final standings, days lasted and gear.`,
+        ], [won, topG, 'See every kit and how each person did.']);
+      })(),
       crumbs: [{ name: 'Seasons', path: '/seasons/' }, { name: s.name, path: s.url }],
       card: {
         key: `season-${s.slug}`, kind: 'season', ...(s.kind === 'international' ? { series: s.series } : {}), alt: `${s.full}${s.loc ? `: ${s.loc}` : ''}, cast and gear`,
@@ -605,6 +669,20 @@ ${latest ? `
   ${s.subtitle ? `<p class="sub">Branded <em>${esc(s.subtitle)}</em></p>` : ''}
   ${s.summary ? `<p class="lede">${esc(s.summary)}</p>` : ''}
   <dl class="facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+</section>
+
+<section class="wrap section">
+  ${(() => {
+    const w = apps.filter((a) => a.placement === 1);
+    const place = [s.location, s.country].filter(Boolean).join(', ');
+    const last = apps.filter((a) => typeof a.days === 'number').sort((a, b) => a.days - b.days)[0];
+    return takeaways(`${s.full} at a glance`, [
+      [`Who won ${s.full}?`, s.status === 'airing' ? 'The season is still airing, so there is no winner yet.' : w.length ? `${listify(w.map((a) => `<a href="${u(a.person.url)}">${esc(a.name)}</a>`))} won${s.winner_days ? ` after ${s.winner_days} days` : ''}${s.prize ? `, taking the ${esc(s.prize)} prize` : ''}.` : ''],
+      [`Where was ${s.full} filmed?`, place ? `${esc(place)}${s.premiere_date ? `. It premiered on ${fmtDate(s.premiere_date)}` : s.year ? `. It aired in ${s.year}` : ''}.` : ''],
+      ['How long did people last?', w.length && s.winner_days && last && last.placement !== 1 ? `From ${plural(last.days, 'day')} (${esc(last.name)}) to ${s.winner_days} days for the winner, across ${plural(apps.length, 'survivalist')}.` : ''],
+      [`What gear was packed most in ${s.full}?`, withKits >= 3 ? `${listify(seasonTop.slice(0, 5).map(([g, n]) => `${gearLink(g)} (${n} of ${withKits} kits)`))}.` : ''],
+    ]);
+  })()}
 </section>
 
 <section class="wrap section">
@@ -667,9 +745,9 @@ ${withKits ? `
   page({
     path: '/survivalists/',
     title: 'Alone Survivalists: Every Contestant Profile',
-    description: `Profiles of all ${people.size} Alone survivalists: hometowns, placements, days lasted and the 10 items each one brought.`,
+    description: fitDesc(`Profiles of all ${people.size} Alone survivalists, from every season: hometowns, placements, days lasted and the 10 items each one chose to bring.`),
     crumbs: [{ name: 'Survivalists', path: '/survivalists/' }],
-    jsonld: [itemList('Alone survivalists', peopleList.map((p) => ({ name: p.name, path: p.url })))],
+    jsonld: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Alone survivalists', url: abs('/survivalists/'), description: `Profiles of all ${people.size} Alone survivalists and the 10 items each one brought.`, isPartOf: { '@id': abs('/#website') } }],
     body: `
 <section class="wrap section">
   <h1>Survivalists</h1>
@@ -707,9 +785,13 @@ ${withKits ? `
     page({
       path: p.url,
       title: `${p.name}'s 10 Items on Alone`,
-      description: L.items.length
-        ? `${p.name} brought ${listify(topNames)} and more on ${L.season.full}. See all ${L.items.length} items, where ${firstName} placed and how many days they lasted.`
-        : `${p.name} on ${L.season.full}: profile, placement and days lasted.`,
+      description: (() => {
+        const res = `${firstName} ${L.placement === 1 ? 'won' : L.placement ? `finished ${ordinal(L.placement)}` : 'took part'}${typeof L.days === 'number' ? ` after ${plural(L.days, 'day')}` : ''}.`;
+        const lists = [4, 3, 2].filter((k) => topNames.length >= k).map((k) => `${p.name}'s ${L.season.full} kit: ${topNames.slice(0, k).join(', ')} and more.`);
+        return L.items.length
+          ? fitDesc([...lists, `${p.name}'s items on ${L.season.full}.`], [res, `See all ${L.items.length} items.`, 'Each one has a matching product pick.', `Filmed in ${[L.season.loc, L.season.country].filter(Boolean).join(', ')}.`])
+          : fitDesc([`${p.name} on ${L.season.full}: profile, placement and days lasted.`, `${p.name} on ${L.season.full}: profile, final placement and the number of days lasted.`], [res, `Filmed in ${[L.season.loc, L.season.country].filter(Boolean).join(', ')}.`, 'The 10 items were not published for this survivalist.', `See who else was on ${L.season.name}.`]);
+      })(),
       crumbs: [{ name: 'Survivalists', path: '/survivalists/' }, { name: p.name, path: p.url }],
       card: (() => {
         // The card shows the latest appearance with a published kit (else the latest appearance).
@@ -790,7 +872,7 @@ ${appsDesc.map((a) => {
   page({
     path: '/gear/',
     title: 'Alone Gear: Most-Packed Items Ranked',
-    description: `Every item Alone survivalists have brought, ranked by how often it was packed across ${kits.length} kits, with winners' picks and where to buy each one.`,
+    description: fitDesc(`Every item Alone survivalists have brought, ranked by how often it was packed across ${kits.length} kits, with winners' counts and average days lasted.`),
     crumbs: [{ name: 'Gear', path: '/gear/' }],
     jsonld: [itemList('Most-packed gear on Alone', gearRanked.map((g) => ({ name: g.name, path: g.url })))],
     body: `
@@ -828,7 +910,10 @@ ${appsDesc.map((a) => {
       title: `${g.name} on Alone: Who Packed It`,
       description: thin
         ? `${g.name} on Alone: why survivalists bring one and where to buy it.`
-        : `${g.name} on Alone: packed in ${plural(g.count, 'kit')}, including ${plural(g.winKits, 'winning kit')}. See who brought it, how they did and where to buy it.`,
+        : fitDesc([
+          `${g.name} on Alone: packed in ${g.count} of ${kits.length} kits (${g.pct}%), including ${plural(g.winKits, 'winning kit')}.`,
+          `${g.name} on Alone: packed in ${g.count} of ${kits.length} kits, including ${plural(g.winKits, 'winning kit')}.`,
+        ], [g.avgDays ? `People who packed it lasted ${g.avgDays} days on average.` : '', 'See who brought it and how they did.', 'Product picks included.']),
       crumbs: [{ name: 'Gear', path: '/gear/' }, { name: g.name, path: g.url }],
       noindex: thin,
       body: `
@@ -844,9 +929,24 @@ ${appsDesc.map((a) => {
   </dl>
 </section>
 
+${thin ? '' : `
+<section class="wrap section" id="numbers">
+  <h2>${esc(g.name)} by the numbers</h2>
+  ${(() => {
+    const top = seasonShare(g).filter((x, i) => i === 0 || x.n / x.of >= 0.2).slice(0, 3);
+    const out = [
+      `${esc(g.name)} appears in ${g.count} of the ${kits.length} complete kits on record, or ${g.pct}%.`,
+      statWinnerKits.length ? `${g.winKits} of ${statWinnerKits.length} winning kits included it (${g.winPct}%), against ${g.restPct}% of the kits that didn't win.` : '',
+      g.avgDays !== null && avgDaysAll !== null ? `Survivalists who packed it lasted ${g.avgDays} days on average; the average across every kit is ${avgDaysAll}.` : '',
+      top.length ? `It was packed most in ${listify(top.map((x) => `<a href="${u(x.s.url)}">${esc(x.s.full)}</a> (${esc([x.s.loc, x.s.country].filter(Boolean).join(', '))}; ${x.n} of ${x.of} kits)`))}.` : '',
+    ].filter(Boolean);
+    return `<p class="numbers">${out.join(' ')}</p><p class="muted small">These are counts from the show's published item lists. They show what people chose, not whether the item is why they lasted.</p>`;
+  })()}
+</section>`}
+
 <section class="wrap section" id="buy">
   <div class="section-head"><h2>Where to buy</h2><a class="more" href="${esc(amazonSearch(g.query))}" ${AFF}>More ${esc(g.name.toLowerCase())} options on Amazon ↗</a></div>
-  ${g.products.length ? `<div class="pick-grid">${[...g.picks, ...g.products.filter((p) => p.re)].map((pr, i) => pickCard(pr, g, pr.re ? 'Brand named on a kit list' : pr.role === 'used' ? 'Seen on the show' : pr.role === 'companion' ? 'Pair it with' : i === 0 ? 'Top pick' : 'Also good')).join('')}</div>`
+  ${g.products.length ? `<div class="pick-grid">${[...g.picks, ...g.products.filter((p) => p.re)].map((pr, i) => pickCard(pr, g, pr.re ? 'Brand named on a kit list' : pr.role === 'used' ? 'Seen on the show' : pr.role === 'companion' ? 'Pair it with' : i === 0 ? 'Top pick' : 'Also good', i === 0)).join('')}</div>`
     : `<a class="btn-amz lg" href="${esc(amazonSearch(g.query))}" ${AFF}>See ${esc(g.name.toLowerCase())} options on Amazon<span aria-hidden="true">↗</span></a>`}
 </section>
 
@@ -874,6 +974,7 @@ ${related.length ? `
       ${r.pick ? `<a class="gear-media" href="${u(r.url)}" tabindex="-1">${productImg(r.pick)}</a>` : ''}
       <h3><a href="${u(r.url)}">${esc(r.name)}</a></h3>
       <p class="pct"><strong>${r.pct}%</strong> of kits</p>
+      ${r.pick ? `<p class="small pick-line">Pictured: ${esc(r.pick.title)}</p>` : ''}
       ${amazonBtn(r)}
     </article>`).join('')}
   </div>
@@ -887,21 +988,23 @@ ${related.length ? `
     page({
       path: '/shop/',
       title: 'Shop Alone Gear: Our Pick for Every Item',
-      description: `Build an Alone-style survival kit: our pick for every item survivalists bring on the show, from ferro rods to gill nets, with how often each one gets packed.`,
+      description: fitDesc(`Build an Alone-style survival kit: one pick for each item survivalists bring, from ferro rods to gill nets, with how often each gets packed.`),
       crumbs: [{ name: 'Shop', path: '/shop/' }],
       body: `
 <section class="wrap section">
   <h1>Shop Alone gear</h1>
   <p class="lede">Our pick for each item survivalists bring on <em>Alone</em>, grouped by what it's for. Percentages show how often each item has been packed across ${plural(kits.length, 'kit')}.</p>
   <!--disclosure-->
+  <p class="shop-note">How these were chosen: each pick is the same type of item survivalists list in their 10, not necessarily the exact model anyone carried. Where kit lists or the survivalists themselves name a brand, we lean toward it. The picks come from research into the show's item lists and the makers' own product pages, not from our own field tests. The note under each product says why it fits and how many kits and winning kits carried that item. <a href="${u('/about/#picks')}">How we pick products</a>.</p>
   ${groups.length ? groups.map(({ c, gs }) => `
   <h2 class="shop-cat" id="${c.slug}">${esc(c.name)}</h2>
   <div class="shop-grid">${gs.map((g) => `
     <article class="card shop-card">
-      <a class="gear-media" href="${esc(g.pick.url)}" ${AFF} tabindex="-1">${productImg(g.pick)}</a>
+      <a class="gear-media" href="${esc(g.pick.url)}" ${AFF} tabindex="-1">${productImg(g.pick, 'pimg', g === groups[0].gs[0])}</a>
       <p class="eyebrow"><a href="${u(g.url)}">${esc(g.name)}</a> · ${g.pct}% of kits</p>
       <h3><a href="${esc(g.pick.url)}" ${AFF}>${esc(g.pick.title)}</a></h3>
       ${g.pick.why ? `<p class="small muted">${esc(g.pick.why)}</p>` : ''}
+      <p class="small shop-data">On the show: packed in ${g.count} of ${kits.length} kits and ${g.winKits} of ${statWinnerKits.length} winning kits. <a href="${u(g.url)}">Who packed one</a></p>
       <a class="btn-amz" href="${esc(g.pick.url)}" ${AFF}>View on Amazon<span aria-hidden="true">↗</span></a>
     </article>`).join('')}
   </div>`).join('') : `<p class="muted">Product picks are on their way. Meanwhile, see the <a href="${u('/gear/')}">gear rankings</a>.</p>`}
@@ -918,13 +1021,23 @@ ${related.length ? `
     page({
       path: '/winners/',
       title: "Every Alone Winner's 10 Items",
-      description: `The full kit of every Alone winner, season by season, plus the items winners pack most often and where to buy them.`,
+      description: fitDesc(`The full 10-item kit of every Alone winner, season by season, with days lasted and the items winners have packed most often across ${statWinnerKits.length} winning kits.`),
       crumbs: [{ name: 'Winners', path: '/winners/' }],
       jsonld: [itemList("Alone winners' kits", winnerKits.map((w) => ({ name: `${kitNames(w).join(' & ')} (${w.season.full})`, path: w.person.url })))],
       body: `
 <section class="wrap section">
   <h1>Every winner's 10 items</h1>
   <p class="lede">What the last survivalist standing chose to bring, season by season.</p>
+  ${(() => {
+    const every = wTop.filter(([, n]) => n === wKits).map(([g]) => g);
+    const lw = winnersByDays[0], sw = winnersByDays[winnersByDays.length - 1];
+    const avgW = avgOf(winnerKits.map((w) => w.days).filter((d) => typeof d === 'number'));
+    return takeaways("Winners' kits at a glance", [
+      ['What do Alone winners pack most?', `${listify(wTop.slice(0, 5).map(([g, n]) => `${gearLink(g)} (${n} of ${wKits} winning kits, ${pctOf(n, wKits)}%)`))}.${every.length ? ` Packed by every winner on record: ${listify(every.map((g) => gearWord(g)))}.` : ''}`],
+      lw ? ['Which winner lasted longest?', `<a href="${u(lw.person.url)}">${esc(lw.name)}</a>, ${lw.days} days on ${esc(lw.season.full)}${lw.season.loc ? ` (${esc(lw.season.loc)})` : ''}.${sw && sw !== lw ? ` The shortest winning run was ${sw.days} days, by <a href="${u(sw.person.url)}">${esc(sw.name)}</a> on ${esc(sw.season.full)}.` : ''}${avgW ? ` Winners averaged ${avgW} days.` : ''}`] : null,
+      ['How many winning kits are counted?', `${wKits} complete winning kits from ${winnerKits.length} wins. A team that shared one list counts once, and a winner whose full list isn't published is shown below but left out of the counts.`],
+    ]);
+  })()}
   ${wTop.length ? `
   <h2>What winners pack most</h2>
   <div class="table-wrap"><table class="data">
@@ -963,7 +1076,7 @@ ${related.length ? `
     page({
       path: '/about/',
       title: 'About & Affiliate Disclosure',
-      description: `About ${SITE}, an independent fan guide to the items survivalists bring on Alone: who runs it, how products are picked and checked, and how our Amazon affiliate links work.`,
+      description: fitDesc(`About ${SITE}, an independent fan guide to the items survivalists bring on Alone: where the data comes from and how Amazon affiliate links work.`),
       crumbs: [{ name: 'About', path: '/about/' }],
       body: `
 <section class="wrap section prose">
@@ -998,7 +1111,7 @@ ${related.length ? `
     if (email) page({
       path: '/contact/',
       title: 'Contact',
-      description: `Contact ${SITE}: report a mistake in a kit list, a dead product link, or suggest a correction.`,
+      description: fitDesc(`Contact ${SITE}: report a mistake in a kit list, a wrong placement or day count, or a product link that is dead or goes to the wrong item.`),
       crumbs: [{ name: 'Contact', path: '/contact/' }],
       body: `
 <section class="wrap section prose">
@@ -1062,9 +1175,24 @@ ${related.length ? `
   if (missingCards) warnings.push(`${missingCards} share card(s) not rendered yet: run node scripts/render-share-cards.js (pages use the default image meanwhile)`);
 
   const today = new Date().toISOString().slice(0, 10);
+  // Sitemap dates (data/lastmod.json, committed): a page's date moves only when its title, description
+  // or the visible text of its main content changes, never just because the site was rebuilt.
+  const lastmodFile = path.join(ROOT, 'data/lastmod.json');
+  const lastmodOld = fs.existsSync(lastmodFile) ? JSON.parse(fs.readFileSync(lastmodFile, 'utf8')) : {};
+  const lastmod = {};
+  for (const pg of pages.filter((x) => !x.noindex)) {
+    const head = (pg.html.match(/<title>[^]*?<\/title>/) || [''])[0] + (pg.html.match(/<meta name="description"[^>]*>/) || [''])[0];
+    const main = (pg.html.match(/<main[^]*<\/main>/) || [''])[0].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+    const hash = crypto.createHash('md5').update(head + main).digest('hex').slice(0, 12);
+    const old = lastmodOld[pg.path];
+    lastmod[pg.path] = old && old.hash === hash ? old : { hash, date: today };
+  }
+  const moved = Object.keys(lastmod).filter((k) => lastmod[k] !== lastmodOld[k]).length;
+  if (!process.env.GITHUB_ACTIONS && moved) fs.writeFileSync(lastmodFile, JSON.stringify(lastmod, null, 1) + '\n');
+  if (process.env.GITHUB_ACTIONS && moved) warnings.push(`${moved} page(s) changed since data/lastmod.json was last committed: run node build.js locally and commit it`);
   fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${pages.filter((pg) => !pg.noindex).map((pg) => `  <url><loc>${esc(abs(pg.path))}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
+${pages.filter((pg) => !pg.noindex).map((pg) => `  <url><loc>${esc(abs(pg.path))}</loc><lastmod>${lastmod[pg.path].date}</lastmod></url>`).join('\n')}
 </urlset>
 `);
   fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${abs('/sitemap.xml')}\n`);
