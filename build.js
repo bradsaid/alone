@@ -470,7 +470,7 @@ ${body}
     page({
       path: '/',
       title: SITE,
-      fullTitle: "Alone Gear List: Every Survivalist's 10 Items, Winners' Kits & Stats",
+      fullTitle: "Alone Gear List: Every Survivalist's 10 Items, Every Season",
       description: fitDesc(`The 10 items every Alone survivalist packed, season by season: ${people.size} profiles, ${seasons.length} season guides, every winner's kit and the most-packed gear.`),
       jsonld: [
         { '@context': 'https://schema.org', '@type': 'Organization', '@id': ORG_ID, name: SITE, url: abs('/'), logo: { '@type': 'ImageObject', url: abs('/assets/logo-512.png'), width: 512, height: 512 }, ...(config.contact_email ? { email: config.contact_email } : {}) },
